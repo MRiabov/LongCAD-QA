@@ -32,6 +32,12 @@ cell, and `extraction_capability_coverage` fails the release when no accepted
 graph carries it. This view is the other half: whether a task can reach it once
 the graph has it.
 
+A capability that no answer meaning, clue, or reference reads is extracted but
+**not supported by task generation**: it cannot be a target, clue, reference, or
+answer in a released task. The rows below that name no reader are that
+unsupported set. The absence is a scope statement, not a permission to skip the
+capability in extraction.
+
 ## P0 answer meanings
 
 | Answer meaning | Reads | Categories |

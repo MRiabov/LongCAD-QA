@@ -565,6 +565,16 @@ predicate itself is evaluated from them at read time by a versioned exact rule.
 It is not a row because it is a function of rows already present. A task is
 reproduced from the artifact and the rule, not by re-running the kernel.
 
+Extraction is broader than task generation. The graph carries an element
+because the task vocabulary may need it, not because a released task uses it. A
+capability that no answer meaning, clue, or reference reads is extracted but
+**not supported by task generation**: it is never a target, clue, reference, or
+answer. The per-capability readers are in
+[`views/capability-coverage.md`](views/capability-coverage.md); a capability
+with no reader is a scope statement, not a graph defect. Do not read this
+vocabulary as a claim that every entity, relation, and measurement supports a
+task today.
+
 ## 8. Coverage check
 
 For every task reasoning step count, every release implementation scope, and
