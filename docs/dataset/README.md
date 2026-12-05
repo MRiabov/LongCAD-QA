@@ -69,8 +69,11 @@ not product requirements.
 | [`implementation/python-and-golang.md`](implementation/python-and-golang.md) | The Python and Go language boundary for the dataset generator. |
 | [`implementation/file-trees.md`](implementation/file-trees.md) | Where the replacement generator's code, tests, fixtures, and config live. |
 | [`implementation/stacks.md`](implementation/stacks.md) | The declared Python and Go stacks: toolchains and libraries. |
+| [`implementation/evaluation.md`](implementation/evaluation.md) | The prompt-only view, harness response interface, answer parsing, projected scoring, and grader. |
 | [`implementation/open-questions.md`](implementation/open-questions.md) | Centralized inventory of unresolved questions across pipeline docs. |
 | [`implementation/missing-contracts.md`](implementation/missing-contracts.md) | Ephemeral audit backlog of absent contracts by owning doc. |
+| [`implementation/unimplemented-fixes.md`](implementation/unimplemented-fixes.md) | Ephemeral ledger of fixes the docs already decide but the code does not implement yet. |
+| [`implementation/devtools/README.md`](implementation/devtools/README.md) | Developer tools that are not pipeline stages: the dataset browser, its ledgers, the reproduction and sample tools, and the doc checkers. |
 
 #### Pipeline
 

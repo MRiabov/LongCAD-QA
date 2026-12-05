@@ -347,7 +347,8 @@ evaluation material stays in
 
 ## EV-18 — The answer must arrive as a `submit_answer` tool call
 
-- **Status:** accepted (2026-12-03), owner.
+- **Status:** accepted (2026-12-03), owner; the tool is the row's typed
+  `submit_*` tool after `EV-19` (2026-12-04).
 - **Context:** the 2026-12-03 Hy4-flash `no_tools` canary scored 24/30 by the
   grader but reached only 11/30 `completed` attempts: 19 trials wrote the JSON
   answer as message text instead of calling `submit_answer`, so the harness

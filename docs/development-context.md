@@ -21,16 +21,17 @@ dataset tree.
 ## Repo identity
 
 - Remote: `https://github.com/MRiabov/CAD-QA.git`.
-- Primary checkout: this repo, branch `main`, commit `512a514` (2026-08-09).
-- **Local `main` is ahead of `origin/main` (`e89838d`, 2026-08-08).** The Aug
-  8–9 fine-tuning work is committed locally but never pushed.
+- As of 2026-10-07: primary checkout this repo, branch `main`, commit
+  `512a514` (2026-08-09); local `main` was ahead of `origin/main` (`e89838d`,
+  2026-08-08) with the Aug 8–9 fine-tuning work committed but not pushed. The
+  current branch state is in git.
 
 ## History
 
 | When | What | Artifact |
 |---|---|---|
 | 2026-04-29 | Graph-first reset: one CAD ontology + a deterministic query and Query verifier replaces the old split between "core", "graph query", and "multi-hop" | `overnight-task.md`, `specs/` |
-| 2026-05 → 06 | Dataset builder: CadQuery program ingestion, CadQuery tracing, CAD graph, query synthesis/resolver, prompt rendering, release gates | `dataset/` (now `dataset_generation/`), `docs/_archive/implementation_status.md` (retired) |
+| 2026-05 → 06 | Dataset builder: CadQuery program ingestion, CadQuery tracing, CAD graph, query synthesis/resolver, prompt rendering, release gates | `dataset/` (deleted 2026-11-21), `docs/_archive/implementation_status.md` (retired) |
 | 2026-06 → 07 | Harbor export, cloud runners, provider pinning | `dataset/harbor.py`, `docs/_archive/harbor.md` |
 | 2026-08-08 | First gemma-4-E2B baseline: rc10 (0-hop) 30%, release10k (2–5 hop) 14% | `docs/experiments/2026-08-08-gemma-e2b-bench.md` |
 | 2026-08-08/09 | Teacher rejection sampling, SFT, native tool-call format fix, 1-hop bridge, `run_code` sandbox, harness modes, a vLLM conversion | `train_and_eval/`, `docs/_archive/rl_*.md`, `docs/_archive/agent_handoff_2026-08-09.md` |
@@ -170,8 +171,9 @@ Liquid tool-use docs).
    think.
 4. **Serving correctness.** vLLM conversion unverified.
 5. **Missing orchestrator.** The run-experiments skill references `scripts/` and
-   `configs/`, which do not exist at this commit. The real path is the
-   `train_and_eval/` scripts, which are undocumented.
+   `configs/`, which do not exist. The real path is now `generator/` for the
+   dataset pipeline and `eval/` for the LLM model runner; the deleted
+   `train_and_eval/` scripts are preserved only by tag.
 6. **Environment rot.** No live GPU box; the Aug-2026 stack (unsloth git-main,
    trl 1.9.2, transformers 5.14.1, vLLM 0.26) is unverified today.
 7. **Paper integrity.** No results, no figures.

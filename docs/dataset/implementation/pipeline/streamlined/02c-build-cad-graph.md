@@ -73,8 +73,11 @@ TRANSFORM:
 WRITE:
 
 - `CadGraph`
-  `(program_sha256, graph schema version, runtime_extraction_result_sha256)` →
-  nodes, relations, measurements
+  `(program_sha256, ast_extraction_result_sha256,
+  runtime_extraction_result_sha256, graph_schema_version,
+  graph_rule_set_version, graph_builder_version, tolerance_policy_sha256,
+  scope_constants_digest, implementation_scope)` → nodes, relations,
+  measurements
 - one `GraphCompletenessReport` per accepted graph, including its `derived_rows`
 - `nodes.parquet`, `relations.parquet`, `measurements.parquet`,
   `completeness.parquet`

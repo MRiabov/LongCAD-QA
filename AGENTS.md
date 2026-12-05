@@ -161,7 +161,7 @@ is restored from the fixture cache instead
 The Go formatting and vet gate is `gofmt -l` plus `go vet`; the Go linters
 (`gofumpt`, `goimports`, `golangci-lint`) are still TODOs in
 [`stacks.md`](docs/dataset/implementation/stacks.md#pre-commit). Root `tests/`
-holds only the CI/CD gate tests; the Python worker, evaluation, and devtool
+holds the CI/CD and manual-verification tests; the Python worker and evaluation
 tests sit beside their Python code (see [Tests](#tests)).
 
 The file-length gate warns above 800 lines and exits non-zero above 1,200; its
@@ -234,9 +234,9 @@ assertion. "It needs CadQuery" does not make a pytest file. The full rule is in
   `parquet-go`; PyArrow reads it as `pa.uuid()`. Polars never rewrites a graph
   table because it drops the logical type (`DS-ADR-05`).
 - **Bulk state is Parquet; JSON is control only.** The run manifest, pipeline stage
-  completion markers, and the deficit ledger are the JSON exceptions.
+  completion markers, and the target ledger are the JSON exceptions.
 - **A unit identity covers only the inputs that determine its rows**
-  (`DS-ADR-07`). Scheduling inputs — plan targets, plan version, the deficit
+  (`DS-ADR-07`). Scheduling inputs — plan targets, plan version, the target
   ledger, family assignment — are not identity. Keying a unit by a file it never
   reads re-executes it for free and invalidates a warm cache.
 - **A rerun is deterministic.** The same inputs, declared versions, and

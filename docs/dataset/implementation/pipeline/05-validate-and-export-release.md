@@ -341,7 +341,8 @@ from an earlier run is the
 
 A **review predicate** is one clue's clue type, clue operation, and clue
 reduction form; the triple is the unit the review gate covers
-([`glossary.md#review-predicate`](../../../glossary.md#review-predicate)). A
+([`glossary.md#review-predicate`](../../../glossary.md#review-predicate);
+`DS-ADR-30`). A
 release row contributes one review predicate per task clue, zipped from
 `clue_types`, `clue_operations`, and `clue_reduction_form_profile` in the same
 order. A row with no clue contributes the one `none` predicate.
@@ -381,7 +382,7 @@ release row, so the `P0-W4a` sample's rows count exactly when the same
 definition and prompt survive to the release.
 
 **Dataset release absence ledger.** `05` derives the expected absence key set
-from the failure partitions, the `GraphCompletenessReport` set, and the deficit
+from the failure partitions, the `GraphCompletenessReport` set, and the target
 ledger, and writes one derived row per key. A missing key blocks. A capability
 row blocks by its existence, because it is the ledger's copy of the miss
 `extraction_capability_coverage` reports; it carries no disposition. A program

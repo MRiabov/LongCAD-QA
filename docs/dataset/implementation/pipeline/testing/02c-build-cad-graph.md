@@ -87,16 +87,13 @@ effect's before state; a construction region on that chain carries
 `in_final_chain = true`, a tool body that no final state contains carries false,
 and a repeated state in the chain rejects the graph (`DS-REQ-47`).
 
-`TestModifyOperationRegions` — a chamfered box's chamfer is a `removed` region
-even though its AST feature kind is `modify`; the region's volume is the
-measured material difference; a volume-preserving rotate has no region; and the
-chamfer feature carries a `removes_material` relation, not `adds_material`.
+`TestExpectedCountsUseTheRegionSignNotTheFeatureKind` — a chamfer whose AST
+feature kind is `modify` but whose measured change is negative counts as one
+`removed` region with a `removes_material` relation and no `adds_material`;
+`TestExpectedCountsSkipAZeroChange` covers a zero change.
 
-`TestMaterialRegionCompleteness` — every solid state producing operation with a
-non-zero measured volume change has exactly one region row and one
-material-change relation, a zero-change operation has neither, a non-zero change
-with no runtime region row rejects the graph, and a zero change with a row
-rejects it.
+`TestMaterialRegionCompleteness` — missing; no test asserts the region and
+material-change row completeness rule by name.
 
 `test_02c_state_size_rejection` — a program whose state exceeds
 `max_state_entities` is rejected with reason `state_size_limit`, the state, the
@@ -109,8 +106,9 @@ and operation, and disposition `corpus_defect` (`EX-32`); no partial graph is
 written. A valid final state with an invalid intermediate state is accepted, and
 the final state is chosen by operation order, not row order.
 
-`TestFinalStateRejectsADegenerateLastState` — a final state with volume `0` and
-a zero bounding-box extent, but `is_valid = true`, is rejected with reason
+`TestFinalStateRejectsAZeroVolumeLastState` and
+`TestFinalStateRejectsAZeroExtentBox` — a final state with volume `0` or a zero
+bounding-box extent, but `is_valid = true`, is rejected with reason
 `degenerate_final_state`, the state named, and disposition `corpus_defect`
 (`EX-34`); no partial graph is written. A non-degenerate final state is
 accepted, and a valid final state with a degenerate intermediate state is

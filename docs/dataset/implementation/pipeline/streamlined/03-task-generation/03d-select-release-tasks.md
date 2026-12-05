@@ -21,7 +21,7 @@ TRANSFORM:
 - fill the release target ledger from the candidate pool; the release is a
   subset chosen against the release demand, not a hash sample
 - rank with the shared deficit-fill core
-  (`../../../03-task-generation/algorithm/deficit-fill.md`): tier, then
+  (`../../03-task-generation/algorithm/deficit-fill.md`): tier, then
   `normalized_deficit / (1 + share_penalty) - soft_penalty`, then the stable
   hash of release seed and `task_id`; `share_penalty` uses the selected count
   per program
@@ -30,8 +30,9 @@ TRANSFORM:
   Split task target
 - balance pass: rank by the balance score with `release_target_count` as the
   target; split, step, target category, answer meaning, and answer format are
-  hard rows at `release_maximum`; clue type and clue reduction form are soft
-  rows that add `soft_penalty` and never skip a candidate; take while the score
+  hard rows at `release_maximum`; clue type, clue reduction form, and operation
+  are soft rows that add `soft_penalty` and never skip a candidate; the
+  operation row counts clue-operation occurrences; take while the score
   is positive, stopping at the release task target or the Split task target
 - volume pass: take the best candidate with no hard-row violation, even when
   the score is zero or negative, until the release task target or the Split
@@ -62,8 +63,9 @@ WRITE:
   `repair_swaps`, and one outcome per target: target, release target count,
   release maximum, selected count, and a `SelectionDisposition` (`met`,
   `underfilled`, `infeasible`, `known_miss`) with a detail
-- the selection manifest inputs (release seed, policy hash, candidate
-  oversampling, target-ledger hash, support-table hash)
+- the selection manifest inputs (release seed, policy version and hash,
+  implementation scope, candidate oversampling); `ReleaseSelection` records the
+  `target_ledger_sha256` as a run-level result
 
 ## Rules
 

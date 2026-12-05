@@ -493,16 +493,19 @@ The test proves:
   value, and the recorded check passed;
 - the clue orders, narrowing counts, step count, and coverage cell are
   internally consistent;
-- the answer value, derived tolerance, scoring rule, parameter, and equivalent
-  set are consistent with the answer meaning and format;
-- when CadQuery is installed, every gold query prints its `expected_stdout`;
+- the answer value, scoring rule, parameter, and equivalent set are consistent
+  with the answer meaning and format; the recorded tolerance is not re-derived
+  by this test;
+- P1 gold queries are executed by
+  `tests/manual_verification/test_p1_gold_set.py`, and P0 queries are checked by
+  `verify_task_oracles.py` before a release;
 - an accepted record is constructed by `03b` and its answer and clue chain
   match; a rejected record is schema-checked but not constructed, because it is
   review history and the rejection names the work item that must land first.
 
-The gold-query check needs CadQuery and OCP; it is skipped when the Python
-interpreter or CadQuery is absent. Run `verify_task_oracles.py` by hand before a
-release.
+The gold-query check needs CadQuery and OCP, so it is a manual-verification
+step: it is skipped when the Python interpreter or CadQuery is absent. Run
+`verify_task_oracles.py` by hand before a release.
 
 It does not prove that the record is the only valid reading of the task; that is
 the owner review. The construction half deliberately skips a rejected record: a
@@ -715,9 +718,9 @@ covered at step 6. `stacked-vertex-position-step-9` has no nine-step
 replacement, and `stacked-vertex-position-step-7` is a new seven-step task.
 Rejected and stale records stay as review history.
 
-Each record's `verification` block is its current verdict: ten records under
+Each record's `verification` block is its current verdict: eleven records under
 `p1/` are verified, ten are rejected, and one is stale, and
-`stacked-vertex-position-step-8` in the parent directory is the eleventh
+`stacked-vertex-position-step-8` in the parent directory is the twelfth
 verified P1 record. The gold queries pass:
 
 ```bash

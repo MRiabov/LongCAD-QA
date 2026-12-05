@@ -30,6 +30,8 @@ numbers of its own.
 | `fill.max_total_attempts`, `fill.max_total_expansions` | The run-level construction and cover-search totals. |
 | `fill.attempt_budget`, `fill.search_budget`, `fill.exploration_budget` | The per-request defaults. |
 | `fill.cell_attempt_share` | The per-program cell ceiling as a share of `fill.program_attempt_ceiling`; default 0.5. |
+| `fill.attempts_per_candidate_task`, `fill.expansions_per_candidate_task` | The per-candidate attempt and cover-search allowance; they derive the plan's run totals when `fill.max_total_attempts` or `fill.max_total_expansions` is zero. |
+| `fill.operation_preference` | The declared tie-break order for the operation dimension; the ledger's normalized deficit ranks first and this list decides a tie and the initial batch. |
 | `fill.exploration_budget` | The probe steps a program may add above its measured maximum. A release that targets a step range above a program's measured maximum sets it at least to the gap the program must close. |
 | `fill.program_attempt_ceiling` | The per-program witness ceiling for one plan revision. Zero is unlimited. |
 | `expansion.rounds`, `expansion.growth_share_per_round` | The `03c` resolve deficits stop rule. |

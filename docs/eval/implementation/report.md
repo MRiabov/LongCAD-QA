@@ -55,11 +55,11 @@ result, and the thresholds only decide which cells enter it.
 
 ### 2.1 Canary screen
 
-A cell is first run at five trials. A cell at or above `0.70` over five trials
-is not escalated: it keeps five outcomes, is reported as `not escalated`, and
-does not enter the failure table. A cell below `0.70` gets five more trials and
-is judged at ten. The ten-outcome requirement still applies to a failure
-claim; the canary only decides where the extra trials are spent.
+A cell is first run at five trials (`EV-10`). A cell at or above `0.70` over
+five trials is not escalated: it keeps five outcomes, is reported as
+`not escalated`, and does not enter the failure table. A cell below `0.70` gets
+five more trials and is judged at ten. The ten-outcome requirement still applies
+to a failure claim; the canary only decides where the extra trials are spent.
 
 A dropped cell is not a pass at ten. At five trials a 4/5 result is compatible
 with a true rate near `0.4`, so the report prints the five-trial interval next

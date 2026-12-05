@@ -60,7 +60,8 @@ row-identity pass, the first `P0-W3` implementation pass. `MC-76` closed in the
 2026-11-27 exit-code pass. The 2026-11-27 P0-W2 audit entries closed in the
 2026-11-27 W2-scope pass. `MC-68`, `MC-69`, and `MC-72` closed on 2026-11-27 in
 the P0-W2 test-contract pass. `MC-70` closed on 2026-11-27 with `DS-ADR-18`, and
-`MC-73` closed in the pair-answer oracle pass. P1 has `MC-117`; P2 is empty.
+`MC-73` closed in the pair-answer oracle pass. P1 has `MC-117`; P2 has
+`MC-116`, deferred by `DS-REQ-54`.
 `MC-22`, `MC-49`, `MC-50`, `MC-63`, `MC-65`, and `MC-66` closed on 2026-11-25,
 and
 `MC-64` and `MC-67` closed on 2026-11-27. The previously closed entries below
@@ -727,7 +728,7 @@ is blocked on.
   immutable Parquet parts as units complete; the part is the unit's completion
   marker, and resume reads the committed parts and skips completed units. Bulk
   state is Parquet; JSON is limited to the run manifest, pipeline stage
-  completion markers, the deficit ledger, and other small or rare control
+  completion markers, the target ledger, and other small or rare control
   documents. A unit is flushed when it completes, or at most every 30 seconds,
   asynchronously through one writer per pipeline stage. The contract also
   defines the shared cache, the run lock, the command-line interface, the exit
@@ -770,8 +771,8 @@ is blocked on.
 - `MC-42` — the golden record is a versioned JSON file per task, defined in
   `pipeline/testing/golden/README.md` with the program, construction input, task
   description, canonical clue sequence, answer, and evidence. The first record
-  is `pipeline/testing/golden/box-with-hole.json`; the `03b` Go test validates
-  the format (`missing` until the constructor lands). The box-with-hole chain is
+  is `pipeline/testing/golden/box-with-hole.json`; the `03b` Go test
+  (`golden_test.go`) validates the format. The box-with-hole chain is
   two steps: the seam edge is a B-rep edge the task layer excludes, and the
   plan's comparison over the two circular edges is redundant because they share
   the answer.
@@ -793,8 +794,9 @@ is blocked on.
   and not recomputed. `answer_schema_version` is now a `TaskDefinition` field,
   which `answer_sha256` already hashed.
 - `MC-25` — `prompts.yaml` and its schema are written in `prompt-templates.md`;
-  the Go `04` loader test validates the file (`missing` until `04` lands, and
-  there is no Python prompt-template contract). The file carries template IDs,
+  the Go `04` loader (`generator/internal/shared/prompt_templates.go`) validates
+  the file, and there is no Python prompt-template contract. A dedicated loader
+  unit test is not written. The file carries template IDs,
   typed placeholders, and label tables in one `dataset` namespace; evaluation
   prompts are harness-owned and outside this file. `04` rejects a missing,
   extra, or untyped placeholder.

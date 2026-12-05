@@ -29,14 +29,15 @@ the reader `02c` build CAD graph uses.
   `selected_entity_ids` and `count` agree with the entity table.
 - `effect_deltas` has one row per operation, with the before and after state ids
   and the measured volume, bounding-box, and topology deltas.
-- `regions` has one row per non-zero measured material change, with a positive
-  volume, a surface area, a bounding box, and a centroid measured from the
-  region solid; the box adds one and the cut removes one. A fillet or chamfer
+- `regions` has one row per solid state producing operation with a non-zero
+  measured volume change, plus one row per first state, with a positive volume,
+  a surface area, a bounding box, and a centroid measured from the region solid;
+  the box's first state adds one and the cut removes one. A fillet or chamfer
   that removes material has a `removed` row even though its AST feature kind is
   `modify`, a concave fillet that adds material has an `added` row, and a
-  transform or `clean` that changes no material has no row.
-  `profile_areas` has one row per closed CadQuery profile, and its area equals
-  the kernel area of the face built from the sketch's whole pending wire set.
+  transform or `clean` that changes no material has no row. `profile_areas` has
+  one row per closed CadQuery profile, and its area equals the kernel area of
+  the face built from the sketch's whole pending wire set.
 - `final_state_id` names the last solid-producing state.
 
 `test_02b_modify_region_signs` — a box chamfered on a convex edge emits a

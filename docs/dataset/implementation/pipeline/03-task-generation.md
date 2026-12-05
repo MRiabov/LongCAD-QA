@@ -51,10 +51,10 @@ is accepted and recorded. The fill loop is a loop, not a DAG (`TG-20`).
   it holds, and shard parts run concurrently up to `min(--jobs, part count)`.
   Family profile building may be parallel per family, with one merge step. The
   merge order is `program_sha256`, so the plan does not depend on the schedule.
-- `03b` construction is parallel per program. A fill round decodes one `02c`
-  part at a time and runs up to `--jobs` programs of that part against the
-  decode; one round holds one part at a time because the decoded rows are the
-  memory bound (`TG-16`). A program's census, capability profile, projection,
+- `03b` construction is parallel per program. A fill round decodes each `02c`
+  part once and keeps decoded parts live and constructs their programs
+  concurrently up to a memory budget (`TG-38`); the `--jobs` permits are global
+  across the live parts. A program's census, capability profile, projection,
   clues, and answer read the same view. Accepted definitions are merged with
   deterministic ordering.
 - `03c` is a serial controller. Its delegated `01b`/`01c`/`01d`/`02` work is

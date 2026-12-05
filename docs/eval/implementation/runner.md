@@ -12,7 +12,7 @@ evaluation material is
 
 **Parent:** [`../requirements/prd.md`](../requirements/prd.md) owns the claim,
 the modes, and the scale. The failure rule and the grading handoff are
-[`report.md`](report.md). The decisions are [`EV-01` to `EV-08`](decisions.md).
+[`report.md`](report.md). The decisions are [`EV-01` to `EV-20`](decisions.md).
 
 ## 1. Purpose
 
@@ -92,16 +92,16 @@ carries the tool schemas and no provider-side tool. A 429 honours
 backoff with jitter, at most three attempts; an exhausted retry is an
 infrastructure failure. A 400, 401, 404, or 422 is not retried.
 
-A completion streams by default: the runner asks for `stream: true` and
-`stream_options: {include_usage: true}`, then accumulates content, reasoning,
-tool-call fragments keyed by index, usage, and the served tier. Streaming makes
-the LLM model's work observable while it runs, so a request that stalls after
-emitting reasoning is distinguishable from one the endpoint never started:
-a failed stream carries the reasoning and content received so far into the
-attempt reason, and the runner records both as an `assistant` transcript entry
-before the `error` entry. A successful stream produces the same `Completion` as
-a one-shot response. `stream = false` keeps the one-shot path for an endpoint
-that does not implement `stream_options`.
+A completion streams by default (`EV-14`): the runner asks for `stream: true`
+and `stream_options: {include_usage: true}`, then accumulates content,
+reasoning, tool-call fragments keyed by index, usage, and the served tier.
+Streaming makes the LLM model's work observable while it runs, so a request that
+stalls after emitting reasoning is distinguishable from one the endpoint never
+started: a failed stream carries the reasoning and content received so far into
+the attempt reason, and the runner records both as an `assistant` transcript
+entry before the `error` entry. A successful stream produces the same
+`Completion` as a one-shot response. `stream = false` keeps the one-shot path
+for an endpoint that does not implement `stream_options`.
 
 `service_tier` is the OpenAI-compatible scheduling field, not a vendor
 extension: DeepInfra and OpenAI both accept it. `flex` is the tier a
@@ -119,8 +119,9 @@ reported cost over the trial's completions into `cost_usd`. There is no local
 price table. An endpoint that reports no cost is not eligible for a capped
 study.
 
-The study decodes at temperature 1 and a 128,000-token completion cap. The seed
-is sent where the endpoint supports it and recorded either way. Temperature and
+The study decodes at temperature 1 and a 128,000-token completion cap
+(`EV-09`). The seed is sent where the endpoint supports it and recorded either
+way. Temperature and
 cap are part of the run identity.
 
 ## 4. Run identity and resume
@@ -228,13 +229,16 @@ instruction per answer format, and a nudge with `{remaining}` and `{budget}`.
 The system prompt and the per-format instruction are the first two messages.
 The nudge is appended after eight tool-use turns and when the LLM model returns
 text without a tool call. The whole prompt set, including the mode text, is
-hashed into `system_prompt_sha256`; the tool schemas are hashed separately.
-The system text requires the answer to arrive as a `submit_*` tool call and
+hashed into `system_prompt_sha256` (`EV-16`); the tool schemas are hashed
+separately.
+The system text requires the answer to arrive as a `submit_*` tool call
+(`EV-18`) and
 states that a text answer is not a submission. A `no_tools` completion that
 writes only text is therefore a `no_submission` attempt whose recorded response
 is that text; the grader still reads the text when it scores the attempt.
 
-The tenth tool-use turn is followed by one submission turn: the runner appends
+The tenth tool-use turn is followed by one submission turn (`EV-15`): the runner
+appends
 the forced-submission text and sends only the row's `submit_*` schema with
 `tool_choice` forced to that function and a 120 s request timeout. The same
 turn runs after the wall clock stops the tool loop, so every tool-mode trial
@@ -254,7 +258,8 @@ LLM model; it may try again. It is not an attempt failure.
 
 Limits per trial: `--max-tool-turns` tool-use turns (default 10) plus one
 submission turn, 128,000 output tokens per completion, 30 s per bash call, and
-900 s wall clock. `--max-shell-calls` optionally caps the total bash executions
+900 s wall clock (`EV-17`). `--max-shell-calls` optionally caps the total bash
+executions
 in a trial, so a one-turn budget can be exactly one command rather than one
 message that happens to contain several. `numpy` and `cadquery` spend the
 tool-turn budget and may resubmit inside it; `no_tools` makes one completion. A
@@ -438,7 +443,8 @@ the run and later attempts are absent, not failed.
 Attempts run concurrently under `--llm-concurrency`. The CLI default is 100,
 which sits inside the endpoint's per-LLM-model concurrency rather than at its
 ceiling: a DeepInfra deployment answers about 200 concurrent requests. Terminal
-work is bounded separately by `--shell-concurrency` (default 8): a process-wide
+work is bounded separately by `--shell-concurrency` (default 8, `EV-13`): a
+process-wide
 `ShellPool` caps concurrent bash executions across every attempt, and a sandbox
 opens on its first bash call, so raising the attempt bound does not multiply
 live `bwrap` sessions. The cost

@@ -181,18 +181,18 @@ WRITE:
 
 TRANSFORM:
 
-- copy definition fields unchanged, including `clue_reduction_form_profile` and
-  `answer_schema_version`
+- copy definition fields unchanged, including `definition_sha256`,
+  `clue_reduction_form_profile`, and `answer_schema_version`
 - derive `clue_operations` from `task_clues[].check` in the same order as
   `clue_types`; a clue with no operation is a projection defect
 - copy `gold_answer` and `answer_evidence` as typed values; never re-serialize
   or recompute the gold answer value; a numeric choice candidate is exact in the
   definition, and `04` renders it at the release precision for the option text
 - copy `answer_sha256`; never recompute it
-- copy the label and the rendered description of every choice-pool entry into
+- copy the label and the release candidate of every choice-pool entry into
   `choices`; an identity choice's candidate is the option description `04`
-  writes into the prompt, and `description_point` stays in the definition
-  (`DS-REQ-44`)
+  writes into the prompt, every other format's candidate is the answer value's
+  canonical text, and `description_point` stays in the definition (`DS-REQ-44`)
 - `choices` is empty for every answer format other than multiple choice
 - derive `clue_types` from `clue_reduction_form_profile`, in the same order, and
   check that `task_clues` has the same length and clue type order
@@ -209,4 +209,4 @@ TRANSFORM:
 WRITE:
 
 - `ReleaseTable` → one row per task, in the release contract column order:
-  `task_id, split, prompt, prompt_sha256, program_id, program_sha256, cadevolve_program_family_id, task_reasoning_step_count, target_category, clue_types, clue_reduction_form_profile, clue_operations, answer_format, choices (label, candidate), answer_meaning, geometry_required, gold_answer, scoring_rule, answer_schema_version, answer_sha256, answer_evidence`
+  `task_id, definition_sha256, split, prompt, prompt_sha256, program_id, program_sha256, cadevolve_program_family_id, task_reasoning_step_count, target_category, clue_types, clue_reduction_form_profile, clue_operations, answer_format, choices (label, candidate), answer_meaning, geometry_required, gold_answer, scoring_rule, answer_schema_version, answer_sha256, answer_evidence`

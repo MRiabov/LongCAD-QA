@@ -223,11 +223,11 @@ re-execution is no longer the cost it was. The pre-commit hook runs
 stage is accepted only when its contract test and the end-to-end test pass;
 both are Go tests.
 
-`uv run pytest -q` discovers the two Python roots through `testpaths`: root
-`tests/` for the repo tooling suites and `generator/python/tests/` for the
-worker. Root policy data is checked where its loader lives, so
-`release-checks.yaml`, `balance.yaml`, `tolerance.yaml`, and `prompts.yaml` are
-Go tests; the golden records are a `03b` Go test.
+`uv run pytest -q` discovers the three Python roots through `testpaths`: root
+`tests/` for the repo tooling suites, `generator/python/tests/` for the worker,
+and `eval/tests/` for the evaluation runner. Root policy data is checked where
+its loader lives, so `release-checks.yaml`, `balance.yaml`, `tolerance.yaml`,
+and `prompts.yaml` are Go tests; the golden records are a `03b` Go test.
 
 ## What this does not prove
 

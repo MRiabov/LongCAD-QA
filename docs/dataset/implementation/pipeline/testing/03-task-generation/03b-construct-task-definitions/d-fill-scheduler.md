@@ -125,9 +125,10 @@ separate bounded probe.
 `test_03b_bounded_probe` — a program with measured maximum 5 and census bound 7
 probes at 6 with one witness. A cover at 6 sets the measured maximum to 6 and
 `probe_status = measured`; a complete search that finds no cover sets
-`probe_status = no_cover` and leaves the measured maximum at 5; a cap-stopped
-search sets `probe_status = search_budget` and leaves it at 5, and the cell
-stays eligible (`TG-36`). The probe spends one attempt and writes no definition.
+`probe_status = none` and `completion_status = no_cover`, and leaves the
+measured maximum at 5; a cap-stopped search sets `probe_status = unknown_budget`
+and `completion_status = search_budget`, and leaves it at 5; the cell stays
+eligible (`TG-36`). The probe spends one attempt and writes no definition.
 
 `test_03b_determinism_and_warm` — the same initial state and seed produce the
 same batches; a warm run starts from the final ledger and capability profiles
@@ -185,12 +186,12 @@ another order.
 
 | Contract test | Implementation |
 |---|---|
-| `test_03b_fill_round_ranking` | `TestFillSchedulerSpendsTheBudgetOnCoverageFirst` covers the tier order and the run budget; the round loop, the adjusted-deficit rank, and reservation are missing. |
+| `test_03b_fill_round_ranking` | missing; the tier order and run budget are unverified, and the round loop, the adjusted-deficit rank, and reservation are missing. |
 | `test_03b_fairness_reservation` | missing. |
 | `test_03b_cell_watermark` | missing. |
-| `test_03b_meaning_allocation` | `TestFillSchedulerSpreadsMeanings`. |
-| `test_03b_stop_details` | `Test03bDeficitStopDetails` and `Test03cConstructionStopDetails`. |
-| `test_03b_ledger_update` | `TestWriteTargetLedgerAppliesAcceptedDefinition`. |
+| `test_03b_meaning_allocation` | `TestAllocateMeaningsTakesTheLargestMeaningDeficitFirst`, `TestAllocateMeaningsCoversEveryMeaningWhenTheCellHasRoom`, and `TestAllocateMeaningsCoversTheLargestDeficitsBeforeTheRemainder`. |
+| `test_03b_stop_details` | `TestStopDetailsAreDistinct` and `Test03cConstructionStopDetails`. |
+| `test_03b_ledger_update` | `TestTargetLedgerCountsOneDefinitionOnce`. |
 | `test_03b_part_residency` | `TestPartitionGraphRowsGroupsOneShardByProgram` and `TestGroupProgramsByShardKeepsInputIndexes`. |
 | `test_03b_search_memo_reuse` | `Test03bSearchMemoReuse` covers the persisted replay with no second search; `Test03bSearchMemoKeyIgnoresDemand` covers the quota and budget exclusion and the limit and seed invalidation; `TestPipelineEndToEndQuestionMemoReusesASecondRun` covers the shared-cache path across two run directories. |
 | `test_03b_proven_none_vs_unknown` | `Test03bProvenNoneVsUnknown` covers the exhausted-search miss, the cap-stopped unknown, and the larger-cap retry; `Test03bQuestionMemoClassification` pins the status mapping. |
@@ -208,7 +209,7 @@ another order.
 | `test_03b_plan_content_idempotence` | `TestSchedulerWarmRunContinuesFromTheAcceptedSet` covers the same-content no-op; `TestPipelineEndToEnd`'s replan subtest covers a version-only replan at the end-to-end level. |
 | `test_03b_scheduler_and_ledger_at_6_10` | `TestSchedulerAndLedgerAtStepsSixToTen` and `TestSchedulerRefusesStepsAboveThePlanMaximum`. |
 | `test_03b_promoted_program_is_scheduled` | `Test03bPromotedProgramIsScheduled` (scheduler) and `Test03bRunUsesAPromotedProgramAfterSupplyChange` (pass boundary). |
-| `test_03b_step_quota_is_a_fill_dimension` | `Test03bStepQuotaIsAFillDimension`. |
+| `test_03b_step_quota_is_a_fill_dimension` | `Test03bTaskReasoningStepQuotaIsAFillDimension`. |
 | `test_03b_budget_cut_does_not_cap_the_cell` | `TestUpperBoundHonorsCompletionStatus` covers the completion status; the probe's demanded-step path is pinned by the same rule. |
 | `test_03b_unknown_construction_is_not_settled` | missing; the construction stop now records a completion status, but the ledger-side `unknown` ruling is still TG-31's follow-up. |
 | `test_03b_operation_preference` | `TestOperationOfCollapsesParameters`, `TestFactVocabularyNamesAnOperation`, `TestCoverSearchPrefersTheOperationOrder`, and `TestCoverSearchFallsBackWhenThePreferenceIsImpossible`; the dev-key assertion is in `Test03bDevKeyNamesTheStructuralInputs`. |

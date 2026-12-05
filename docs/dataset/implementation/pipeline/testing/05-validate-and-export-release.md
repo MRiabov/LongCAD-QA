@@ -95,8 +95,9 @@ check: a repeated answer value under `same_answer`, a gap in the labels, a label
 outside `A` to `G`, a gold label absent from the pool, and a correct label whose
 value disagrees with the evidence set.
 
-`test_05_answer_freedom` — the answer-freedom scan covers the frame line, the
-question, and the clue list, and not the program text or the choice list. A
+`test_05_answer_freedom` — the answer-freedom scan covers the conventions block
+(including every conditional convention sentence), the question, and the clue
+list, and not the program text or the choice list. A
 numeric answer that is one of the program's literals passes; the same value in
 the question or in a clue line returns an advisory naming the row, and the
 export continues (`DS-ADR-29`). An answer of `12` does not match a `120` in the
@@ -258,11 +259,11 @@ The derivation's unit tests are `TestAbsenceLedgerRecordsEveryRejectedProgram`,
 `TestAbsenceLedgerDuplicateProgramFailureBlocks`,
 `TestAbsenceLedgerIgnoresTaskFailures`, and
 `TestAbsenceLedgerCapacityFromDeficit`. The full-mode review gate's tests are
-`TestReviewGateRequiresACurrentPassForEveryCell`,
+`TestReviewGateRequiresACurrentPassForEveryPredicate`,
 `TestReviewGateDefectBlocksAReleaseRow`,
 `TestReviewGateStaleKeyDoesNotCoverTheRow`,
 `TestReviewGateLatestVerdictWins`,
-`TestReviewGateSixToTenTierCountsTasks`,
+`TestReviewGateDoesNotCountPerStep`,
 `TestAcceptedAbsenceWaivesAnExtractorGapRow`,
 `TestAcceptedAbsenceRejectsACapabilityRow`,
 `TestAcceptedAbsenceMatchingNoRowIsAnInputError`,

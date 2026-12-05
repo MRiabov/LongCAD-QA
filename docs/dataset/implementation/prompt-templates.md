@@ -49,8 +49,8 @@ this contract.
 A minimal file looks like this:
 
 ```yaml
-schema_version: 14
-version: cadqa_prompt_v38
+schema_version: 15
+version: cadqa_prompt_v42
 
 namespaces:
   dataset:
@@ -604,9 +604,10 @@ A malformed file is a release defect, not a task defect. `04` stops before it
 writes a release row and names the file, the template ID, and the placeholder.
 It does not fall back to a hardcoded string.
 
-`05` validate and export release rechecks the rendered prompt: it is
-answer-free, it contains no hidden identifier, and the manifest records the
-prompt template version and `prompts.yaml` hash. A mismatch blocks the export.
+`05` validate and export release scans the rendered prompt for the answer value
+and hidden identifiers. The scan is advisory (`DS-ADR-29`): a collision is
+recorded as a warning and does not block the export. The manifest records the
+prompt template version and `prompts.yaml` hash.
 
 ## 9. Versioning and the release
 
@@ -646,8 +647,9 @@ To add a P0 template:
 4. Add the required ID to the validator's required list if the template is part
    of the P0 contract.
 5. Bump `version`.
-6. Run the Go prompt-template loader test and the docs checks. That test is
-   `missing` until `04` lands; there is no Python prompt validator.
+6. Run the `04` render tests and the docs checks. The loader is
+   `generator/internal/shared/prompt_templates.go`; a dedicated loader unit test
+   is not written, and there is no Python prompt validator.
 
 To change wording, edit an existing variant or add a new one; do not add a new
 template ID for the same prompt part. To change the prompt layout, edit

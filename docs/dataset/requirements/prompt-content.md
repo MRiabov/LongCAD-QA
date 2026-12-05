@@ -63,9 +63,9 @@ that repeats a convention or states it anywhere else is a render defect.
 | added and removed material words | the target category is region, or a clue reference, comparison reference, or binding carries a region sign |
 | CadQuery workplane local x direction | the answer meaning is `CadQuery workplane state` |
 | face-angle convention | the task has a face–face or face–axis angle clue or answer |
-| material-volume sign | the answer meaning is `Volume` and the target is a feature or a region with a material sign |
 | seam rule | the target category is edge or vertex (section 1.2) |
 | answer-equivalent target | the answer-equivalent set holds more than one candidate |
+| material-volume sign | the answer meaning is `Volume` and the target is a feature or a region with a material sign; it fills `material_sign_note`, which follows the convention sentences |
 
 A sentence whose condition does not hold is absent, not shortened, and no
 conditional sentence ever restates the fixed frame or the question. The
@@ -386,8 +386,8 @@ wording for each clue type; it does not redefine them.
 
 | Clue type | Wording pattern |
 |---|---|
-| Property, measurement | "The task target has a <measurement> <comparison> <value>." |
-| Property, measurement range | "The task target has a <measurement> between <min> and <max>." |
+| Property, measurement | "The <measurement> of the task target is <comparison> <value>." |
+| Property, measurement range | "The <measurement> of the task target lies between <min> and <max>." |
 | Property, direction | "The angle between the outward normal of the task target and <axis> is <comparison> <value> degrees." |
 | Property, categorical feature | "The task target is <face surface kind>." / "The task target touches the <position> of the axis-aligned bounding box." |
 | Relation, named | "The task target is <relation> <other entity>." |
@@ -613,7 +613,7 @@ When the answer format is multiple choice, P0 and P1 require:
   precision (the area centroid of a face, the length centroid of an edge, the
   position of a vertex, the center of mass of added or removed material or a
   solid state), never by a variable name or an internal identifier; reject the
-  task when two choices share a centroid at that precision;
+  task when two choices share a centroid at that precision (`DS-REQ-46`);
 - every choice unique;
 - no choice description saying that it is correct or explaining how to select
   it;
@@ -725,6 +725,6 @@ Before a prompt is accepted:
 The requirement for P2 near-miss choices is section 5. The generation and
 validation mechanism is an implementation question in pipeline stage `03`,
 tracked as Q6 in
-[`../implementation/pipeline/03-task-generation/03b-construct-task-definitions/README.md`](../implementation/pipeline/03-task-generation.md).
+[`../implementation/pipeline/03-task-generation/03b-construct-task-definitions/README.md`](../implementation/pipeline/03-task-generation/03b-construct-task-definitions/README.md).
 A mechanism that cannot meet section 5 is an implementation defect; it does not
 relax the requirement. P0 and P1 require real, unique, non-leaking choices.

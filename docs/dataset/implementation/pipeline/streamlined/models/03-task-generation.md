@@ -207,6 +207,9 @@ type ProgramCapabilityProfile struct { // Parquet
 	AnswerMeaning                       AnswerMeaning  `parquet:"answer_meaning"`
 	MeasuredMaxTaskReasoningStepCount   int            `parquet:"measured_max_task_reasoning_step_count"`
 	ProbeStatus                         ProbeStatus    `parquet:"probe_status"`
+	// CompletionStatus and LastStop say why the measured maximum is what it is.
+	CompletionStatus                    CapabilityCompletion `parquet:"completion_status"`
+	LastStop                            *AllocationDetail    `parquet:"last_stop,optional"`
 	AttemptCount                        int            `parquet:"attempt_count"`
 	AcceptedCount                       int            `parquet:"accepted_count"`
 	ProbeSuccessRate                    float64        `parquet:"probe_success_rate"`
@@ -680,9 +683,11 @@ type ProgramRequest struct { // JSON control record
 type AcceptedMiss struct { // JSON control record
 	QuotaTarget    QuotaTargetRef `json:"quota_target"`
 	RemainingCount int            `json:"remaining_count"`
-	Reason         string         `json:"reason"`
+	Reason         MissReason     `json:"reason"`
 	Owner          string         `json:"owner"`
 	PlanVersion    int            `json:"plan_version"`
+	// SupplyIdentity is the supply the miss was accepted under.
+	SupplyIdentity string `json:"supply_identity"`
 }
 
 type DeficitDecisionKind string

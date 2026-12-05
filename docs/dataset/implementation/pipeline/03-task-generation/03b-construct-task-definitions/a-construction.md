@@ -8,18 +8,16 @@ and the search that satisfies it.
 ## Graph input boundary
 
 `03b` reads the CAD graph and the `TaskQuotaPlan`. A `02c` part holds many
-programs, so a pass decodes the part once, partitions its rows by
-`program_id`, and builds every program's view from that decode (`TG-16`); a
-program never re-reads its siblings' rows. One part decodes while the previous
-part's programs construct, so a decode overlaps the construction it feeds; at
-most two parts are resident, because a part's rows stay live until its programs
-finish. The overlap changes no row: the merge sorts by `task_id`, and
-`TestPipelineEndToEnd` compares the release bytes at `--jobs 2` with a serial
-run. Every task target, clue reference,
-answer value, and piece of answer evidence must resolve to a graph entity, a
-graph relation, or a measurement. A task definition that needs a
-missing graph element is rejected; it is not softened or filled with
-program-text heuristics.
+programs, so a pass decodes the part once, partitions its rows by `program_id`,
+and builds every program's view from that decode (`TG-16`); a program never
+re-reads its siblings' rows. Decoded parts stay live and their programs
+construct concurrently within a memory budget (`TG-38`); the live set is bounded
+by the budget, not by a fixed part count. The overlap changes no row: the merge
+sorts by `task_id`, and `TestPipelineEndToEnd` compares the release bytes at
+`--jobs 2` with a serial run. Every task target, clue reference, answer value,
+and piece of answer evidence must resolve to a graph entity, a graph relation,
+or a measurement. A task definition that needs a missing graph element is
+rejected; it is not softened or filled with program-text heuristics.
 
 The graph observation that starts a chain is input. It is not a task reasoning
 step. If a task clue states the observation, that clue is a step.
@@ -828,7 +826,7 @@ chain = cover(wrong, facts(witness), target_clue_steps = task_reasoning_step_cou
   that chain as a task at its own step count **only when the target ledger
   still has remaining demand at that step**; otherwise it backtracks without
   validating the shorter chain. A harvested chain's step count is its depth
-  plus its reference conditions plus the answer step.
+  plus its reference conditions plus the answer step (`TG-27`).
 - A harvested shorter task is a separate row. It never reduces the target
   row's remaining count and never substitutes for the target. The target
   request keeps its reserved budget; the harvest spends only work the target

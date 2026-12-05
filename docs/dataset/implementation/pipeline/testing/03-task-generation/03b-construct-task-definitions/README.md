@@ -47,8 +47,9 @@ read `units_reused`, `units_recomputed`, and the `dev cache recompute` lines on
 the finish line.
 
 The golden-record test in [`a-construction.md`](a-construction.md) is the happy
-path at pipeline stage level: it reads the persisted `TaskDefinition` back
-through the reader `04` uses and compares it per
+path at pipeline stage level: it constructs the definition in memory and
+compares it field by field; persistence is exercised by the run end-to-end
+test. It compares the definition per
 [`../../golden/README.md`](../../golden/README.md).
 
 ## Task-construction oracles

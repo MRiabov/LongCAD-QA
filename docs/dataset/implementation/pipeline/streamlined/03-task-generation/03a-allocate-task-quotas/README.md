@@ -22,8 +22,8 @@ READ:
 - `TargetLedger`; empty on the first pass
 - measured per-program capability profiles from a previous pass
 - `ProgramReassignmentRequest` from `03c`, or a top-up target from the
-  controller (`--add-tasks N` → `release_task_count = accepted + N`) on a new
-  plan revision
+  controller (`--add-tasks N` → `release_task_count = the previous release
+  target + N`; in a dev sample this is `accepted + N`) on a new plan revision
 - release targets → `release.tasks_min`, the release task floor; the candidate
   target is `release.tasks_min * candidate_oversampling`; implementation scope
 
@@ -32,7 +32,8 @@ WRITE:
 - `TaskQuotaPlan` `(plan_version, seed, balance_policy_version)` → the fields
   declared in `../../models/03-task-generation.md`
 - the initialized `TargetLedger` rows, with `accepted = 0` and
-  `remaining = target`
+  `remaining = candidate_target_count`, except `quota_target_unassigned` and
+  `quota_target_infeasible` rows, which start at `remaining = 0`
 - `support/support.parquet` → the task reasoning step support table;
   `TaskQuotaPlan.support_table_sha256` records its hash
 - `support/joint-support.parquet` → the split-independent joint support rows;
@@ -40,7 +41,8 @@ WRITE:
 - allocation details → the target ledger's `allocation_detail` with an
   `AllocationDetail` value (`coverage_infeasible`, `answer_meaning_infeasible`,
   `clue_coverage_infeasible`, `identity_quota_infeasible`, `cap_conflict`,
-  `split_capacity_short`, `program_floor_short`, `quota_target_unassigned`)
+  `split_capacity_short`, `program_floor_short`, `quota_target_unassigned`,
+  `quota_target_infeasible`)
 - the plan is a target; it does not prove that the corpus can supply it
 
 ## Phases

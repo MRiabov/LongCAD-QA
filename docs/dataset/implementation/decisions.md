@@ -94,7 +94,9 @@ meaning.
   through the current JSON-in-Parquet path takes 21.0 s wall and 5.8 GB peak
   RSS, almost all of it in `json.loads`; the same rows as three typed tables
   scan in 0.37 s at 562 MB, a 57× difference. `tools/bench_graph_columnar.py`
-  reproduces both numbers. **Stale (2026-11-25):** these figures predate the
+  (deleted with the pre-rebuild tree) produced both numbers, so they are not
+  reproducible from the current tree. **Stale (2026-11-25):** these figures
+  predate the
   UUID endpoint columns of `DS-ADR-05`. Twenty million relation rows carry 48
   bytes of UUID each, so the declared schema cannot produce 163 MB of tables;
   the measurement was taken on a layout with compact integer node ids. The

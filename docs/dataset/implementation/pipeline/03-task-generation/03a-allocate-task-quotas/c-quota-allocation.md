@@ -496,7 +496,8 @@ request. The target ledger records what construction actually accepted.
 
 A **cell** is one `QuotaTargetRef`: split, task reasoning step count, quota
 dimension, and dimension value. The supply check applies to the two task-count
-dimensions: target category and answer meaning. Answer format is the meaning's
+dimensions: target category and answer meaning (`TG-28`). Answer format is the
+meaning's
 native format and is already bounded by the meaning supply (`TG-35`). A
 clue type and a clue reduction form are **occurrence** dimensions: their target
 counts clue occurrences, not tasks, and their supply is the clue list of the

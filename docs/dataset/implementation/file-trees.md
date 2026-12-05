@@ -182,6 +182,9 @@ generator/
       list_test.go
       lock_test.go
       cache_test.go
+      end_to_end_test.go                  the pipeline end-to-end contract
+      end_to_end_helpers_test.go
+      end_to_end_shared_cache_test.go
     shared/                                package shared
       dataset_artifact.go                  typed Parquet tables and identity
       parquet_writer.go                    async immutable Parquet part writer
@@ -317,8 +320,6 @@ generator/
         review_gate.go                     dataset release task review and geometry residual ledgers
         manifest.go                        release manifest and `release_id`
         validate_and_export_release_test.go
-    end-to-end/                            package end_to_end
-      end_to_end_test.go
   python/                                  Python worker package
     cadqa_dataset_generator/
       __init__.py
@@ -468,12 +469,10 @@ on its output.
 these roots, any file directly in `tests/`, or a Go test with no non-test `.go`
 sibling fails the check.
 
-`prompts.yaml` has one loader, the Go `04` loader; its test is
-`generator/internal/shared/prompt_templates_test.go` (`missing` until `04`
-lands). There is no Python prompt validator.
-`test_models_declaration.py` implements
-[`pipeline/testing/00-declaration-audit.md`](pipeline/testing/00-declaration-audit.md)
-and is a docs quality gate, not a pipeline test.
+`prompts.yaml` has one loader,
+`generator/internal/shared/prompt_templates.go`, exercised by the `04` render
+tests. A dedicated loader unit test is not written; there is no Python prompt
+validator.
 
 The cross-cutting test contracts have one home each:
 
@@ -481,8 +480,8 @@ The cross-cutting test contracts have one home each:
 |---|---|
 | [`00-run-contract.md`](pipeline/testing/00-run-contract.md) | `generator/internal/run/*_test.go` |
 | [`00-support-tables.md`](pipeline/testing/00-support-tables.md) | `generator/internal/stages/03-task-generation/03b-construct-task-definitions/support_witness_test.go` |
-| [`00-declaration-audit.md`](pipeline/testing/00-declaration-audit.md) | `tests/test_models_declaration.py` |
-| [`00-end-to-end.md`](pipeline/testing/00-end-to-end.md) | `generator/internal/end-to-end/end_to_end_test.go` |
+| [`00-declaration-audit.md`](pipeline/testing/00-declaration-audit.md) | No parser or test yet; the contract states the gap. |
+| [`00-end-to-end.md`](pipeline/testing/00-end-to-end.md) | `generator/internal/run/end_to_end_test.go` |
 
 A Go test function is the contract name in CamelCase:
 `test_01a_metadata_happy_path_adversarial` becomes
@@ -654,8 +653,7 @@ This section is the file and package bootstrap order within those work items.
 4. `03b` with `support.go` (the support-table derivation) and `03a` with
    `support_table.go`, because `03a` derives and writes the support table and
    `05` reads it.
-5. `03a`, `03c`, `03d`, `04`, `05`, `end-to-end`, all under `internal/stages/`
-   except `end-to-end`.
+5. `03a`, `03c`, `03d`, `04`, and `05`, all under `internal/stages/`.
 6. `dataset_browser.py`, `yield_report.py`, `residual_sample.py`, and the
    geometry residual ledger it writes, as the owner verification points need
    them. `05` writes the derived absence ledger.

@@ -68,8 +68,9 @@ case observes another's run.
 - the W2 export runs no release-check suite, no review gate, and no transfer
   overlap; the manifest's support-table and review-ledger hashes are null, and
   its four benchmark fields are null;
-- `release.parquet`, `failures.parquet`, `manifest.json`, and `dataset-card.md`
-  are all written, and no `support/` directory or ledger file is written;
+- `release.parquet`, `failures.parquet`, `manifest.json`,
+  `dataset-card.md`, and `family-split-registry.parquet` are all written, and
+  no `support/` directory or ledger file is written;
 - `run0001/run.json` exists, its `run_number` is 1, and its `run_id` recomputes
   from the canonical manifest body without the `run_id`, `run_number`, and
   `execution_environment` fields;

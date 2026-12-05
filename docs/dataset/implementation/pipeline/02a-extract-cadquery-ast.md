@@ -33,7 +33,7 @@ the part and resume rules are in
   on success;
 - `ast_status`, `ast_extraction_result_sha256`, and the failure detail;
 - `document`: a `CadQueryAstDocument` with `operations` (ordered `AstOperation`
-  records), `aliases`, `workplanes`, `profiles`, `paths`, and `selectors`.
+  records), `aliases`, `workplanes`, `profiles`, and `selectors`.
 
 `AstOperation` contains:
 

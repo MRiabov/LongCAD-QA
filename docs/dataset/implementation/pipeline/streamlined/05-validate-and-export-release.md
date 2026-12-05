@@ -40,8 +40,10 @@ READ:
   `--residual-ledger`
 - the owner's accepted misses, from `--known-misses`; each entry names a report
   row and its reason, and the measured counts are copied from the report
-- the owner's accepted-absence document, from `--accepted-absences`; each entry
-  names an `extractor_gap` ledger identity, its reason, and its owner
+- under the `full` validation mode, the owner's accepted-absence document from
+  `--accepted-absences`; each entry names an `extractor_gap` ledger identity,
+  its reason, and its owner; naming it with `review_gate: skipped` is an input
+  error
 
 WRITE:
 
@@ -120,7 +122,8 @@ TRANSFORM:
   stops the export before any check runs
 - aggregate the `GraphCompletenessReport` set into one `graph_completeness`
   check row; a non-zero missing, orphan, or unclassified count is an enforced
-  miss
+  miss, and a report whose disposition is not `complete` (including
+  `contract_gap` and `corpus_defect`) is an enforced miss
 - run every check listed in `release-checks.yaml` with the arithmetic semantics
   in [`release-checks.md`](05-validate-and-export-release/release-checks.md); a
   check not in the file is not run, and a report row whose check is not in the
@@ -242,12 +245,13 @@ TRANSFORM:
   `final_shape_hash` for it. P0 runs no overlap check
 - at P1, record the benchmark identity, revision, split, and program-set hash as
   validation provenance, excluded from `release_id`; at P0 they are null
-- under the `full` validation mode, record `review_ledger_sha256`,
-  `absence_ledger_sha256`, and `residual_ledger_sha256`; they are review
-  provenance and are excluded from `release_id`. `skeleton` records all three as
-  null
-- under the `full` validation mode, copy the three ledgers into the release as
-  internal control documents
+- record `absence_ledger_sha256`, `accepted_absences_sha256`, and
+  `accepted_absence_count`; they are review provenance and are excluded from
+  `release_id`. `skeleton` records them as null and 0
+- under the `full` validation mode, record `review_ledger_sha256` and
+  `residual_ledger_sha256`, and copy the task review, residual, and absence
+  ledgers into the release; with `review_gate: skipped`, leave the review and
+  residual hashes null and copy only the derived absence ledger
 - write the dataset card from the manifest; every number is copied
 - write `manifest.json` last, after the checks and the review gate pass
 - `manifest.json` fields, per the release contract section 7: `release_id`,
@@ -261,17 +265,20 @@ TRANSFORM:
   `distinct_cad_model_count`, `distinct_answer_count`,
   `answer_set_sha256`, `prompt_template_version`, `prompts_yaml_sha256`,
   `release_seed`, `balance_policy_version`, `balance_policy_sha256`,
-  `checks_policy_version`, `checks_policy_sha256`, `review_ledger_sha256`,
+  `checks_policy_version`, `checks_policy_sha256`, `scope_constants_version`,
+  `scope_constants_sha256`, `review_ledger_sha256`,
   `absence_ledger_sha256`, `residual_ledger_sha256`,
-  `family_split_registry_sha256`, `support_schema_version`,
-  `support_table_sha256`, `checks`, `known_misses`, `failure_count`
+  `family_split_registry_sha256`, `accepted_absences_sha256`,
+  `accepted_absence_count`, `support_schema_version`, `support_table_sha256`,
+  `checks`, `known_misses`, `failure_count`
 
 WRITE:
 
 - `ReleaseArtifacts` `(release_id)` → `release.parquet`, `failures.parquet`,
-  `manifest.json`, `dataset-card.md`, `family-split-registry.parquet`; under the
-  `full` validation mode also `review-ledger.parquet`,
-  `absence-ledger.parquet`, `residual-ledger.parquet`
+  `manifest.json`, `dataset-card.md`, `family-split-registry.parquet`; the
+  derived `absence-ledger.parquet` in both modes, and under the `full`
+  validation mode also `review-ledger.parquet`, `residual-ledger.parquet`, and
+  `accepted-absences.json` when one is supplied
 - `ReleaseManifest` → the fields above
 - the release directory is staged and renamed; `release/current` is replaced
   atomically

@@ -19,7 +19,7 @@ set.
 | Pipeline stage | Responsibility | Input model | Output model |
 |---|---|---|---|
 | `01-external-dataset-etl` | Read and normalize the CADEvolve Parquet cache. | CADEvolve Parquet cache | `NormalizedProgram`, `ExternalDatasetManifest` |
-| `02-execute-cadquery-and-build-graph` | Extract AST structure, execute CadQuery, build the graph. | `NormalizedProgram` | `CadGraph` |
+| `02-execute-cadquery-and-build-graph` | Extract AST structure, execute CadQuery, build the graph. | `NormalizedProgram` | `CadGraph`, `GraphCompletenessReport` |
 | `03-task-generation` | Allocate release and candidate targets, fill the candidate pool, resolve deficits, and select the release sample. | `CadGraph` | `TaskDefinition`, `ReleaseSelection` |
 | `04-render-prompt-and-choices` | Render the selected prompt and choices. | `TaskDefinition`, `ReleaseSelection`, `NormalizedProgram`, `RenderConfig` | `ReleaseTable` |
 | `05-validate-and-export-release` | Validate and export the release dataset. | `ReleaseTable`, `ReleaseSelection`, `RenderConfig` | `ReleaseArtifacts` |
@@ -45,7 +45,7 @@ set and the transfer overlap are P1.
 |---|---|
 | `01` | `01a` read metadata, `01b` select pool, `01c` fetch pool, `01d` normalize programs, `01e` write manifest. |
 | `02` | `02a` AST extraction, `02b` execute CadQuery, `02c` build graph. |
-| `03` | `03a` allocate release and candidate targets, `03b` fill the candidate pool, `03c` resolve deficits by replanning or expanding data, `03d` select the release sample. |
+| `03` | `03a` allocate release and candidate targets, `03b` construct task definitions, `03c` resolve deficits by replanning or expanding data, `03d` select the release sample. |
 
 Sub-steps have their own typed models and I/O tables in their parent document.
 Their field sets are declared in

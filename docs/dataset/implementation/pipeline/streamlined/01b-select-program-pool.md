@@ -70,7 +70,16 @@ TRANSFORM:
 
 WRITE:
 
-- (none)
+- program selection Parquet `(selection policy version, seed)` → active IDs,
+  reserve IDs, supplemental deltas, `tier`, `cadevolve_program_family_id`,
+  policy, seed, collection counts, family counts, exclusions
+- the completion marker's `row_count` is the active set size, not the selection
+  row count; reserve rows stay out of it until `03c` promotes one
+- exclusion rows `(source_id)` → `source_id, source_collection, reason`;
+  `reason` is one of
+  `duplicate_hash, family_cap, out_of_scope_tier, not_selected`
+- counts reconcile: cache rows = active + reserve + exclusions; an exclusion is
+  not a failure record
 
 ## 3 — Supplemental delta
 
@@ -98,15 +107,7 @@ TRANSFORM:
 
 WRITE:
 
-- program selection Parquet `(selection policy version, seed)` → active IDs,
-  reserve IDs, supplemental deltas, `tier`, `cadevolve_program_family_id`,
-  policy, seed, collection counts, family counts, exclusions
-- the completion marker's `row_count` is the active set size, not the selection
-  row count; reserve rows stay out of it until `03c` promotes one, because the
-  `05` program chain enters at this active count
-- exclusion rows `(source_id)` → `source_id, source_collection, reason`;
-  `reason` is one of
-  `duplicate_hash, family_cap, out_of_scope_tier, not_selected`
-- counts reconcile: cache rows = active + reserve + exclusions; an exclusion is
-  not a failure record
+- a `ProgramSelectionDelta` `(request ID)` → request ID, policy version, added
+  IDs, and reason; a delta that adds no program writes an empty `added_ids`
+  part
 - the original selection is immutable; a delta is additive

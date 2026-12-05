@@ -37,7 +37,7 @@ that no longer matched the requirements, and their release validator rejected
 their own rows. The tag `before-deleting-the-old-generator-and-harness`
 preserves them in history.
 
-The replacement is specified and scaffolded:
+The replacement is implemented:
 
 | Where | Holds |
 |---|---|
@@ -48,20 +48,14 @@ The replacement is specified and scaffolded:
 | `generator/` | Go module: CLI, run-contract flags and exit codes, shared Parquet/policy/worker code. |
 | `generator/python/cadqa_dataset_generator/` | Python worker package: JSON worker protocol and one module per Python pipeline stage. |
 
-The Go module and the Python worker package build and test. `generator run`
-validates its flags and returns the run-contract exit codes; run orchestration
-and every pipeline stage are still TODOs. The intended tree is in
+The Go module, the Python worker package, and every pipeline stage build and
+test. `generator run` executes the pipeline end to end, and
+`TestPipelineEndToEnd` covers resume, forced recompute, the shared cache, a
+rejection, a corrupt part, and an interrupt. The first release is `P0-W7`; its
+work list and current blockers are in
+[`plans/nov/21/dataset-implementation-plan.md`](plans/nov/21/dataset-implementation-plan.md),
+and the intended tree is in
 [`docs/dataset/implementation/file-trees.md`](docs/dataset/implementation/file-trees.md).
-
-### Bootstrap TODOs
-
-- `internal/run`: run directory allocation, `run.json`, run lock, pipeline stage
-  loop, `status`, and `list`.
-- `internal/shared`: `parquet_writer.go`, `run_manifest.go`, `run_state.go`, and
-  `cache_index.go`.
-- Python pipeline stages: `01d`, `02a`, and `02b`.
-- Go pipeline stages: `01a`, `01b`, `01c`, `01e`, `02c`, `03a`, `03b`, `03c`,
-  `04`, `05`, and the end-to-end test.
 
 `docs/train-and-eval/` still describes the deleted training stack. It is kept
 for the rewrite and does not describe code that exists.
@@ -71,7 +65,7 @@ for the rewrite and does not describe code that exists.
 ```text
 generator/            Go module: CLI, orchestrator, shared code, pipeline stage packages
 generator/config/     Generator inputs: balance, checks, tolerance, and prompt copy
-generator/python/cadqa_dataset_generator/   Python worker package (skeleton; stages land one per pipeline stage)
+generator/python/cadqa_dataset_generator/   Python worker package and the 01d, 02a, and 02b pipeline stages
 docs/general-architecture/  Cross-cutting engineering contracts (CI/CD)
 docs/dataset/         The dataset design: requirements, implementation, decisions
 docs/train-and-eval/  Training and evaluation design (superseded, kept for the rewrite)

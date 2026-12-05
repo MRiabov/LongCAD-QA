@@ -12,8 +12,8 @@ TRANSFORM:
 
 - fetch active and reserve rows with Parquet column projection and range reads
 - fetch a delta as a delta; do not refetch the original pool
-- preserve the `01a` metadata columns, including `tier`, `source_collection`,
-  `cadevolve_program_family_id`
+- preserve the `01a` metadata columns, plus `tier`, `source_collection`,
+  `cadevolve_program_family_id` from `01b`'s selection rows
 - mark each fetched row `active` or `reserve`; a reserve row is fetched but not
   normalized and not graphed
 - mark the row's `delta_id`: null for a row of the original selection, the

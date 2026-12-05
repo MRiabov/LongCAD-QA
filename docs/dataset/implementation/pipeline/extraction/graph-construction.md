@@ -66,7 +66,7 @@ binding.
      before state;
    - a negative measured change prefers `removed` and the before state minus
      the after state;
-   - a zero measured change has no region row.
+   - a zero measured change has no region row (`EX-31`).
    When the preferred difference has no solid and the opposite does, the
    opposite is the region and its sign; a compound receiver can be invalid, so
    its change is not a reliable direction. This is the rule for `add_material`,

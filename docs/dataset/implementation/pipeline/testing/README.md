@@ -37,7 +37,7 @@ paths.
 | [`00-run-contract.md`](00-run-contract.md) | The run manifest, Parquet parts, resume, cache, and exit codes, a cross-cutting contract. | partial |
 | [`00-support-tables.md`](00-support-tables.md) | The support table, a cross-cutting observation. | enforced |
 | [Typed model declarations](00-declaration-audit.md) | The typed model index, field resolution, and pipeline stage boundary audit. | contract-only |
-| [`01a-read-cadevolve-metadata.md`](01a-read-cadevolve-metadata.md) | `01a` read CADEvolve metadata. | enforced |
+| [`01a-read-cadevolve-metadata.md`](01a-read-cadevolve-metadata.md) | `01a` read CADEvolve metadata. | partial |
 | [`01b-select-program-pool.md`](01b-select-program-pool.md) | `01b` select program pool. | partial |
 | [`01c-fetch-program-pool.md`](01c-fetch-program-pool.md) | `01c` fetch program pool. | partial |
 | [`01d-normalize-programs.md`](01d-normalize-programs.md) | `01d` normalize programs. | partial |
@@ -76,5 +76,5 @@ section records what is automated and what is not.
 | Path | Holds |
 |---|---|
 | [`fixtures/`](fixtures/) | Coverage fixtures and rejection fixtures: programs plus their `program_sha256`. |
-| [`golden/`](golden/) | Golden records: the record format and one pinned construction result. |
+| [`golden/`](golden/) | Golden records: the record format and four pinned construction results (the M2 record set). |
 | [`oracles/`](oracles/) | Oracles: pinned pipeline stage outputs, one directory per oracle kind. |

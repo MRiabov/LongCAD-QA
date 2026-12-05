@@ -98,7 +98,7 @@ result = hole.cutBlind(-2)
 
 What is the area of the target face?
 
-1. The target face has an area between 150 and 190.
+1. The area of the target face lies between 150 and 190.
 
 ````
 
@@ -219,7 +219,7 @@ result = cq.Workplane("XY").box(10, 20, 5)
 What is the area of the target face?
 
 1. The area of the target face is less than the area of the face touching the bottom of the axis-aligned bounding box.
-2. The target face has an area greater than 50.
+2. The area of the target face is greater than 50.
 
 ````
 
@@ -276,7 +276,9 @@ is planar.
 ### 9. Volume of the target removed material
 
 ````text
-Directions use the program frame: +x is right, +y is back, +z is up. Faces, edges, and vertices are those of the final solid state. Added material is the material a CadQuery operation's result contains that the state before it did not; removed material is the material the state before it contained that the result does not. Example: from a state holding a 2 mm cube to a later state holding a 5 mm cube that contains it, the operation between them added 125 - 8 = 117 cubic millimetres of material. The volume of added or removed material is a positive magnitude. Only a material change is signed: added material is positive and removed material is negative.
+Directions use the program frame: +x is right, +y is back, +z is up. Faces, edges, and vertices are those of the final solid state.
+Added material is the material a CadQuery operation's result contains that the state before it did not; removed material is the material the state before it contained that the result does not. Example: from a state holding a 2 mm cube to a later state holding a 5 mm cube that contains it, the operation between them added 125 - 8 = 117 cubic millimetres of material.
+The volume of added or removed material is a positive magnitude. Only a material change is signed: added material is positive and removed material is negative.
 
 ```python
 import cadquery as cq

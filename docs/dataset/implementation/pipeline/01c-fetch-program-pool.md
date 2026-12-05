@@ -20,8 +20,9 @@
 - Use Parquet column projection and HF range reads. Fetching is cheap relative
   to normalization and execution.
 - Do not normalize unselected rows.
-- Preserve the metadata columns selected by `01a`, including the tier,
-  collection, and `cadevolve_program_family_id`.
+- Preserve the metadata columns selected by `01a`, plus `tier`,
+  `source_collection`, and `cadevolve_program_family_id` from `01b`'s selection
+  rows.
 - Record selected IDs that are missing from the cache.
 - Do not normalize or execute CadQuery.
 

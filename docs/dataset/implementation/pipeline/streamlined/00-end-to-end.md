@@ -31,7 +31,11 @@ authoritative end-to-end document; a pipeline stage's own doc owns its contract.
 | `02` | `NormalizedProgram` | `CadGraph` |
 | `03` | `CadGraph`, `TaskQuotaPlan`, `TargetLedger`, `ProgramCapabilityProfile` | `TaskDefinition`, `TargetLedger`, `ReleaseSelection`, control records |
 | `04` | `TaskDefinition`, `ReleaseSelection`, `NormalizedProgram`, `RenderConfig` | `ReleaseTable` |
-| `05` | `ReleaseTable`, `RenderConfig`, policy files, the task reasoning step support table, failure partitions | `ReleaseArtifacts` |
+| `05` | `ReleaseTable`, `RenderConfig`, policy files, the task reasoning step |  |
+support table, `TaskQuotaPlan` support hash, `ExternalDatasetManifest`,
+`TargetLedger`, `GraphCompletenessReport`, the run manifest, failure
+| partitions, `--known-misses`, and the `full`-mode review and absence ledgers |  |  |
+| `ReleaseArtifacts` |  |  |
 
 ## Rules
 

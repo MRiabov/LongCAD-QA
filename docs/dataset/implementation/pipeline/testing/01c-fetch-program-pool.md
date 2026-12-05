@@ -30,8 +30,9 @@ revision holds `a3`.
   change;
 - no `program_id`, `program_sha256`, `raw_program_sha256`, or
   `normalization_version` column: identity and canonical text arrive at `01d`;
-- the preserved metadata columns match `01a`'s values, including `tier`,
-  `source_collection`, and `cadevolve_program_family_id`;
+- the preserved metadata columns match `01a`'s values, plus `tier`,
+  `source_collection`, and `cadevolve_program_family_id` from `01b`'s selection
+  rows;
 - the pool holds 8 rows against a cache of 20, so unselected rows are not
   fetched;
 - the artifact's recorded identity is the selection identity plus the pinned

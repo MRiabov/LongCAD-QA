@@ -101,6 +101,8 @@ type SelectionPolicy struct { // run manifest + selection artifact
 	FeatureTagMinimum int            `parquet:"feature_tag_minimum"`
 	TagList           []FeatureTag   `parquet:"tag_list"`
 	UsableFloor       int            `parquet:"usable_floor"`
+	// RequiredIDs are pinned into the active selection before every other pass.
+	RequiredIDs []string `parquet:"required_ids"`
 }
 ```
 

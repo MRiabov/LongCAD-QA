@@ -61,11 +61,12 @@ column, so it is written once.
   label uses the same operation or CadQuery profile label template as a
   provenance clue. A missing point or a fact with no template stops the render;
   `04` does not fall back to an identifier.
-- Copy the label and the rendered description of every choice-pool entry into
-  the `choices` column. For an identity choice that description is the option
-  text `04` writes into the prompt, never the entity ID. The typed
-  distinguishing facts stay in the definition, because the release does not
-  carry them.
+- Copy the label and the release candidate of every choice-pool entry into the
+  `choices` column. For an identity choice the candidate is the rendered
+  centroid description `04` writes into the prompt, never the entity ID; for
+  every other multiple-choice format it is the answer value's canonical text.
+  The typed distinguishing facts stay in the definition, because the release
+  does not carry them.
 - Render a provenance clue's operation or CadQuery profile label from the typed
   expression with `dataset.provenance.operation_label` or `.profile_label`.
   `03b` stores no prose and no operation or profile graph ID.

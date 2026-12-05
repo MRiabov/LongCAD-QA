@@ -117,6 +117,12 @@ A check that is not in the file is not run. A report row whose check is not in
 the file is a defect. That is what makes a missing check visible: the list is
 one artifact, not a table in this document and a second table in code.
 
+For the P1 submission the three R-12 share bounds
+(`answer_meaning_share_range`, `target_category_share_cap`, and
+`clue_type_share_cap`) are `enforced`; `distinct_answer_count`,
+`answer_share_cap`, and `clue_reduction_form_release_share` are `deferred`. The
+enforced bounds block the export, and the deferred bounds measure nothing.
+
 ```yaml
 validation_mode: full
 checks:

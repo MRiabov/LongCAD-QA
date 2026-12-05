@@ -49,13 +49,12 @@ and a ledger with:
 `test_03c_classification_table` — one table drives every allocation detail to
 its class: `coverage_infeasible`, `answer_meaning_infeasible`,
 `clue_coverage_infeasible`, and `identity_quota_infeasible` to
-`structural_deficit`; `cap_conflict` to `plan_conflict`; `split_capacity_short`
-and `program_floor_short` to `capacity_deficit`; `quota_target_unassigned` to
-`capability_deficit` or `capacity_deficit` depending on the measured capability
-profiles; and `attempt_gate`, `search_budget`, `answer_candidates_exhausted`,
-and `no_cover` to `construction_deficit`. `quota_target_unassigned` is always
-`capability_deficit`: the plan marks it from the joint support and the pool
-census, so a measured profile cannot turn it into a capacity row.
+`structural_deficit`; `cap_conflict` to `plan_conflict`; `split_capacity_short`,
+`program_floor_short`, and `quota_target_infeasible` to `capacity_deficit`;
+`quota_target_unassigned` to `capability_deficit` or `capacity_deficit`
+depending on the measured capability profiles; and `attempt_gate`,
+`search_budget`, `answer_candidates_exhausted`, and `no_cover` to
+`construction_deficit`.
 
 `test_03c_capability_fallback_is_three_valued` — a cell that passed plan-time
 support and census maps to `Positive`, `Negative`, or `Unknown`. A capability
@@ -164,20 +163,20 @@ entry and never reaches the request.
 |---|---|
 | `test_03c_deficits_happy_path_adversarial` | `Test03cHappyPathAdversarial`. |
 | `test_03c_classification_table` | `Test03cClassificationTable`. |
-| `test_03c_capability_lookup` | `Test03cCapabilityLookup`. |
-| `test_03c_census_is_a_filter_not_an_oracle` | `Test03cCensusIsAFilterNotAnOracle`. |
-| `test_03c_witness_exhausted_construction_is_not_retried` | `Test03cWitnessExhaustedConstructionIsNotRetried`. |
-| `test_03c_retry_counts_only_the_applied_entry` | `Test03cRetryCountsOnlyTheAppliedEntry`. |
-| `test_03c_spend_class_retries` | `Test03cSpendClassRetries`. |
-| `test_03c_escalation_order` | `Test03cEscalationOrder`. |
-| `test_03c_round_budget_comes_from_the_plan` | `Test03cRoundBudgetComesFromThePlan`. |
+| `test_03c_capability_lookup` | `Test03cClassificationTable` covers the three-valued capability case. |
+| `test_03c_census_is_a_filter_not_an_oracle` | missing. |
+| `test_03c_witness_exhausted_construction_is_not_retried` | `Test03cConstructionStopDetails` and `Test03cRecordsAMissAtTheStopRule` cover the stop; the exhaust-not-retried case is missing. |
+| `test_03c_retry_counts_only_the_applied_entry` | `Test03cRetryAccounting`. |
+| `test_03c_spend_class_retries` | `Test03cRetryAccounting`. |
+| `test_03c_escalation_order` | `Test03cHappyPathAdversarial` exercises reassignment versus request; a focused order test is missing. |
+| `test_03c_round_budget_comes_from_the_plan` | `Test03cHappyPathAdversarial` asserts the request counts; a focused test is missing. |
 | `test_03c_settled_ledger_is_not_re_resolved` | missing; the controller still tests `expansion_round > 0`. |
-| `test_03c_program_floor_promotes_reserve` | `Test03cProgramFloorPromotesReserve`. |
+| `test_03c_program_floor_promotes_reserve` | `Test03cEmptyFloorDeltaExhaustsTheReserve` covers exhaustion; promotion is missing. |
 | `test_03c_target_request_names_families` | `Test03cTargetRequestNamesMetadataFamilies` and `Test03cProgramRequestCarriesTheFamilyConstraint`. |
-| `test_03c_structural_deficit_is_not_a_data_request` | `Test03cStructuralDeficitIsNotADataRequest`. |
+| `test_03c_structural_deficit_is_not_a_data_request` | missing. |
 | `test_03c_delta_keeps_the_selection_immutable` | missing. |
-| `test_03c_owner_accepts_the_miss` | `Test03cOwnerAcceptsTheMiss`. |
-| `test_03c_no_render_no_export` | `Test03cNoRenderNoExport`. |
+| `test_03c_owner_accepts_the_miss` | `Test03cRecordsAMissAtTheStopRule`. |
+| `test_03c_no_render_no_export` | missing. |
 | `TestSlowLoopExpandsThePool` | `TestSlowLoopExpandsThePool`. |
 | `test_03c_empty_delta_misses_per_row` | `Test03cEmptyDeltaMissesPerRow`. |
 

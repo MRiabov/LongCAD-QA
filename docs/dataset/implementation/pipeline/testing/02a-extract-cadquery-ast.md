@@ -2,11 +2,11 @@
 
 **Parent:** [`00-testing-strategy.md`](00-testing-strategy.md).
 
-**Status:** storage, expression projection, and the `filter`/`transformed`
-acceptance implemented, 2026-11-28. The AST document contract (`EX-27`) replaces
-the eight-table layout, and the happy path, CadQuery selector forms, filter
-predicate, transformed workplane, expression projection, alias, signature
-conformance, and the failure-mode cases run in
+**Status:** `partial` — storage, expression projection, and the
+`filter`/`transformed` acceptance implemented, 2026-11-28. The AST document
+contract (`EX-27`) replaces the eight-table layout, and the happy path, CadQuery
+selector forms, filter predicate, transformed workplane, expression projection,
+alias, signature conformance, and the failure-mode cases run in
 `generator/python/tests/test_s02a_extract_cadquery_ast.py` against the one
 `ast_program` row and its `ast_json` document. `import_alias` is the only import
 field (`MC-78` closed).
@@ -89,11 +89,11 @@ asserts an `AstWorkplane` with `workplane_kind = custom`,
 `frame_status = unknown`, the receiver as `derived_from_workplane_id`, and the
 argument expression.
 
-`test_02a_selector_forms` — three programs write the same CadQuery selector as a
-string, as an implicit no-argument call, and as a `cq.NearestToPointSelector`
-call. Each produces one CadQuery selector record with the face category, and
-none resolves the CadQuery selector to an entity, because evaluation belongs to
-`02b`.
+`test_02a_cadquery_selector_forms` — three programs write the same CadQuery
+selector as a string, as an implicit no-argument call, and as a
+`cq.NearestToPointSelector` call. Each produces one CadQuery selector record
+with the face category, and none resolves the CadQuery selector to an entity,
+because evaluation belongs to `02b`.
 
 `test_02a_alias_is_not_an_operation` — `alias = box` produces an alias with an
 `alias_id`, no operation ID, and it consumes an assignment index, so the next

@@ -56,7 +56,9 @@ TRANSFORM:
 
 WRITE:
 
-- `CadQueryAstExtractionResult` `(program_sha256, extractor version)` →
+- `CadQueryAstExtractionResult`
+  `(program_sha256, ast_extractor version, ast_schema_version, canonicalization version)`
+  →
   `program_id, program_sha256, normalization_version, import_alias, ast_status, ast_extraction_result_sha256, failure, document`
 - the `document` is `CadQueryAstDocument`: `operations`, `aliases`,
   `workplanes`, `profiles`, `selectors`, with expression trees inline

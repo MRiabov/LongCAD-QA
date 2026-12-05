@@ -227,7 +227,7 @@ execute.
 
 Only the row whose reassignment the controller applies has its retry counted. A
 decision the controller does not act on keeps its retry for a later pass, so no
-row records a retry for a change that did not run.
+row records a retry for a change that did not run (`TG-18`).
 
 Progress is the total remaining count over the ledger rows, measured before the
 reassignment re-runs `03b` and again after it. If the total does not fall, the

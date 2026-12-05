@@ -19,7 +19,8 @@ before task definitions are generated.
   family's split when the plan that named it is gone), the measured
   per-program capability profiles from a previous pass,
   `ProgramReassignmentRequest` records from `03c`, and a top-up target from the
-  controller (`--add-tasks N` → `release_task_count = accepted + N`).
+  controller (`--add-tasks N` → `release_task_count = the previous release
+  target + N`; in a dev sample this is `accepted + N`).
 - Output: `TaskQuotaPlan`, the initialized `TargetLedger`, the derived task
   reasoning step support table at `support/support.parquet`, and the joint
   support table at `support/joint-support.parquet`.

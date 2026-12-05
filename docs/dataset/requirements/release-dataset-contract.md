@@ -38,6 +38,7 @@ A release directory contains:
 | `manifest.json` | Release counts, versions, hashes, split counts, and coverage summaries. | One file. |
 | `dataset-card.md` | Human-readable dataset card: scope, counts, splits, provenance, that `prompt` is the user message, and the answer conventions per answer meaning — the angle convention, the positive material-volume magnitude, the signed material change, the declared position point and topology category, the membership boundary rule, and the answer precision. | One file. |
 | `failures.parquet` | Rejected programs and tasks with reasons. | One per rejection; may be empty. |
+| `family-split-registry.parquet` | Durable family-to-split assignment: one row per `cadevolve_program_family_id` in the release. | One per family. |
 
 Internal control documents are copied into the release but are not consumer
 artifacts: `review-ledger.parquet`, `absence-ledger.parquet`,
@@ -128,7 +129,8 @@ The row is derived, not judged. `disposition` is the upstream failure row's
 capacity row carries null when no failure row defines one. The ledger has no
 verdict and no reviewer, and the browser shows it read-only. A capability row
 blocks the export by its existence: it is this ledger's copy of the miss
-`extraction_capability_coverage` reports, so the review gate reads the row, not
+`extraction_capability_coverage` reports (`DS-ADR-21`), so the review gate reads
+the row, not
 a disposition on it.
 
 | Column | Format | Null | Meaning |
@@ -269,7 +271,7 @@ For the first release (P0 implementation scope):
 | Tasks | At least 10,000 |
 | Answer sets | Exactly one per task, in the same row |
 | Distinct CAD programs | At least 1,000 |
-| Training / validation / test | Approximately 70% / 15% / 15% |
+| Training / validation / test | Approximately 70% / 15% / 15% (`DS-REQ-27`) |
 | One task reasoning step | 5% target |
 | Three or more task reasoning steps | At least 80% |
 
@@ -358,7 +360,7 @@ it from there when it needs to recheck uniqueness.
 |---|---|---|---|---|
 | `task_id` | string | yes | Stable release key. It must not encode the answer. | `TaskDefinition.task_id` |
 | `definition_sha256` | string | yes | Hash of the task definition this row projects. The review ledger keys a verdict on it, so a changed definition cannot reuse a stale review. | `TaskDefinition.definition_sha256`, copied |
-| `split` | enum `train`, `validation`, `test` | yes | Split assignment. The same CADEvolve program family stays in one split. | `TaskDefinition.split` |
+| `split` | enum `train`, `validation`, `test` | yes | Split assignment. The same CADEvolve program family stays in one split (`DS-REQ-27`). | `TaskDefinition.split` |
 | `prompt` | string | yes | Dataset user message: program text, question, task clues, and choices. A harness adds its own system prompt, answer instruction, and submission tool. | Rendered by `04` render prompt and choices |
 | `prompt_sha256` | string | yes | Content hash of `prompt`. | SHA-256 of the `prompt` UTF-8 bytes |
 | `program_id` | string | yes | Stable program key shared by tasks from the same CadQuery program. | `TaskDefinition.program_id` |
@@ -370,7 +372,7 @@ it from there when it needs to recheck uniqueness.
 | `clue_reduction_form_profile` | list of struct `{clue_type, clue_reduction_form}` | yes | Ordered clue type and clue reduction form of every task clue, one entry per `clue_types` entry. `clue_reduction_form` is null for a clue that carries no reference (`DS-REQ-19`). | `TaskDefinition.clue_reduction_form_profile` |
 | `clue_operations` | list of enum | yes | Ordered clue operation of every task clue, one entry per `clue_types` entry. The release review gate and the evaluation report read it as the predicate slice; it is empty exactly when `clue_types` is empty. | The clue operation of `TaskDefinition.task_clues[].check` |
 | `answer_format` | enum | yes | Format the LLM model must return. | `TaskDefinition.answer_format` |
-| `choices` | list of struct `{label, candidate}`, both strings | yes | The multiple-choice pool: the position label and the description the prompt shows for that option. An identity choice's `candidate` is that rendered, measure-qualified centroid description, never the entity ID. Empty for every other answer format. | `TaskDefinition.choice_pool`, label and choice description |
+| `choices` | list of struct `{label, candidate}`, both strings | yes | The multiple-choice pool: the position label and the release candidate. For an identity choice the candidate is the rendered, measure-qualified centroid description, never the entity ID; for every other multiple-choice format it is the answer value rendered at the release precision. Empty for every other answer format. | `TaskDefinition.choice_pool`, label and choice description |
 | `answer_meaning` | enum | yes | What the answer is about. | `TaskDefinition.answer_meaning` |
 | `geometry_required` | boolean | yes | Whether at least one task reasoning step (a task clue step, a reference condition step, or the task answer step) depends on the built shape. | `TaskDefinition.geometry_required` |
 | `gold_answer` | `AnswerValue` struct | yes | The gold answer, tagged by `kind`. A numeric value is exact, not rounded to the release precision. | `TaskDefinition.gold_answer` |
@@ -437,10 +439,12 @@ description basis — the centroid `description_point` for an identity choice, t
 typed distinguishing facts otherwise — stays in the task definition, because the
 release does not need it.
 
-The `prompt` column is answer-free. It must not contain the answer value the
-label denotes, content derived from that answer value, hidden entity
-identifiers, or scoring data. A multiple-choice label is not answer data: the
-prompt lists every label, and which one is correct is not stated.
+The `prompt` column is answer-free by construction. It must not contain the
+answer value the label denotes, content derived from that answer value, hidden
+entity identifiers, or scoring data. The `05` scan for these is advisory
+(`DS-ADR-29`): a collision is a warning and does not block the export. A
+multiple-choice label is not answer data: the prompt lists every label, and
+which one is correct is not stated.
 
 `gold_answer` is checked against `answer_format`:
 

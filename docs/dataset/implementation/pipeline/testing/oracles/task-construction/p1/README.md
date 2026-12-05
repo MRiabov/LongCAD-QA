@@ -4,8 +4,8 @@
 
 These are the hand-authored P1 gold tasks. The owner reviewed the set: each
 record's `verification` block is its current verdict, and the gold queries pass.
-Ten records under `p1/` are verified, and `stacked-vertex-position-step-8` in
-the parent directory is the eleventh verified P1 record. They are design
+Eleven records under `p1/` are verified, and `stacked-vertex-position-step-8`
+in the parent directory is the twelfth verified P1 record. They are design
 evidence, not constructor
 oracles yet; the P1 constructor is `P1-W6` (vocabulary) and `P1-W7` (multi-step
 reference), and a record moves to the parent directory when its vocabulary

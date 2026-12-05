@@ -23,10 +23,10 @@ TRANSFORM:
     `clue_coverage_infeasible`, `identity_quota_infeasible` →
     `structural_deficit`
   - `cap_conflict` → `plan_conflict`
-  - `split_capacity_short`, `program_floor_short` → `capacity_deficit`
-  - `quota_target_unassigned` → `capability_deficit`; the plan marks it from the
-    joint support and the pool census (`TG-32`), so the capability profile is a
-    fallback witness, not the plan's evidence
+  - `split_capacity_short`, `program_floor_short`, `quota_target_infeasible` →
+    `capacity_deficit`
+  - `quota_target_unassigned` → `capability_deficit` when no measured capability
+    profile has the capability, otherwise `capacity_deficit`
   - `attempt_gate`, `search_budget`, `answer_candidates_exhausted`, `no_cover` →
     `construction_deficit`
 - `DeficitClass` is closed:
@@ -127,4 +127,5 @@ WRITE:
   remaining counts, useful feature tags, collections or family constraints,
   `extend | target`, requested program count, maximum graph-build budget,
   reason, plan version
-- `AcceptedMiss` → target, remaining count, `MissReason`, owner, plan version
+- `AcceptedMiss` → target, remaining count, `MissReason`, owner, plan version,
+  supply identity

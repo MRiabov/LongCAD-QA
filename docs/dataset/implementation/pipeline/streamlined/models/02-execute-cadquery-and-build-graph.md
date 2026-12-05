@@ -446,6 +446,11 @@ class CadFeatureSolidStateEffectDelta(BaseModel):
     evidence: EffectEvidence
 
 
+class RegionSign(StrEnum):
+    ADDED = "added"
+    REMOVED = "removed"
+
+
 class TopologyRelationKind(StrEnum):
     FACE_HAS_EDGE = "face_has_edge"
     EDGE_HAS_VERTEX = "edge_has_vertex"
@@ -484,6 +489,34 @@ class RuntimeEvidenceRef(BaseModel):
     artifact_field: str | None = None
 
 
+class RuntimeRegionRow(BaseModel):
+    """One runtime_regions row; a region is one measured material change."""
+
+    program_id: str
+    program_sha256: str
+    region_id: str = Field(pattern=r"^region:")
+    operation_id: str
+    region_sign: RegionSign
+    before_state_id: str | None = None
+    after_state_id: str
+    volume: float
+    area: float = Field(ge=0)
+    bbox_min: Point3D
+    bbox_max: Point3D
+    centroid: Point3D
+
+
+class RuntimeProfileAreaRow(BaseModel):
+    """One runtime_profile_areas row; the sketch face area one operation consumes."""
+
+    program_id: str
+    program_sha256: str
+    profile_id: str
+    operation_id: str
+    area: float = Field(ge=0)
+    kernel_call: str
+
+
 class CadQueryRuntimeExtractionSuccess(BaseModel):
     program_id: str
     program_sha256: str
@@ -494,6 +527,8 @@ class CadQueryRuntimeExtractionSuccess(BaseModel):
     workplane_frames: list[WorkplaneFrameCapture]
     selector_results: list[CadQuerySelectorResult]
     effect_deltas: list[CadFeatureSolidStateEffectDelta]
+    regions: list[RuntimeRegionRow]
+    profile_areas: list[RuntimeProfileAreaRow]
     point_probes: list[PointProbe]
     pair_distances: list[PairDistance]
     runtime_topology: list[RuntimeTopology]

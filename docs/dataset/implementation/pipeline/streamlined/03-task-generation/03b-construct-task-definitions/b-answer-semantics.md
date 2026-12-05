@@ -20,8 +20,8 @@ TRANSFORM:
   number or integer; topology change → integer
 - multiple choice is a presentation wrapper valid for every answer meaning;
   `native_answer_format` records the meaning's format and `answer_format`
-  records the requested wrapper; the plan's `answer_format` target selects the
-  wrapper, and a format that cannot express the meaning is not used
+  records the requested wrapper, projected from the meaning plan; a format that
+  cannot express the meaning is not used
 - the answer step exists unless the answer is the target identity
 
 WRITE:

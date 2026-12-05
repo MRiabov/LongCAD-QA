@@ -34,7 +34,6 @@ records the entity, and a scalar target is P1 (`DS-REQ-42`).
 | [`03b`](pipeline/03-task-generation/03b-construct-task-definitions/README.md#open-questions) | Q6 | P2 | `P2-W1` only | How are plausible, deterministic near-miss choices generated and validated? |
 | [`03b`](pipeline/03-task-generation/03b-construct-task-definitions/README.md#open-questions) | Q7 | P2 | The dev-run cost of a fully reused `03b` pass | Does a fully reused `03b` part still pay the `02c` part decode, and should the pass probe its dev entries before decoding? |
 | [`dataset-implementation-plan.md`](../../../plans/nov/21/dataset-implementation-plan.md#p1-work-list) | — | P1 | Nothing scheduled; decides whether R-16 stays a P1 requirement | Is `P1-W2` withdrawn or moved to `P2` now that no transfer evaluation is run? |
-| [`release-checks.md`](pipeline/05-validate-and-export-release/release-checks.md) | — | P1 | The 2026-12-04 export gate | Are the P1 balance bounds `enforced` or `reported` for the submission? |
 | [`03d-select-release-tasks.md`](pipeline/03-task-generation/03d-select-release-tasks.md#open-questions) | Q1 | P1 | The P0 release gate and `release-checks.yaml` step rows | Does P0 remain a safety-net release now that the selection keeps every implemented value? |
 | [`task-structure.md`](../requirements/task-structure.md#8-open-questions) | Q11 | P1 | `P1-W6`, and the P0 CadQuery profile row | Which shape-derived reading, if any, closes the CadQuery profile cell now that its construction-only form is rejected? The path categories are withdrawn (`DS-REQ-50`). |
 | [`task-structure.md`](../requirements/task-structure.md#8-open-questions) | Q12 | P1 | The aggregated vertex named-set read and the `reference-forms.md` vertex row | Which scalar orders an aggregated reference over a vertex set, given that a vertex has no size scalar? |
@@ -178,34 +177,6 @@ accepted-shortfall record, and the `answer_meaning_share_range` disposition.
 **To close it.** Change `balance.yaml` and the release-check disposition, add
 the test, then delete this entry and the canonical one.
 
-### P1 balance bounds: enforced or reported
-
-**Owner:**
-[`release-checks.md`](pipeline/05-validate-and-export-release/release-checks.md)
-· **Priority:** P1 · **Blocks:** the 2026-12-04 export gate.
-
-**Question.** For the submission, do the P1 balance bounds block the export, or
-are they reported?
-
-**What is settled.**
-
-- `P1-W3` adds the P1 bounds: no CAD model above 1%, no clue type above 25%,
-  answer-meaning shares, at least 1,000 distinct answers (`PRD` §10, R-11,
-  R-12).
-- `05` gives every check a disposition: `enforced` blocks until the owner
-  accepts the miss into `known_misses`, `reported` records a non-blocking miss,
-  and `deferred` reports no outcome.
-- A `reported` miss is not a known miss, because there is nothing to accept.
-
-**What a resolution must settle.** One disposition per bound. `enforced` makes
-the submission wait for a clean balance or a written acceptance; `reported`
-publishes the imbalance in the card and lets the export proceed. The submission
-date makes this the difference between a blocked export and a release with a
-recorded limitation.
-
-**To close it.** Set the disposition in `release-checks.md` and
-`generator/config/release-checks.yaml`, then delete this entry.
-
 ### 03d Q1 — P0 safety-net release after the vocabulary change
 
 **Owner:**
@@ -331,7 +302,7 @@ but the construction-only list does not: a target/answer pair can be declared
 ineligible without one. If `03b` does not enforce the list, a P1 release can
 contain a task the owner would reject as a gold record. If it does, an attempt
 on a gap cell becomes a failure row rather than a request, which changes the
-deficit ledger and the `P1-W6` work.
+target ledger and the `P1-W6` work.
 
 **What a resolution must settle.** Whether `03b`/`P1-W6` reject the
 construction-only list as `no_cover` or `shortcut_resistance`; whether the

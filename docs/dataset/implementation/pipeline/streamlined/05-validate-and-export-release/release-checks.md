@@ -9,8 +9,11 @@ READ:
 
 - `release-checks.yaml` → `validation_mode`, `review_gate`, the ordered check
   list, each check's `id`, `arithmetic`, `scope`, `dimension`, `value`,
-  `minimum_value`, bounds, disposition, and `known_misses`
-- `balance.yaml` → `dimensions`, `release.splits`, `release.share_tolerance`
+  `minimum_value`, bounds, and disposition
+- `--known-misses` → the accepted misses, each with `check_id`, `scope`,
+  `value`, `reason`, and `owner`
+- `balance.yaml` → `dimensions`, `task_reasoning_step_share`,
+  `release.splits`, `release.share_tolerance`
 - the support-table derivation → `supported_values`
 - `ReleaseTable` → observed counts
 
@@ -24,6 +27,9 @@ TRANSFORM:
   schema version must equal the plan's
 - `reference_share(scope, dimension, value) = policy_share(value) / sum(policy_share(x) for x in supported_values(scope, dimension))`;
   scope is a task reasoning step count or `release`
+- the step-share mapping is normalized over the plan's declared step set
+  before comparison; a 1–5 plan compares the 5/10/30/25/15 weights as
+  5.9/11.8/35.3/29.4/17.6
 - `05` holds no share of its own
 - run exactly the checks in the file; a check not in the file is not run, and a
   report row whose check is not in the file is a defect
@@ -40,6 +46,9 @@ TRANSFORM:
   release table": its observed side is the declared capability cells with
   `actual_count > 0` in at least one `GraphCompletenessReport`, and both sides
   are drawn from the declared set so `unexpected` is empty
+- a derived cell is covered only when its row has `present = true` and
+  `disposition = complete`; a missing primitive is `extractor_gap`, and a rule
+  that cannot name its primitives is `contract_gap`, and neither covers
 - outcome is `pass | miss | infeasible | not_applicable | deferred`; disposition
   is `enforced | reported | deferred`
 - an `enforced` miss blocks the export until the owner accepts it and it is
@@ -72,8 +81,9 @@ TRANSFORM:
 - `share_target`: `minimum_count = ceil((target - tolerance) * denominator)`,
   `maximum_count = floor((target + tolerance) * denominator)`
 - `set_equal`: the observed value set equals the declared set
-- the denominator is the task count, or the clue occurrence count for a
-  clue-scoped check
+- the denominator is the task count, the clue occurrence count for a
+  clue-scoped check other than `clue_reduction_form`, and for
+  `clue_reduction_form` the number of clue occurrences that carry a reference
 - a lower bound rounds up and an upper bound rounds down, so an accepted count
   is inside the range in shares too
 

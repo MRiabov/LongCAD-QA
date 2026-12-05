@@ -97,8 +97,15 @@ TRANSFORM:
 WRITE:
 
 - `CadQueryRuntimeExtractionSuccess` `(cache_key)` →
-  `program_id, program_sha256, ast_extraction_result_sha256, environment record, operation_recordings, shape_snapshots, workplane_frames, selector_results, effect_deltas, regions, profile_areas, point_probes, pair_distances, final_state_id, runtime_extraction_result_sha256`
-- `runtime_*` Parquet tables
+  `program_id, program_sha256, ast_extraction_result_sha256, environment record,
+  operation_recordings, shape_snapshots, workplane_frames, selector_results,
+  effect_deltas, regions, profile_areas, point_probes, pair_distances,
+  runtime_topology, final_state_id, runtime_extraction_result_sha256`
+- `runtime_program`, `runtime_recordings`, `runtime_states`,
+  `runtime_entities`, `runtime_topology`, `runtime_workplanes`,
+  `runtime_selectors`, `runtime_point_probes`, `runtime_pair_distances`,
+  `runtime_effects`, `runtime_regions`, `runtime_profile_areas`, and
+  `runtime_failures` Parquet tables
 - `timings.parquet`, the per-program execution timing report; it is outside the
   runtime hash and the unit identity
   ([`scope-constants.md`](../../scope-constants.md#4-per-program-execution-timing-table))

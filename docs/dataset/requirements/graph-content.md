@@ -497,7 +497,7 @@ what produced it.
 | `adjacent_to` | derived from the topology records |
 | `coplanar_with`, `coaxial_with` | derived from geometry, with the tolerance from section 4.2 |
 | `angle` | a derived predicate (`DS-REQ-39`): the exact rule and its primitive references, evaluated at read time |
-| `distance` | measured by the kernel for a pair with a face or a curved edge; a derived predicate for two vertices or two straight edges (`DS-REQ-41`) |
+| `distance` | measured by the kernel for a pair with a face or a curved edge; a derived predicate for two vertices or two straight edges (`DS-REQ-41`, `DS-ADR-22`) |
 | `adds_material`, `removes_material`, `part_of` | derived from the feature and region records |
 | `is_inside` | measured by the kernel, from the solid state and a point literal |
 

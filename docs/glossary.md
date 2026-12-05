@@ -1356,7 +1356,9 @@ stages.
 
 The training and evaluation stack. The previous package was deleted on
 2026-11-21 and is preserved by the tag
-`before-deleting-the-old-generator-and-harness`; the stack is being rebuilt.
+`before-deleting-the-old-generator-and-harness`. Whether it is rebuilt,
+replaced, or retired is the owner's later decision; only the evaluation runner
+exists today.
 
 ---
 

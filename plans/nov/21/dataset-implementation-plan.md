@@ -172,7 +172,7 @@ depends on it.
 | `P0-W3c` | R-19 | Absence, rejection, and residual accounting | Every absence has a ledger row and blocks where the contract says; residual sample meets the release bound | Done 2026-11-30 for the accounting contract — the current pool ledger accounts for all 284 failure rows with 19 `extractor_gap` blockers (12 `missing_state`, 5 `fingerprint_collision`, 2 `internal`), and the `v2` residual sample is 300/300 clean over the 1,216-program release pool at `cadqa-graph-rules-w10`; the `03b` deficit ledger is derived at scale (2,653 construction deficits, all `no_request`); the owner waived the 19 rows on 2026-11-30 (1.3% of 1,475 programs, inside the 5% budget), and `P0-W6c`'s gate reads the accepted-absence document; the full-mode wiring and the review gate are `P0-W6c` |
 | `P0-W4a` | R-1, R-2, R-4, R-6–R-9, R-15, R-17, R-19 | Clue search and the first golden records (`03b-M2`): construction plumbing, the `TG-10` rules, and the owner definition gate | Golden records match; property tests hold; owner accepts 15–30 definitions | Deferred 2026-11-28 — the owner waived the full definition review after a partial scene check; `P0-W4b` may proceed, and the deferred review moves to the W6a/W6c checkpoints |
 | `P0-W4b` | R-1–R-4, R-6–R-9, R-15, R-17, R-19 | Full P0 task vocabulary, multiple choice, and yield (`03b-M3`) | Every matrix row carries a verified oracle, the constructed golden record, or a recorded deferral; property tests hold; limits measured; yield measured | Closed 2026-12-01 — vocabulary, property tests, limits, and yield measured; the five records and the two rejected records are review history; `Identity` and `Multiple choice` are carried by the `P0-W6a` constructed golden record. The 2026-12-02 region rejection leaves the CadQuery profile and region rows uncovered, so whether the item reopens is the open question `P0-W4b closure with uncovered rows` |
-| `P0-W5` | R-7–R-10, R-13, R-15 | Quota allocation and deficit accounting (`03a`, `03c`) | A planned release over the real pool with reconciled counts and a deficit ledger | Closed 2026-12-01 — the support table, the plan projection, the deficit ledger, the `03c` fast and slow loops, and the real-pool plan revision are implemented; the full-pool plan cost is measured and fixed (`03a` census bounded and filtered, `O9` of the nov-28 rerun plan) |
+| `P0-W5` | R-7–R-10, R-13, R-15 | Quota allocation and deficit accounting (`03a`, `03c`) | A planned release over the real pool with reconciled counts and a target ledger | Closed 2026-12-01 — the support table, the plan projection, the target ledger, the `03c` fast and slow loops, and the real-pool plan revision are implemented; the full-pool plan cost is measured and fixed (`03a` census bounded and filtered, `O9` of the nov-28 rerun plan) |
 | `P0-W6a` | R-6, R-7, R-17 | `04` full projection: prompts and choices | Prompt and choice tests pass; the constructed identity golden record carries `Identity` and `Multiple choice`; sample row is answer-free | Closed 2026-12-01 — clue, reference, provenance, and choice-description rendering and their tests landed; the constructed identity golden record is pinned and compared; the owner's pool review against `prompt-content.md` §5 closed with the item |
 | `P0-W6b` | R-1–R-4, R-6–R-10, R-13–R-15, R-17–R-19 | `05` full validation and release contracts | Every P0 check green or `known_miss`; export blocks on an extraction gap | Closed 2026-12-01 — the checks landed, the pass condition is met, and the `full` export path is wired by `P0-W6c` |
 | `P0-W6c` | R-14, R-17, R-19 | Review queue, ledgers, and the export gate | Missing review cell blocks export; absence and residual ledgers reconcile | Closed 2026-12-01 — browser queue, clue colours, `pending`, ledger views, review-coverage view, and ledger carry landed; `04` carries `definition_sha256`; `05` reads all three ledgers and the accepted-absence document, writes the absence ledger before the review gate, and the orchestrator accepts `full` |
@@ -506,7 +506,7 @@ at the pinned revision.
   the ledger.
 
 **Landed.** `05` derives the ledger from the failure partitions, the
-`GraphCompletenessReport` set, and the deficit ledger; it writes the ledger
+`GraphCompletenessReport` set, and the target ledger; it writes the ledger
 before the review gate and blocks on a capability cell, an `extractor_gap` row,
 a duplicate program rejection, or a missing program identity. `02c` report rows
 carry `relation:<relation_kind>@<subject_kind>-><object_kind>` and
@@ -896,9 +896,9 @@ real graphs.
 ## P0-W5 — quota allocation and deficit accounting (`03a`, `03c`)
 
 - `03a`: quota allocation, the conditional share, the support table
-  (`support/support.parquet`), the split assignment, and the warmup label.
+  (`support/support.parquet`), and the split assignment.
 - `03c`: the seven deficit classes, the fast and slow loops, the three-round
-  20% stop rule, and the deficit ledger.
+  20% stop rule, and the target ledger.
 
 **The M2-only revision was the `P0-W4a` sample.** Its first `03a` revision
 named only `solid_state`/`volume`, `face`/`area`, and `edge`/`length`, because a
@@ -907,11 +907,11 @@ failure rows, not tasks. `P0-W4b` implements the full P0 task vocabulary, so
 the plan revision names every P0 cell the support table marks supported at step
 counts 1–5 (`PlanVersion` 3). The support table and its
 `support/support.parquet` artifact are derived and written by `03a`; the
-expected `pipeline/testing/support-table.json`, the deficit ledger, the
+expected `pipeline/testing/support-table.json`, the target ledger, the
 controller, and one exercised slow-loop round are in place.
 
 **Pass condition.** A planned release over the real pool with counts reconciled
-at every pipeline stage, a deficit ledger, and one exercised slow-loop round.
+at every pipeline stage, a target ledger, and one exercised slow-loop round.
 
 **State.** The full P0 plan revision (`PlanVersion` 3) is implemented: `03a`
 derives the census, derives the support table over the coverage fixture set,
@@ -1291,7 +1291,7 @@ planning defect, not a scheduling choice.
 | R-10 at least 1,000 CAD models | `P0-W5`, `P0-W6b` |
 | R-13 splits do not overlap | `P0-W5`, `P0-W6b` |
 | R-14 the test set is never trained on | `P0-W6b`, `P0-W6c`, `P0-W7` |
-| R-15 the warmup subset is labeled | `P0-W4a`, `P0-W4b`, `P0-W5`, `P0-W6b` |
+| R-15 one-step tasks are included, not hidden | `P0-W4a`, `P0-W4b`, `P0-W5`, `P0-W6b` |
 | R-17 a careful human understands every task | `P0-W2`, `P0-W4a`, `P0-W4b`, `P0-W6a`, `P0-W6c`, `P0-W7` |
 | R-18 the dataset is reproducible | `P0-W2`, `P0-W6b`, `P0-W7` |
 | R-19 nothing disappears silently | `P0-W2`, `P0-W3a`, `P0-W3b`, `P0-W3c`, `P0-W4a`, `P0-W4b`, `P0-W5`, `P0-W6b`, `P0-W6c` |
@@ -1339,7 +1339,7 @@ points into passes and names the seams they do not cover.
 | `P0-W3c` | the absence and residual ledgers | Does every absence account for an upstream subject, and does the sample contain a residual defect? | the dataset browser's read-only absence and residual ledger views; the absence view can hold the pre-release derivation before the first `05` export | `P0-W5` and the `P0-W6c` review gate | per the sampling policy |
 | `P0-W4a` | the rendered definition sample | The quality gate before scale: 15–30 constructed definitions on real graphs, rendered through `04` and `05` `skeleton`, at least one per M2 target/answer group (`solid_state`/`volume`, `face`/`area`, `edge`/`length`). The owner waived the full review on 2026-11-28 because the skeleton prompt does not render clues; the deferred review moves to `P0-W6a`. | the dataset browser Tasks view over the rendered sample and its task review rows | `P0-W4b` (waived 2026-11-28; W4b may proceed); the sample comes from the first M2-only `P0-W5` plan revision | ~1–2 h |
 | `P0-W4b` | the full-vocabulary sample and yield | Does every matrix row have a real definition or a recorded deferral, and does the yield number support the release task count? | the dataset browser sample (definitions mode until `P0-W6a` renders prompts) and the [yield report](../../../docs/dataset/implementation/devtools/yield-report.md) | `P0-W5` | ~1–2 h |
-| `P0-W5` | the deficit ledger | Accept or reject each miss and each expansion round. `known_misses` is an owner decision. | deficit ledger and plan | `P0-W6b` | ~30 min |
+| `P0-W5` | the target ledger | Accept or reject each miss and each expansion round. `known_misses` is an owner decision. | target ledger and plan | `P0-W6b` | ~30 min |
 | `P0-W6a` | the first rendered prompts | Does each prompt read as a question, is the answer absent, and do the clue-bound entities resolve to the labelled scene entities? | the dataset browser Tasks view on the rendered release and its task review rows | `P0-W6b` | ~1 h |
 | `P0-W6b` | the release checks and answer columns | Does every P0 check report a real pass or a justified `known_miss`, and are the answer columns the ones the grader uses? | release manifest and dataset card; the dataset browser for the sampled rows | `P0-W7` | ~1 h |
 | `P0-W6c` | the blocking review gate | Every required sampling cell has a current `pass`; a `defect` blocks the export. | the dataset browser review queue and the task review ledger | export | per the sampling matrix |

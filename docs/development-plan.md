@@ -1,9 +1,9 @@
 # Development plan
 
-**Status:** active, 2026-10-07. Based on the plan
-`plans/oct/7/restructure-docs.md`. This is the project-level plan (what to build
-and in what order); the restructure plan is about how the docs are organised. A
-live, owner-facing checklist lives in `_audit/owner-audit-todo.md`.
+**Status:** active, updated 2026-12-01 (initial version 2026-10-07). Based on
+the plan `plans/oct/7/restructure-docs.md`. This is the project-level plan (what
+to build and in what order); the restructure plan is about how the docs are
+organised. A live, owner-facing checklist lives in `_audit/owner-audit-todo.md`.
 
 ## Goal
 
@@ -57,6 +57,8 @@ owner-facing checklist is `_audit/owner-audit-todo.md` (group C); the program is
   (`train_and_eval/grading/grade.py::grade_public_private`) versus the reward
   (`train_and_eval/...::reward_cadqa`); `run_code` sandbox isolation; vLLM
   versus transformers output parity; SFT prompt masking; the environment pins.
+  These paths were deleted on 2026-11-21; the list is historical, and Phase 0a
+  records the deletion.
 - Consolidate one runnable verification command per pipeline step (see
   `docs/dataset/requirements/PRD.md`,
   `train-and-eval/fine-tuning/requirements.md`).

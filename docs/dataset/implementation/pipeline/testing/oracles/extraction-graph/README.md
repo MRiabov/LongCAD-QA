@@ -13,10 +13,12 @@ record that establishes each one.
 
 It is the calibration set for the completeness checker in
 [`../../../extraction/graph-completeness.md`](../../../extraction/graph-completeness.md).
-The production checker compares the graph with the upstream extraction records;
-the oracle proves that the rule table that check applies matches a human on the
-sampled programs. The kernel oracle is a development-time expectation origin; it
-is not a pipeline stage, and it never runs on the production pool.
+The planned production checker compares the graph with the upstream extraction
+records; today only the record shape is validated by
+`TestExtractionGraphOracleRecords`, and the descriptor, entity, relation, and
+measurement comparison is not written. The kernel oracle is a development-time
+expectation origin; it is not a pipeline stage, and it never runs on the
+production pool.
 
 It is not a coverage fixture. A coverage fixture is a program chosen to exercise
 a capability. An oracle is a program whose expected output a human has checked.
@@ -228,7 +230,7 @@ vacuously.
 
 ## 7. Comparison
 
-The checker:
+The checker is not written. When it lands, it:
 
 1. resolves every entity descriptor against the actual graph in the scope;
 2. compares the resolved entity set with the oracle entity set;

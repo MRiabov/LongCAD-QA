@@ -115,4 +115,6 @@ WRITE:
 - `support/joint-support.parquet` — one split-independent row per
   `(step, target_category, answer_meaning)` with its witness and observed clue
   types and reduction forms
-- the census and capability profiles are fields of `TaskQuotaPlan`
+- the per-program census (`program_census`) and family roll-up
+  (`family_profiles`) are fields of `TaskQuotaPlan`; the measured capability
+  profile is a separate Parquet table written by `03b`

@@ -31,8 +31,9 @@ scoped to this module live in `decisions.md`.
 
 - `TaskDefinition` records, one per accepted candidate task, with the answer
   evidence and the answer-equivalent set;
-- `TargetLedger`, carrying every target's accepted and remaining count, the
-  measured per-program capability profile, and the deficit/decision record;
+- `TargetLedger`, carrying every target's accepted and remaining count and the
+  deficit/decision record;
+- the measured `ProgramCapabilityProfile` Parquet table, written by `03b`;
 - a `ReleaseSelection` naming the selected `task_id`s and the unselected
   candidates;
 - control records from `03c`: `ProgramReassignmentRequest`, `ProgramRequest`,

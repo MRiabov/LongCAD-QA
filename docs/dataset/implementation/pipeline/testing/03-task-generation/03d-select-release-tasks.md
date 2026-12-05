@@ -7,7 +7,7 @@
 
 The tests live in
 `generator/internal/stages/03-task-generation/03d-select-release-tasks/`.
-The 2,000-definition fixture scale below is indicative: the parity fixture
+The 1,200-definition fixture scale below is indicative: the parity fixture
 scales the task floor for runtime and pins the shipped floor separately, because
 the arithmetic is the same at either size.
 
@@ -90,10 +90,11 @@ cap pair is not recorded.
 | `test_03d_balance_ranks_by_deficit` | `TestScarceHardCellIsSelectedBeforeASurplusEasyCell` (selection order, not only totals); a dedicated two-candidate balance test is missing. |
 | `test_03d_release_caps` | `TestRemovedReleaseCapChangesTheRelease` (a cap keeps a surplus candidate out; removing it ships an over-cap release). |
 | `test_03d_infeasible_and_known_miss` | `TestInfeasibleCapIsRecordedAsInfeasible`; the `known_miss` proposal is the enforced-miss branch of `outcomeFor`. |
-| `test_03d_release_check_set` | `TestReleaseCheckParity` (per-step and per-split rows, the 80% floor, the P0 step set, both floors) and `TestReleaseCheckPolicyOwnsTheTenThousandFloor`. |
+| `test_03d_release_check_set` | `TestReleaseCheckParity` (per-step and per-split rows, the 80% floor, the plan's declared step set, both floors) and `TestReleaseCheckPolicyOwnsTheTenThousandFloor`. |
 | `test_03d_clue_repair` | `TestRepairsAClueRowImbalanceWithoutDroppingCoverage`. |
 | `test_03d_repair_preserves_coverage` | `TestRepairRejectsASwapThatBreaksAMinimum`. |
 | `test_03d_prompt_identity_unique` | `TestOneDefinitionPerPromptIdentity`. |
+| `test_03d_selection_keeps_implemented_values` | `TestSelectionKeepsEveryImplementedValue`. |
 | `test_03d_deterministic` | `TestDeterministicForAFixedPoolAndSeed`. |
 | `test_03d_before_04` | `TestRenderRendersOnlyTheSelectedTasks` and `TestRenderRefusesASelectionOutsideThePool` in `04`, plus the run wiring; a focused pipeline test is missing until `03d` is a selectable stage. |
 | `test_03d_release_check_parity` | `TestReleaseCheckParity`, `TestBypassedSelectionFailsTheReleaseChecks`, `TestRemovedReleaseCapChangesTheRelease`, `TestJointlyInfeasibleCoverageAndCap`. |

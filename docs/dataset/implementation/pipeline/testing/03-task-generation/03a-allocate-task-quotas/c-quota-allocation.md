@@ -169,8 +169,8 @@ exists.
 - `test_03a_step_bound_routing` — a program whose census
   `max_task_reasoning_step_count` for a target category and answer meaning is
   below a target's step count is not eligible for that target. When no program
-  supports the step count, the plan records `coverage_infeasible` instead of
-  assigning an attempt that cannot succeed.
+  supports the step count, the plan records `quota_target_unassigned` with
+  `remaining = 0` instead of assigning an attempt that cannot succeed.
 
 ## What this does not prove
 

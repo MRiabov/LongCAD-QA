@@ -87,8 +87,9 @@ underfilled lower step before selection (`TG-34`). The split total is the sum of
 its step rows.
 
 `fill.exploration_budget` authorizes a probe, not a target above the measured
-maximum. The scheduler probes `probe_step = measured_max + 1` up to the budget,
-and schedules a target at that step only after `probe_status = measured`
+maximum (`TG-30`). The scheduler probes `probe_step = measured_max + 1` up to
+the budget, and schedules a target at that step only after
+`probe_status = measured`
 ([`a-construction.md#bounded-maximum-step-probe`](a-construction.md#bounded-maximum-step-probe)).
 With no capability profile, the upper bound is
 `min(census_max_task_reasoning_step_count, max_task_reasoning_step_count)` and

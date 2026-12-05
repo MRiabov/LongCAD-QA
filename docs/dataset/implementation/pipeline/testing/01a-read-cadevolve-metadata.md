@@ -6,6 +6,11 @@
 [`../01a-read-cadevolve-metadata.md`](../01a-read-cadevolve-metadata.md), with
 the artifact identity in [`../../artifacts.md`](../../artifacts.md).
 
+**Implementation:** `TestRunPreservesFeatureTags` covers the feature-tag round
+trip and `TestPipelineStage01aRestoresTheMetadataPartFromTheSharedCache` covers
+the shared-cache restore. The other labels below are contract IDs without a
+test yet.
+
 ## Happy-path integration test (test-first, adversarial)
 
 `test_01a_metadata_happy_path_adversarial` — reads a small CADEvolve cache
@@ -49,7 +54,7 @@ that requests the column fails on this fixture, so the test proves the
 projection.
 
 `test_01a_row_group_merge` — the fixture written as one file, as two row groups,
-and as two files all read to the same rows in the same order. Two files also
+and as two files all read to the same rows, keyed by `source_id`. Two files also
 prove that a file boundary is not a row boundary: no row is split or repeated.
 
 `test_01a_shared_cache_restore` — a second run directory whose external dataset
