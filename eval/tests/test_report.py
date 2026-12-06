@@ -15,7 +15,7 @@ from eval.contracts import (
 from eval.prompts import load_prompts
 from eval.providers.base import ProviderContext
 from eval.providers.scripted import ScriptedProvider
-from eval.report import build_report
+from eval.report import TaskOutcomes, _cells, build_report
 from eval.runner import RunRequest, run
 from eval.tests.helpers import write_grades, write_prompt_only, write_release
 
@@ -108,6 +108,32 @@ def test_cell_rate_is_the_mean_of_task_rates(tmp_path: Path) -> None:
     assert report.total_tasks == 5
     assert report.total_outcomes == 10
     assert report.total_correct == 5
+
+
+def test_a_repeated_clue_counts_its_task_once() -> None:
+    tasks = [
+        TaskOutcomes(
+            task_id=f"cadqatask:test-{index}",
+            answer_meaning="position",
+            answer_format="number",
+            step=1,
+            clue_types=("measurement", "measurement", "relation"),
+            clue_operations=("length", "length", "area"),
+            outcomes=2,
+            correct=1,
+        )
+        for index in range(5)
+    ]
+
+    cells = _cells(tasks, Mode.NO_TOOLS)
+    for slice_name in ("clue_type", "clue_operation"):
+        clue_cells = [cell for cell in cells if cell.slice_name == slice_name]
+        assert clue_cells
+        for cell in clue_cells:
+            assert cell.tasks == 5
+            assert cell.outcomes == 10
+            assert cell.correct == 5
+            assert cell.rate == 0.5
 
 
 def test_few_tasks_are_underpowered(tmp_path: Path) -> None:

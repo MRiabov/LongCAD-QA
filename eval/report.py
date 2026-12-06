@@ -128,9 +128,13 @@ def _cells(tasks: list[TaskOutcomes], mode: Mode) -> list[CellResult]:
         groups.setdefault(("task_reasoning_step_count", str(task.step)), []).append(
             task
         )
-        for clue_type in task.clue_types:
+        # The clue columns are per-clue multisets: a task with two predicates
+        # of the same type holds that value twice, but it is one task in the
+        # slice. Collapse repeats before grouping so tasks, outcomes, and the
+        # mean of per-task rates count each task once.
+        for clue_type in dict.fromkeys(task.clue_types):
             groups.setdefault(("clue_type", clue_type), []).append(task)
-        for operation in task.clue_operations:
+        for operation in dict.fromkeys(task.clue_operations):
             groups.setdefault(("clue_operation", operation), []).append(task)
 
     cells: list[CellResult] = []
