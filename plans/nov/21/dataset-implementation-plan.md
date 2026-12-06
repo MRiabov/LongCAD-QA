@@ -1352,11 +1352,11 @@ A checkpoint is an intermediate artifact the owner reviews before the work item
 spends its next expensive step. At a checkpoint the implementing agent stops,
 names the artifact path, gives one command that opens it, and lists the three or
 four things to look at. The owner records `pass`, `defect`, or `pending`. A
-`pass` is a review-ledger row when the artifact is a task row, and a dated note
-next to the artifact otherwise. `pending` is not a pass and does not unblock the
-next step. A `defect` becomes a named fix or work item, not a silent retry. An
-agent that skips a checkpoint, or reports a checkpoint as passed without the
-owner's verdict, has broken this protocol.
+`pass` is a review-ledger row when the artifact is a task row, and a dated
+record under `docs/experiments/` otherwise. `pending` is not a pass and does
+not unblock the next step. A `defect` becomes a named fix or work item, not a
+silent retry. An agent that skips a checkpoint, or reports a checkpoint as
+passed without the owner's verdict, has broken this protocol.
 
 A checkpoint the owner cannot review may be waived only by the owner. The waiver
 is recorded in this plan, names what was checked, what was not, and where the

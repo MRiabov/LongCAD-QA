@@ -24,8 +24,9 @@ pipeline at three resolutions:
 | 3. Batch | Does it hold at scale, and is anything silently missing? | 100 programs, distributions | `P0-W3a`/`P0-W3c`, `P0-W5`, `P0-W6b` |
 | 4. Consumer | Can someone use the release without the generator? | 5 rows, fresh environment | `P0-W6b`, `P0-W7` |
 
-Record every pass as a ledger row or a dated note next to the artifact. A pass
-with no named artifact is not evidence.
+Record every pass as a ledger row, or as a dated document under
+`docs/experiments/` when the pass produces one; a note left next to a run
+artifact is not a record. A pass with no named artifact is not evidence.
 
 ## Pass 0 — Negative controls
 

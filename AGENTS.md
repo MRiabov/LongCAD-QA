@@ -332,6 +332,15 @@ assertion. "It needs CadQuery" does not make a pytest file. The full rule is in
 - No artifact is committed. `data/`, `runs/`, `.worktrees/`, caches, and build
   output are gitignored; manual-verification tools write under
   `runs/manual_verification/<tool>/`.
+- **Markdown is never ignored.** Every Markdown document that records an
+  experiment, analysis, diagnosis, audit, review, benchmark, or run outcome —
+  including one an LLM model drafted from run data — is committed under
+  `docs/experiments/YYYY-MM-DD-<slug>.md`. Write it there before cleaning the
+  run directory, and never leave a record under `runs/` or another ignored
+  tree; the `.gitignore` output rules ignore files, not Markdown. A Markdown
+  file that a pipeline stage declares as its own artifact (for example the
+  release `dataset-card.md`) is generated output, not a record
+  ([`docs-conventions.md`](docs/docs-conventions.md#experiment-records)).
 - A pipeline-stage reason that rejects more than 5% of the stage's input is a
   defect to patch before the checkpoint, not a miss to report; only the owner
   can waive it, and the waiver is recorded with the verdict. The rule and its

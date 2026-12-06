@@ -33,8 +33,12 @@ contract; it does not stay here.
 - Code lives under `tools/ci_cd/` when CI or pre-commit invokes it, and under
   `tools/manual-verification/` when a person runs it by hand. Neither is
   imported by the generator.
-- Output is written under `runs/manual_verification/<tool>/` or another
-  gitignored path. No scene cache, sample, or ledger is committed.
+- Derived output — a scene cache, sample, ledger, table, or render — is written
+  under `runs/manual_verification/<tool>/` or another gitignored path; none of
+  it is committed. A Markdown document that records what the tool found is a
+  record, not derived output: it is committed under
+  `docs/experiments/YYYY-MM-DD-<slug>.md`, never left in the run directory
+  ([`docs-conventions.md`](../../../docs-conventions.md#experiment-records)).
 - A tool builds against the contracts in `docs/`, never against the code being
   replaced.
 - The tool prints the inputs it used next to the output path. A scene without

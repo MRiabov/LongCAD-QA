@@ -54,7 +54,7 @@ current deliverable; LLM fine-tuning is deferred to a later phase.
 | The evaluation design the rebuild replaced | `train-and-eval/evaluation/plan.md` |
 | Which dataset serves which role | `train-and-eval/datasets.md` |
 | Paper citations and study notes | `research/` |
-| Past experiments | `experiments/` |
+| Past experiments (dated, committed records) | `experiments/` |
 | Decisions | `eval/implementation/decisions.md`; `train-and-eval/fine-tuning/decisions.md`; `dataset/requirements/decisions.md`; `dataset/implementation/decisions.md` |
 | The written paper | `paper/CA2_Riabov_final.md` (with `paper/CA2_Riabov_final.tex`) |
 
