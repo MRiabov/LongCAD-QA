@@ -12,7 +12,7 @@ import (
 	"github.com/MRiabov/CAD-QA/generator/internal/shared"
 )
 
-// TestProfileWitnessLoop and BenchmarkProfileWitnessLoop are a temporary
+// TestPerformanceProfileWitnessLoop and BenchmarkPerformanceProfileWitnessLoop are a temporary
 // profiling harness. They replay one program's first-round construction
 // requests from a saved run against the saved 02c graph, so `-cpuprofile`
 // measures the real witness loop and cover search. They write nothing and are
@@ -21,21 +21,21 @@ import (
 // CADQA_PROFILE_SHA selects the program; the default is the program the run
 // constructed the most definitions for.
 
-func profileInputs(tb testing.TB) (Input, ProgramGraph, *graphView, []constructionRequest) {
+func performanceProfileInputs(tb testing.TB) (Input, ProgramGraph, *graphView, []constructionRequest) {
 	tb.Helper()
 	runDir := os.Getenv("CADQA_PROFILE_RUN")
 	if runDir == "" {
 		tb.Skip("CADQA_PROFILE_RUN is not set")
 	}
-	plan := readProfilePlan(tb, runDir)
+	plan := readPerformanceProfilePlan(tb, runDir)
 	ledger, err := readTargetLedger(filepath.Join(runDir, "03a-allocate-task-quotas", "target-ledger.json"))
 	if err != nil {
 		tb.Fatalf("read ledger: %v", err)
 	}
 	ledger = coldTargetLedger(ledger, plan)
 
-	definitions := readProfileDefinitions(tb, runDir)
-	program := profileProgram(tb, definitions)
+	definitions := readPerformanceProfileDefinitions(tb, runDir)
+	program := performanceProfileProgram(tb, definitions)
 	if sha := os.Getenv("CADQA_PROFILE_SHA"); sha != "" {
 		program.ProgramSHA256 = sha
 		for _, definition := range definitions {
@@ -75,7 +75,7 @@ func profileInputs(tb testing.TB) (Input, ProgramGraph, *graphView, []constructi
 		tb.Fatalf("the program has no scheduled requests")
 	}
 
-	rows := readProfileGraphRows(tb, runDir, program.ProgramID)
+	rows := readPerformanceProfileGraphRows(tb, runDir, program.ProgramID)
 	graph, err := rows.view(program.ProgramSHA256)
 	if err != nil {
 		tb.Fatalf("build graph view: %v", err)
@@ -90,8 +90,8 @@ func profileInputs(tb testing.TB) (Input, ProgramGraph, *graphView, []constructi
 	return input, program, graph, programRequests
 }
 
-func TestProfileWitnessLoop(t *testing.T) {
-	input, program, graph, requests := profileInputs(t)
+func TestPerformanceProfileWitnessLoop(t *testing.T) {
+	input, program, graph, requests := performanceProfileInputs(t)
 	pass := newConstructionPass(graph, program, input.Plan, input.ConstructionSeed, 0, input.Limits)
 	projected, err := pass.requestProjection(requests[0])
 	if err != nil {
@@ -118,8 +118,8 @@ func TestProfileWitnessLoop(t *testing.T) {
 	t.Logf("one program pass: %s", bench.T)
 }
 
-func BenchmarkProfileWitnessLoop(b *testing.B) {
-	input, program, graph, requests := profileInputs(b)
+func BenchmarkPerformanceProfileWitnessLoop(b *testing.B) {
+	input, program, graph, requests := performanceProfileInputs(b)
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		if _, err := constructProgramOnGraph(program, input, graph, requests); err != nil {
@@ -128,14 +128,14 @@ func BenchmarkProfileWitnessLoop(b *testing.B) {
 	}
 }
 
-func readProfilePlan(tb testing.TB, runDir string) iocontracts.TaskQuotaPlan {
+func readPerformanceProfilePlan(tb testing.TB, runDir string) iocontracts.TaskQuotaPlan {
 	tb.Helper()
 	paths, err := filepath.Glob(filepath.Join(runDir, "03a-allocate-task-quotas", "parts", "task-quota-plan-*.parquet"))
 	if err != nil || len(paths) == 0 {
 		tb.Fatalf("find plan parts: %v", err)
 	}
 	sort.Slice(paths, func(i, j int) bool {
-		return profilePlanVersion(tb, paths[i]) < profilePlanVersion(tb, paths[j])
+		return performanceProfilePlanVersion(tb, paths[i]) < performanceProfilePlanVersion(tb, paths[j])
 	})
 	rows, err := shared.ReadParquet[iocontracts.TaskQuotaPlan](paths[len(paths)-1])
 	if err != nil {
@@ -147,7 +147,7 @@ func readProfilePlan(tb testing.TB, runDir string) iocontracts.TaskQuotaPlan {
 	return rows[0]
 }
 
-func profilePlanVersion(tb testing.TB, path string) int {
+func performanceProfilePlanVersion(tb testing.TB, path string) int {
 	tb.Helper()
 	name := strings.TrimSuffix(filepath.Base(path), ".parquet")
 	value := strings.TrimPrefix(name, "task-quota-plan-")
@@ -158,7 +158,7 @@ func profilePlanVersion(tb testing.TB, path string) int {
 	return version
 }
 
-func readProfileDefinitions(tb testing.TB, runDir string) []iocontracts.TaskDefinition {
+func readPerformanceProfileDefinitions(tb testing.TB, runDir string) []iocontracts.TaskDefinition {
 	tb.Helper()
 	paths, err := filepath.Glob(filepath.Join(runDir, "03b-construct-task-definitions", "parts", "*.parquet"))
 	if err != nil {
@@ -178,9 +178,9 @@ func readProfileDefinitions(tb testing.TB, runDir string) []iocontracts.TaskDefi
 	return definitions
 }
 
-// profileProgram picks the program the run constructed the most definitions
+// performanceProfileProgram picks the program the run constructed the most definitions
 // for, which is the closest stand-in for the slowest witness loop.
-func profileProgram(tb testing.TB, definitions []iocontracts.TaskDefinition) ProgramGraph {
+func performanceProfileProgram(tb testing.TB, definitions []iocontracts.TaskDefinition) ProgramGraph {
 	tb.Helper()
 	counts := map[string]int{}
 	bySHA := map[string]iocontracts.TaskDefinition{}
@@ -203,7 +203,7 @@ func profileProgram(tb testing.TB, definitions []iocontracts.TaskDefinition) Pro
 	}
 }
 
-func readProfileGraphRows(tb testing.TB, runDir, programID string) programGraphRows {
+func readPerformanceProfileGraphRows(tb testing.TB, runDir, programID string) programGraphRows {
 	tb.Helper()
 	parts, err := filepath.Glob(filepath.Join(runDir, "02c-build-cad-graph", "parts", "shard-*"))
 	if err != nil {
