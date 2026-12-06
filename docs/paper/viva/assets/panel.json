@@ -1,0 +1,55 @@
+{
+  "eyebrow": "CAD-QA \u00b7 task example",
+  "question": "What is the length of the target edge?",
+  "answer_label": "Answer",
+  "answer": "12.57 mm",
+  "clues": [
+    {
+      "order": 1,
+      "statement": "The target edge is an edge of the face touching the top of the axis-aligned bounding box.",
+      "color": [
+        0.26,
+        0.39,
+        0.92
+      ]
+    },
+    {
+      "order": 2,
+      "statement": "The target edge is an edge of the cylindrical face.",
+      "color": [
+        0.18,
+        0.62,
+        0.27
+      ]
+    }
+  ],
+  "legend": [
+    {
+      "label": "target",
+      "detail": "circle edge",
+      "color": [
+        0.91,
+        0.35,
+        0.05
+      ]
+    },
+    {
+      "label": "clue 1",
+      "detail": "top face",
+      "color": [
+        0.26,
+        0.39,
+        0.92
+      ]
+    },
+    {
+      "label": "clue 2",
+      "detail": "cylinder face",
+      "color": [
+        0.18,
+        0.62,
+        0.27
+      ]
+    }
+  ]
+}
