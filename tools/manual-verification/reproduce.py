@@ -748,7 +748,7 @@ def parser() -> argparse.ArgumentParser:
     dev.add_argument("--selection", type=Path, default=DEV_SAMPLE_SELECTION)
     dev.add_argument("--plan-seed", type=int, default=7)
     dev.add_argument("--release-seed", type=int, default=7)
-    dev.add_argument("--jobs", type=int, default=4)
+    dev.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     dev.add_argument("--cache-dir", type=Path, default=REPO_ROOT / "runs" / "cache")
     dev.add_argument("--no-cache", action="store_true")
     dev.add_argument("--log-level", default="info")

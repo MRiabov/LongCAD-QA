@@ -265,7 +265,8 @@ meaning.
 
 ## DS-ADR-10 — Concurrency is a bound per pipeline stage, not one global worker count
 
-- **Status:** accepted (2026-11-21).
+- **Status:** accepted (2026-11-21); amended 2026-12-06: the omitted
+  `--cadquery-jobs` default is four, capped at `--jobs`.
 - **Context:** Concurrency rules were spread across `python-and-golang.md`,
   `run-contract.md#43-async-writer`, and `EX-22`/`DS-ADR-08`/`DS-ADR-09`.
   `--jobs` defaulted to `02b`'s memory formula and applied it to every pipeline
@@ -280,8 +281,8 @@ meaning.
   (`01d`, `02a`–`02c`, `03b`, `04`) it is one shard. The orchestrator runs at
   most `--jobs` logic passes, `--jobs` defaults to the host's logical CPU count,
   a sharded pipeline stage is also capped by `journal_shard_count`, and `02b`
-  adds the memory cap and its own child bound, `--cadquery-jobs` (default
-  `--jobs`). The writer commits at a pipeline stage's flush trigger:
+  adds the memory cap and its own child bound, `--cadquery-jobs` (default four,
+  capped at `--jobs`). The writer commits at a pipeline stage's flush trigger:
   a one-unit-per-part pipeline stage (`02b`) at the unit boundary, a sharded
   pipeline stage at `--flush-interval` or `--flush-rows`, never per unit. A
   complete part is written in a pipeline stage's stable sort order; an
@@ -293,7 +294,10 @@ meaning.
   more concurrency changes `run_id`. One pass owner per shard removes
   cross-worker write coordination. A CadQuery child saturates a core, so the
   separate `--cadquery-jobs` bound lets the cheap Go stages use more workers
-  without multiplying OCP processes. The per-unit flush is limited to `02b`, so
+  without multiplying OCP processes; on the 4-core, 8-thread development host
+  the omitted flags give eight logic passes, one per logical CPU, and four
+  CadQuery children, one per physical core. The per-unit flush
+  is limited to `02b`, so
   a sharded pipeline stage does not reintroduce the O(n²) shard rewrite. The
   complete-shard sort keeps byte-identical final parts; an intermediate part
   may differ, which the contract already allows because the complete part

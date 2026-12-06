@@ -475,8 +475,17 @@ The release path is:
   --cache-dir runs/cache \
   --review-ledger <review-ledger.parquet> \
   --residual-ledger <residual-ledger.parquet> \
-  --jobs <n>
+  --jobs 8 \
+  --cadquery-jobs 4
 ```
+
+`--jobs` is the logic-pass bound and defaults to the host's logical CPU count,
+which counts SMT threads; `--cadquery-jobs` is the `02b` child bound and
+defaults to four, capped at `--jobs`. The example is the 4-core, 8-thread
+development host: eight logic passes on the logical CPUs and four CadQuery
+children on the physical cores. Do not lower `--jobs` to
+throttle CadQuery: that also throttles every logic stage, including `03b`; lower
+`--cadquery-jobs` instead.
 
 The run-contract document owns every flag and the exit codes
 ([`run-contract.md` §9.1](../../docs/dataset/implementation/run-contract.md#91-run)).
@@ -531,7 +540,7 @@ optimization; a miss is a recomputation.
 | `set OPENAI_API_KEY` | The endpoint's key variable is not set. | Export the variable named by `--api-key-env`, or pass a model configuration that names its own. |
 | `the selection produced no tasks` | The requested split has no rows. | Pass `--split` with a split the release has; the tool prints the split it chose. |
 | `pinned source code hash drifted` | The Hugging Face revision moved or the cache file changed. | Use the pinned revision in `dev-sample-pool.json`, or regenerate the pinned manifest with `prepare-pool`. |
-| The run stops at `02b` | CadQuery or OCP failed to import, or memory is short. | Check the worker stderr in the log; lower `--jobs`; the run resumes with `--keep`. |
+| The run stops at `02b` | CadQuery or OCP failed to import, or memory is short. | Check the worker stderr in the log; lower `--cadquery-jobs` (the CadQuery child bound), not `--jobs` (the logic bound); the run resumes with `--keep`. |
 | `Address already in use` when `review` starts | Another dataset browser is on the port. | Keep it and open its URL, or pass `--port <n>`. |
 | The browser's task list shows a neutral scene | No CAD graph was attached, so no entity can carry a clue colour. | Pass `--graph <run>/02c-build-cad-graph/parts`; `review --run` does this from the run directory. |
 | `Web app ... (not built)` in the `review` banner | `dataset-browser/dist` is missing and the command could not build it, or `--no-build` was passed. | `cd tools/manual-verification/dataset-browser && pnpm install && pnpm build`, or drop `--no-build`. |

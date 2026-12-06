@@ -61,8 +61,8 @@ validate against `CadQueryAstDocument`
   the address-space limit is in force is a memory failure, not an internal
   crash.
 - A worker has one child in flight at a time. The child count is
-  `--cadquery-jobs` (default `--jobs`), also capped by `journal_shard_count` and
-  the memory bound
+  `--cadquery-jobs` (default four, capped at `--jobs`), also capped by
+  `journal_shard_count` and the memory bound
   ([`run-contract.md`](../run-contract.md#45-concurrency)). A CadQuery child
   already saturates a core, so the logic `--jobs` bound does not multiply
   execution children.

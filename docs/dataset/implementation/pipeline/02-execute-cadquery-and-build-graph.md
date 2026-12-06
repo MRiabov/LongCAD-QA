@@ -39,9 +39,9 @@ artifact crosses each sub-step boundary.
   number of concurrent shards is a pipeline stage's concurrency bound, and `02b`
   has a separate child bound, `--cadquery-jobs`, plus the memory cap.
 - `02b` forks one child at a time per worker. The number of concurrent children
-  is `--cadquery-jobs` (default `--jobs`), also capped by the shard count and
-  the memory bound. It is separate from the logic bound so raising `--jobs`
-  does not multiply OCP processes. Do not oversubscribe it.
+  is `--cadquery-jobs` (default four, capped at `--jobs`), also capped by the
+  shard count and the memory bound. It is separate from the logic bound so
+  raising `--jobs` does not multiply OCP processes. Do not oversubscribe it.
 - Parallel graph outputs are merged by `program_id`; graph construction does not
   mutate shared state.
 - The per-sub-step parts and `stage.json` markers remain. A sub-step marker is

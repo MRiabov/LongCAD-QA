@@ -177,7 +177,8 @@ filter, and the three failure tombstones before `02b` exists.
 - `TestCadQueryConcurrencyIsSeparateFromLogicJobs` — `--jobs` bounds the logic
   passes and `--cadquery-jobs` bounds the `02b` child workers. A run with
   `--jobs 8 --cadquery-jobs 4` starts at most four children; an omitted
-  `--cadquery-jobs` follows `--jobs`; the child bound is still capped by
+  `--cadquery-jobs` selects four, capped at `--jobs` (so `--jobs 2` starts two
+  children); the child bound is still capped by
   `journal_shard_count` and by the memory bound
   `floor(available_memory / (memory_limit_bytes + worker_resident_bytes))`. A
   negative `--cadquery-jobs` is a usage error.

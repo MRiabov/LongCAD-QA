@@ -142,7 +142,7 @@ def test_generator_run_command_carries_the_mode_and_cache_choice(
         cache_dir=None,
         plan_seed=7,
         release_seed=7,
-        jobs=4,
+        jobs=8,
         dev_sample=True,
     )
 
@@ -150,7 +150,10 @@ def test_generator_run_command_carries_the_mode_and_cache_choice(
     assert "--no-cache" in command
     assert "--scope" in command
     assert command[command.index("--scope") + 1] == "p0"
-    assert command[command.index("--jobs") + 1] == "4"
+    assert command[command.index("--jobs") + 1] == "8"
+    # The tool leaves --cadquery-jobs unset, so the generator's four-child
+    # default applies.
+    assert "--cadquery-jobs" not in command
 
 
 def test_parser_defaults_point_at_the_reproduction_root(
@@ -164,6 +167,15 @@ def test_parser_defaults_point_at_the_reproduction_root(
 
     args = reproduce.parser().parse_args(["verify", "--release", "release.parquet"])
     assert args.command == "verify"
+
+
+def test_dev_sample_defaults_to_the_host_logical_cpu_count(
+    tmp_path: Path,
+) -> None:
+    args = reproduce.parser().parse_args(
+        ["dev-sample", "--out", str(tmp_path / "dev-sample")]
+    )
+    assert args.jobs == (os.cpu_count() or 1)
 
 
 def test_evaluation_request_uses_the_built_generator(tmp_path: Path) -> None:

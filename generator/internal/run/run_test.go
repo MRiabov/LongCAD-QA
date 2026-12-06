@@ -237,10 +237,29 @@ func TestCadQueryConcurrencyIsSeparateFromLogicJobs(t *testing.T) {
 	if got := options.PipelineStageConcurrency(iocontracts.Stem03bConstructTaskDefinitions); got != 8 {
 		t.Fatalf("03b concurrency = %d, want 8", got)
 	}
-	// An omitted --cadquery-jobs follows --jobs.
-	follows := RunOptions{Jobs: 5, ShardCount: 16}
-	if got := follows.PipelineStageConcurrency(iocontracts.Stem02bExecuteCadQuery); got != 5 {
-		t.Fatalf("02b concurrency = %d, want 5", got)
+	// An omitted --cadquery-jobs selects four, capped at --jobs.
+	defaulted := RunOptions{Jobs: 5, ShardCount: 16}
+	if got := defaulted.PipelineStageConcurrency(iocontracts.Stem02bExecuteCadQuery); got != 4 {
+		t.Fatalf("02b concurrency = %d, want 4", got)
+	}
+	// The default is capped at a smaller logic bound.
+	small := RunOptions{Jobs: 2, ShardCount: 16}
+	if got := small.PipelineStageConcurrency(iocontracts.Stem02bExecuteCadQuery); got != 2 {
+		t.Fatalf("02b concurrency = %d, want 2", got)
+	}
+	// A zero --jobs resolves to the CPU count before the default is applied.
+	cpuDefault := RunOptions{ShardCount: 16}
+	wantDefault := defaultCadQueryJobs
+	if runtime.NumCPU() < wantDefault {
+		wantDefault = runtime.NumCPU()
+	}
+	if got := cpuDefault.PipelineStageConcurrency(iocontracts.Stem02bExecuteCadQuery); got != wantDefault {
+		t.Fatalf("02b concurrency = %d, want %d", got, wantDefault)
+	}
+	// An explicit bound above the default is honoured.
+	explicit := RunOptions{Jobs: 8, CadQueryJobs: 6, ShardCount: 16}
+	if got := explicit.PipelineStageConcurrency(iocontracts.Stem02bExecuteCadQuery); got != 6 {
+		t.Fatalf("02b concurrency = %d, want 6", got)
 	}
 	// The shard cap still applies to the child bound.
 	capped := RunOptions{Jobs: 8, CadQueryJobs: 4, ShardCount: 2}

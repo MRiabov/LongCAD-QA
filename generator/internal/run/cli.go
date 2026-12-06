@@ -96,7 +96,8 @@ type RunOptions struct {
 	Jobs     int
 	// CadQueryJobs bounds the 02b CadQuery child workers. It is separate from
 	// Jobs because one child already saturates a core with OCP work: raising the
-	// logic bound must not multiply execution children. Zero follows Jobs.
+	// logic bound must not multiply execution children. Zero selects
+	// defaultCadQueryJobs, capped at Jobs.
 	CadQueryJobs  int
 	ShardCount    int
 	FlushInterval time.Duration
@@ -223,7 +224,7 @@ func runCommand(ctx context.Context, interrupt <-chan struct{}, args []string, s
 	flags.StringVar(&options.To, "to", "", "last pipeline stage doc stem")
 	flags.StringVar(&force, "force", "", "comma-separated pipeline stage stems or all")
 	flags.IntVar(&options.Jobs, "jobs", options.Jobs, "maximum concurrent logic passes")
-	flags.IntVar(&options.CadQueryJobs, "cadquery-jobs", options.CadQueryJobs, "maximum concurrent 02b CadQuery children; 0 follows --jobs")
+	flags.IntVar(&options.CadQueryJobs, "cadquery-jobs", options.CadQueryJobs, "maximum concurrent 02b CadQuery children; 0 selects four, capped at --jobs")
 	flags.IntVar(&options.ShardCount, "shard-count", options.ShardCount, "journal shards")
 	flags.DurationVar(&options.FlushInterval, "flush-interval", options.FlushInterval, "maximum interval between Parquet commits")
 	flags.Int64Var(&options.FlushRows, "flush-rows", options.FlushRows, "maximum rows between Parquet commits")
@@ -497,18 +498,29 @@ func (o RunOptions) Validate() error {
 	return nil
 }
 
+// defaultCadQueryJobs is the 02b child bound when --cadquery-jobs is omitted.
+// One CadQuery child already saturates a core with OCP work, so the default is
+// four and is never more than the logic bound.
+const defaultCadQueryJobs = 4
+
 // PipelineStageConcurrency returns the number of concurrent passes for one
 // pipeline stage. A non-positive Jobs selects the host's logical CPU count. A
 // sharded pipeline stage is capped by the journal shard count. 02b execute
-// CadQuery uses CadQueryJobs when it is positive, so the cheap logic stages can
-// use more workers without multiplying OCP children.
+// CadQuery uses CadQueryJobs when it is positive, and otherwise the
+// defaultCadQueryJobs bound capped at Jobs, so the cheap logic stages can use
+// more workers without multiplying OCP children.
 func (o RunOptions) PipelineStageConcurrency(pipelineStage iocontracts.PipelineStageStem) int {
 	jobs := o.Jobs
-	if pipelineStage == iocontracts.Stem02bExecuteCadQuery && o.CadQueryJobs > 0 {
-		jobs = o.CadQueryJobs
-	}
 	if jobs <= 0 {
 		jobs = runtime.NumCPU()
+	}
+	if pipelineStage == iocontracts.Stem02bExecuteCadQuery {
+		switch {
+		case o.CadQueryJobs > 0:
+			jobs = o.CadQueryJobs
+		case jobs > defaultCadQueryJobs:
+			jobs = defaultCadQueryJobs
+		}
 	}
 	shardCount := o.ShardCount
 	if shardCount <= 0 {
