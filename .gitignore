@@ -11,6 +11,7 @@ generator/generator
 
 # generated or exchanged documents
 *.docx
+*.pptx
 # LibreOffice lock files (`.~lock.<name>#`)
 .~lock.*#
 
