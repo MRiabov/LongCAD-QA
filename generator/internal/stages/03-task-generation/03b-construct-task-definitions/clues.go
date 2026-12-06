@@ -51,7 +51,11 @@ const (
 type evaluatedClue struct {
 	fact      factSpec
 	extension mask
-	hash      string
+	// size is the extension's cardinality, computed once when the fact set is
+	// evaluated. Every ordering and narrowing comparison reads it, so a fact is
+	// never recounted.
+	size int
+	hash string
 	// extend re-evaluates a clue whose extension depends on the chain position.
 	// An aggregation clue reduces the target's remaining set, so its extension
 	// is not a fixed property of the graph (task-structure.md section 2.2).
@@ -135,40 +139,68 @@ func evaluateCheckFor(graph *graphView, projection *projection, check iocontract
 	}
 }
 
-// evaluateAggregation reduces the candidates a chain position leaves to the one
-// entity that an extreme or rank selects (task-structure.md section 2.2). The
-// set is the target's remaining set, so the clue is evaluated against the
-// chain position, not the whole projection.
-func evaluateAggregation(graph *graphView, projection *projection, check iocontracts.AggregationCheck, current mask) (mask, error) {
-	selected := newMask(projection.size())
-	if check.Scope != "remaining" {
-		return selected, fmt.Errorf("aggregation scope %q is not remaining", check.Scope)
-	}
-	direction := aggregationDirection(check.Extreme)
-	type reading struct {
-		index int
-		value float64
-	}
-	readings := make([]reading, 0, current.count())
-	for _, index := range current.indices() {
-		value, ok := graph.orderingValue(projection.rows[index].entityKey, check.Measurement)
+// aggregationReading is one candidate's reading for an extreme or rank clue.
+type aggregationReading struct {
+	index int
+	value float64
+	key   string
+}
+
+// aggregationReadings orders every candidate that carries a reading the way an
+// extreme or rank selects from it: by value (max or min), ties by the entity
+// key. The order depends only on the graph and the projection, so the fact set
+// computes it once per aggregation fact instead of sorting at every chain
+// position. Filtering this order by the current set is the same list a
+// position-local sort produces.
+func aggregationReadings(graph *graphView, projection *projection, measurement, direction string) []aggregationReading {
+	readings := make([]aggregationReading, 0, projection.size())
+	for index, row := range projection.rows {
+		value, ok := graph.orderingValue(row.entityKey, measurement)
 		if !ok {
 			continue
 		}
-		readings = append(readings, reading{index: index, value: value})
+		readings = append(readings, aggregationReading{index: index, value: value, key: row.entityKey.String()})
 	}
-	if len(readings) < 2 {
-		return selected, fmt.Errorf("aggregation measurement %q has fewer than two readings", check.Measurement)
-	}
-	sort.SliceStable(readings, func(left, right int) bool {
+	sort.Slice(readings, func(left, right int) bool {
 		if readings[left].value == readings[right].value {
-			return projection.rows[readings[left].index].entityKey.String() < projection.rows[readings[right].index].entityKey.String()
+			return readings[left].key < readings[right].key
 		}
 		if direction == "min" {
 			return readings[left].value < readings[right].value
 		}
 		return readings[left].value > readings[right].value
 	})
+	return readings
+}
+
+// evaluateAggregation reduces the candidates a chain position leaves to the one
+// entity that an extreme or rank selects (task-structure.md section 2.2). The
+// set is the target's remaining set, so the clue is evaluated against the
+// chain position, not the whole projection. A caller that evaluates the same
+// fact at many positions uses selectAggregation with a precomputed order.
+func evaluateAggregation(graph *graphView, projection *projection, check iocontracts.AggregationCheck, current mask) (mask, error) {
+	direction := aggregationDirection(check.Extreme)
+	return selectAggregation(aggregationReadings(graph, projection, check.Measurement, direction), projection.size(), check, current)
+}
+
+// selectAggregation picks the selected entity from an order restricted to the
+// current set. It reproduces the position-local sort's result: only candidates
+// in the current set take a rank, so the rank-th current reading is the
+// position-th reading of the filtered order.
+func selectAggregation(readings []aggregationReading, size int, check iocontracts.AggregationCheck, current mask) (mask, error) {
+	selected := newMask(size)
+	if check.Scope != "remaining" {
+		return selected, fmt.Errorf("aggregation scope %q is not remaining", check.Scope)
+	}
+	seen := 0
+	for _, reading := range readings {
+		if current.has(reading.index) {
+			seen++
+		}
+	}
+	if seen < 2 {
+		return selected, fmt.Errorf("aggregation measurement %q has fewer than two readings", check.Measurement)
+	}
 	position := 0
 	switch check.AggregationKind {
 	case "extreme":
@@ -183,17 +215,34 @@ func evaluateAggregation(graph *graphView, projection *projection, check iocontr
 	default:
 		return selected, fmt.Errorf("aggregation kind %q is not extreme or rank", check.AggregationKind)
 	}
-	if position >= len(readings) {
-		return selected, fmt.Errorf("rank %d exceeds the %d readings", position+1, len(readings))
+	if position >= seen {
+		return selected, fmt.Errorf("rank %d exceeds the %d readings", position+1, seen)
 	}
-	chosen := readings[position]
-	for _, neighbour := range []int{position - 1, position + 1} {
-		if neighbour < 0 || neighbour >= len(readings) {
+	rank := 0
+	var chosen aggregationReading
+	var previous, next float64
+	havePrevious, haveNext := false, false
+	for _, reading := range readings {
+		if !current.has(reading.index) {
 			continue
 		}
-		if relativeDistance(chosen.value, readings[neighbour].value) < predicateMargin {
-			return selected, fmt.Errorf("aggregation readings do not clear the clear-case margin")
+		switch rank {
+		case position - 1:
+			previous = reading.value
+			havePrevious = true
+		case position:
+			chosen = reading
+		case position + 1:
+			next = reading.value
+			haveNext = true
 		}
+		rank++
+	}
+	if havePrevious && relativeDistance(chosen.value, previous) < predicateMargin {
+		return selected, fmt.Errorf("aggregation readings do not clear the clear-case margin")
+	}
+	if haveNext && relativeDistance(chosen.value, next) < predicateMargin {
+		return selected, fmt.Errorf("aggregation readings do not clear the clear-case margin")
 	}
 	selected.set(chosen.index)
 	return selected, nil

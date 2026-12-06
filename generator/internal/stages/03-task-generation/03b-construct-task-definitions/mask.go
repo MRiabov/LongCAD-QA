@@ -1,5 +1,7 @@
 package construct_task_definitions
 
+import "math/bits"
+
 // mask is a fixed-size bitset over the candidate rows of one projection. The
 // cover search intersects masks, so a copy is O(candidates/64) and never
 // touches the graph.
@@ -55,7 +57,7 @@ func (m mask) intersects(other mask) bool {
 func (m mask) count() int {
 	total := 0
 	for _, word := range m.words {
-		total += popcount(word)
+		total += bits.OnesCount64(word)
 	}
 	return total
 }
@@ -87,28 +89,10 @@ func (m mask) indices() []int {
 	for index := range m.words {
 		word := m.words[index]
 		for word != 0 {
-			bit := lowBit(word)
+			bit := bits.TrailingZeros64(word)
 			positions = append(positions, index*64+bit)
 			word &^= 1 << uint(bit)
 		}
 	}
 	return positions
-}
-
-func popcount(word uint64) int {
-	total := 0
-	for word != 0 {
-		word &= word - 1
-		total++
-	}
-	return total
-}
-
-func lowBit(word uint64) int {
-	bit := 0
-	for word&1 == 0 {
-		word >>= 1
-		bit++
-	}
-	return bit
 }

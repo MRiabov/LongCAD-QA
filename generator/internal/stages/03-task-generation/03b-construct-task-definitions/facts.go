@@ -16,6 +16,14 @@ import (
 // property of the graph, and the witness filter is applied per candidate. The
 // vocabulary is one implemented set, not a release-scoped subset (TG-33).
 func factSpecs(graph *graphView, projection *projection) ([]factSpec, error) {
+	return factSpecsWithNamedSets(graph, projection, namedReferenceSetSpecs(graph, projection))
+}
+
+// factSpecsWithNamedSets is factSpecs over a named-set list the caller already
+// built. The named-set expansion depends only on the target category and its
+// candidate rows, not on the answer meaning, so a pass enumerates it once for
+// every projection that shares those rows.
+func factSpecsWithNamedSets(graph *graphView, projection *projection, namedSets []factSpec) ([]factSpec, error) {
 	specs := make([]factSpec, 0, 64)
 	specs = append(specs, categoricalSpecs(graph, projection)...)
 	measurementFacts, err := measurementSpecs(graph, projection)
@@ -29,7 +37,7 @@ func factSpecs(graph *graphView, projection *projection) ([]factSpec, error) {
 	specs = append(specs, angleRelationSpecs(graph, projection)...)
 	specs = append(specs, provenanceSpecs(graph, projection)...)
 	specs = append(specs, aggregationSpecs(graph, projection)...)
-	specs = append(specs, namedReferenceSetSpecs(graph, projection)...)
+	specs = append(specs, namedSets...)
 	for index := range specs {
 		specs[index].operation = iocontracts.OperationOf(specs[index].check)
 	}
@@ -666,11 +674,12 @@ func evaluatedFactSet(graph *graphView, projection *projection, specs []factSpec
 			continue
 		}
 		seen[hash] = struct{}{}
-		clue := evaluatedClue{fact: spec, extension: extension, hash: hash}
+		clue := evaluatedClue{fact: spec, extension: extension, size: extension.count(), hash: hash}
 		if spec.check.Aggregation != nil {
 			aggregation := *spec.check.Aggregation
+			order := aggregationReadings(graph, projection, aggregation.Measurement, aggregationDirection(aggregation.Extreme))
 			clue.extend = func(current mask) mask {
-				selected, err := evaluateAggregation(graph, projection, aggregation, current)
+				selected, err := selectAggregation(order, projection.size(), aggregation, current)
 				if err != nil {
 					return newMask(projection.size())
 				}
@@ -679,12 +688,23 @@ func evaluatedFactSet(graph *graphView, projection *projection, specs []factSpec
 		}
 		facts = append(facts, clue)
 	}
+	// The canonical witness order — extension size ascending, then the stable
+	// hash — is a property of the fact, not of the witness, so the set is sorted
+	// once. The witness loop then filters it without re-sorting, which is the
+	// same order the per-witness sort produced.
+	sort.Slice(facts, func(left, right int) bool {
+		if facts[left].size != facts[right].size {
+			return facts[left].size < facts[right].size
+		}
+		return facts[left].hash < facts[right].hash
+	})
 	return facts, nil
 }
 
 // factsTrueOf returns the factSet facts true of one witness, in canonical order:
 // extension size ascending, then the stable hash of the typed check, capped at
-// maxFacts (TG-13).
+// maxFacts (TG-13). The factSet is already in that order (evaluatedFactSet sorts
+// it once), so filtering preserves it and no witness pays a sort.
 func factsTrueOf(factSet []evaluatedClue, witness, maxFacts int) []evaluatedClue {
 	facts := make([]evaluatedClue, 0, len(factSet))
 	for _, fact := range factSet {
@@ -695,14 +715,6 @@ func factsTrueOf(factSet []evaluatedClue, witness, maxFacts int) []evaluatedClue
 			facts = append(facts, fact)
 		}
 	}
-	sort.SliceStable(facts, func(left, right int) bool {
-		leftCount := facts[left].extension.count()
-		rightCount := facts[right].extension.count()
-		if leftCount != rightCount {
-			return leftCount < rightCount
-		}
-		return facts[left].hash < facts[right].hash
-	})
 	if maxFacts > 0 && len(facts) > maxFacts {
 		facts = facts[:maxFacts]
 	}

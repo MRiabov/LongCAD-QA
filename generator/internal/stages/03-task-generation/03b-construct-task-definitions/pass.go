@@ -530,16 +530,27 @@ func allNoCover(rejections []rejection) bool {
 // than the clue count cannot carry the chain and is cheap to reject first; the
 // smallest searches follow. The order is deterministic and changes no chain
 // that exists (d-fill-scheduler.md#budgets-and-stop-details).
+//
+// The order depends only on the projection, so the pass computes it once per
+// projection and reuses it across the step requests that share the projection.
+// Only the fact count is needed, not the filtered fact list, so no witness pays
+// the copy and sort factsTrueOf would do.
 func (p *constructionPass) candidateOrder(projected *projection, limit int) ([]int, error) {
+	key := factKey{category: projected.category, meaning: projected.meaning}
+	if cached, ok := p.candidateOrders[key]; ok {
+		return cached, nil
+	}
 	factCounts := make([]int, limit)
 	for witness := 0; witness < limit; witness++ {
-		facts, err := p.witnessFacts(projected, witness)
+		count, err := p.witnessFactCount(projected, witness)
 		if err != nil {
 			return nil, err
 		}
-		factCounts[witness] = len(facts)
+		factCounts[witness] = count
 	}
-	return orderByFactCount(factCounts), nil
+	order := orderByFactCount(factCounts)
+	p.candidateOrders[key] = order
+	return order, nil
 }
 
 // orderByFactCount returns candidate indices ascending by fact count, then by

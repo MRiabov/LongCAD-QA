@@ -58,8 +58,10 @@ type constructionPass struct {
 	stateScope      iocontracts.StateScope
 	stateOperation  *iocontracts.OperationRef
 	projections     map[projectionKey]*projection
-	specs           map[projectionKey][]factSpec
-	factSet         map[projectionKey][]evaluatedClue
+	specs           map[factKey][]factSpec
+	factSet         map[factKey][]evaluatedClue
+	candidateOrders map[factKey][]int
+	namedSets       map[namedSetKey][]factSpec
 	attempts        int
 	attemptLimit    int
 	attemptsBlocked bool
@@ -105,18 +107,28 @@ type projectionKey struct {
 	format   iocontracts.AnswerFormat
 }
 
+// factKey names a projection's fact vocabulary. Answer format changes the
+// rendered answer, not the candidate rows or the graph, so the facts are shared
+// across a cell's formats.
+type factKey struct {
+	category iocontracts.TargetCategory
+	meaning  iocontracts.AnswerMeaning
+}
+
 func newConstructionPass(graph *graphView, program ProgramGraph, plan iocontracts.TaskQuotaPlan, seed int64, attemptLimit int, limits shared.ConstructionLimits) *constructionPass {
 	return &constructionPass{
-		graph:        graph,
-		program:      program,
-		plan:         plan,
-		seed:         seed,
-		projections:  map[projectionKey]*projection{},
-		specs:        map[projectionKey][]factSpec{},
-		factSet:      map[projectionKey][]evaluatedClue{},
-		attemptLimit: attemptLimit,
-		limits:       limits,
-		stateScope:   iocontracts.StateScopeFinal,
+		graph:           graph,
+		program:         program,
+		plan:            plan,
+		seed:            seed,
+		projections:     map[projectionKey]*projection{},
+		specs:           map[factKey][]factSpec{},
+		factSet:         map[factKey][]evaluatedClue{},
+		candidateOrders: map[factKey][]int{},
+		namedSets:       map[namedSetKey][]factSpec{},
+		attemptLimit:    attemptLimit,
+		limits:          limits,
+		stateScope:      iocontracts.StateScopeFinal,
 	}
 }
 
@@ -177,11 +189,11 @@ func (p *constructionPass) projection(category iocontracts.TargetCategory, meani
 
 // factSpecs returns the closed fact vocabulary of one projection.
 func (p *constructionPass) factSpecs(projected *projection) ([]factSpec, error) {
-	key := projectionKey{category: projected.category, meaning: projected.meaning, format: projected.format}
+	key := factKey{category: projected.category, meaning: projected.meaning}
 	if cached, ok := p.specs[key]; ok {
 		return cached, nil
 	}
-	specs, err := factSpecs(p.graph, projected)
+	specs, err := factSpecsWithNamedSets(p.graph, projected, p.namedSetSpecs(projected))
 	if err != nil {
 		return nil, err
 	}
@@ -189,10 +201,43 @@ func (p *constructionPass) factSpecs(projected *projection) ([]factSpec, error) 
 	return specs, nil
 }
 
+// namedSetKey names one named-set vocabulary. The expansion depends on the
+// target category and its candidate rows: the same check evaluated over a
+// different row set can be necessary in one and redundant in the other. The row
+// key is the ordered entity keys, so two projections share the vocabulary only
+// when they agree exactly.
+type namedSetKey struct {
+	category iocontracts.TargetCategory
+	rows     string
+}
+
+// namedSetSpecs is namedReferenceSetSpecs cached across the projections that
+// share a candidate row set. Enumerating the sets is the most expensive part of
+// the vocabulary, and every answer meaning of one category shares it.
+func (p *constructionPass) namedSetSpecs(projected *projection) []factSpec {
+	key := namedSetKey{category: projected.category, rows: projectionRowKey(projected)}
+	if cached, ok := p.namedSets[key]; ok {
+		return cached
+	}
+	specs := namedReferenceSetSpecs(p.graph, projected)
+	p.namedSets[key] = specs
+	return specs
+}
+
+// projectionRowKey is the ordered candidate entity keys of one projection. It is
+// the row set a named-set reader's necessity is evaluated over.
+func projectionRowKey(projected *projection) string {
+	buffer := make([]byte, 0, len(projected.rows)*16)
+	for _, row := range projected.rows {
+		buffer = append(buffer, row.entityKey[:]...)
+	}
+	return string(buffer)
+}
+
 // evaluatedFactSet is the evaluated fact vocabulary of one projection, cached for the
 // program pass.
 func (p *constructionPass) evaluatedFactSet(projected *projection) ([]evaluatedClue, error) {
-	key := projectionKey{category: projected.category, meaning: projected.meaning, format: projected.format}
+	key := factKey{category: projected.category, meaning: projected.meaning}
 	if cached, ok := p.factSet[key]; ok {
 		return cached, nil
 	}
@@ -355,6 +400,38 @@ func (p *constructionPass) witnessFacts(projected *projection, witness int) ([]e
 		facts = kept
 	}
 	return facts, nil
+}
+
+// witnessFactCount is factsTrueOf's cardinality under the same witness filter,
+// without the copy and sort. candidateOrder only needs the number of facts a
+// witness can carry, so it never materializes the list for the candidates it
+// will not attempt.
+func (p *constructionPass) witnessFactCount(projected *projection, witness int) (int, error) {
+	factSet, err := p.evaluatedFactSet(projected)
+	if err != nil {
+		return 0, err
+	}
+	answerText := numericAnswerText(projected.answerValue(witness))
+	// The cap applies to the facts true of the witness before the answer filter,
+	// because factsTrueOf caps there and witnessFacts drops an answer-stating
+	// fact only afterwards. Counting the other way would let a fact past the cap
+	// back into the count and change the candidate order.
+	trueFacts := 0
+	count := 0
+	for _, fact := range factSet {
+		if fact.extend == nil && !fact.extension.has(witness) {
+			continue
+		}
+		trueFacts++
+		if p.limits.Facts > 0 && trueFacts > p.limits.Facts {
+			break
+		}
+		if answerText != "" && factStatesValue(fact.fact, answerText) {
+			continue
+		}
+		count++
+	}
+	return count, nil
 }
 
 // probeCover runs the bounded cover search at one probe step and reports only

@@ -80,8 +80,8 @@ func searchChainWithHarvest(possible, answerGroup mask, facts []evaluatedClue, p
 		if leftRank != rightRank {
 			return leftRank < rightRank
 		}
-		leftCount := ordered[left].extension.count()
-		rightCount := ordered[right].extension.count()
+		leftCount := ordered[left].size
+		rightCount := ordered[right].size
 		if leftCount != rightCount {
 			return leftCount > rightCount
 		}

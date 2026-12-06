@@ -66,8 +66,8 @@ func TestNamedReferenceSetConstructsDefinition(t *testing.T) {
 		t.Fatalf("reference_sets = %d, want 1", len(definition.ReferenceSets))
 	}
 	set := definition.ReferenceSets[0]
-	if set.Label != "R1" || set.Category != iocontracts.TargetFace || set.StateScope != iocontracts.StateScopeFinal {
-		t.Fatalf("reference set = %+v, want R1 face final", set)
+	if set.Label != named.fact.namedSet.label || set.Category != iocontracts.TargetFace || set.StateScope != iocontracts.StateScopeFinal {
+		t.Fatalf("reference set = %+v, want %s face final", set, named.fact.namedSet.label)
 	}
 	if set.DeclaredCount != len(named.fact.namedSet.base) || set.DeclaredCount < 2 {
 		t.Fatalf("declared_count = %d, want the %d members the declaration left", set.DeclaredCount, len(named.fact.namedSet.base))
