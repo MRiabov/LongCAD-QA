@@ -11,7 +11,9 @@ contract. When the contract is written into its owner doc, delete the entry.
 Open questions remain in [`open-questions.md`](open-questions.md). `MC-116`
 is deferred to P2 (`DS-REQ-54`): the Operation target phrase and candidate set
 are undefined for the P2 form. `MC-117` opened 2026-12-02: the named-set depth
-and step-capacity contract is undecided.
+and step-capacity contract is undecided. `MC-118` opened 2026-12-07: the answer
+value is not checked against entities outside the answer-equivalent set, so an
+incorrect target choice can still score correct.
 
 The **Product** sections are the decisions only the owner can make: they change
 what the release claims or ships, what a task may ask, or what evidence the
@@ -60,8 +62,8 @@ row-identity pass, the first `P0-W3` implementation pass. `MC-76` closed in the
 2026-11-27 exit-code pass. The 2026-11-27 P0-W2 audit entries closed in the
 2026-11-27 W2-scope pass. `MC-68`, `MC-69`, and `MC-72` closed on 2026-11-27 in
 the P0-W2 test-contract pass. `MC-70` closed on 2026-11-27 with `DS-ADR-18`, and
-`MC-73` closed in the pair-answer oracle pass. P1 has `MC-117`; P2 has
-`MC-116`, deferred by `DS-REQ-54`.
+`MC-73` closed in the pair-answer oracle pass. P1 has `MC-117` and `MC-118`;
+P2 has `MC-116`, deferred by `DS-REQ-54`.
 `MC-22`, `MC-49`, `MC-50`, `MC-63`, `MC-65`, and `MC-66` closed on 2026-11-25,
 and
 `MC-64` and `MC-67` closed on 2026-11-27. The previously closed entries below
@@ -70,8 +72,10 @@ are unchanged.
 ## Decisions needed from the owner
 
 `MC-117` — how deep a named reference set may be and how the step-capacity
-bound counts its conditions. `MC-113` closed in the 2026-11-30 region-material
-pass.
+bound counts its conditions. `MC-118` — whether answer uniqueness must hold
+outside the answer-equivalent set, or whether a non-candidate collision is only
+a reported limitation of answer-only grading. `MC-113` closed in the
+2026-11-30 region-material pass.
 
 ## P0
 
@@ -142,6 +146,61 @@ search-budget-bound cells, but the adopted fact trim no longer hides them.
 The measured ceilings, the proposed depth model, and the work items are in
 [`high-step-depth.md`](../../../plans/dec/02/high-step-depth.md)
 (2026-12-02, corrected 2026-12-03).
+
+#### MC-118 — Answer uniqueness is not checked outside the answer-equivalent set
+
+**Owner:** [`task-structure.md`](../requirements/task-structure.md) §2.1 and
+§2.2,
+[`03b` construction](pipeline/03-task-generation/03b-construct-task-definitions/a-construction.md),
+[`shortcut-resistance.md`](../requirements/shortcut-resistance.md), and
+[`evaluation.md`](evaluation.md).
+**Priority:** P1. **Blocks:** any claim that a correct final answer shows the
+target was found, and every answer meaning whose value can repeat across
+entities in the final solid state.
+
+`03b` checks that every entity in the answer-equivalent set produces the gold
+answer, and the grader compares the submitted value with the gold answer.
+Neither checks an entity outside that set. A **non-candidate answer collision**
+is an entity of the answer's target category in the final solid state that is
+outside the answer-equivalent set but produces the same `same_answer` value as
+the gold answer. Such an entity is not a candidate under the clues, but its
+answer value is indistinguishable at grading time.
+
+The worked face-edge-count task from 2026-12-07 shows the gap. Six faces have
+four edges; the answer-equivalent set holds the two small cylindrical faces at
+`y ≈ ±96`, while four other faces also answer `4`. A model that picks one of
+those four and reports `4` is graded correct. The browser correctly labels only
+the candidates `T`/`T?`; the missing contract is in the task's answer space, not
+in the scene overlay.
+
+This is neither answer uniqueness as `DS-REQ-15` defines it nor shortcut
+resistance. `DS-REQ-15` compares the answer-equivalent set, and
+`shortcut_resistance` checks the answer dependency chain, not a repeated value.
+The release table also carries only the answer-equivalent count and shared
+answer, not the full set, so the grader cannot recover the target identity after
+export.
+
+The docs do not decide:
+
+- whether answer uniqueness must hold over every entity that can be a target for
+  the answer meaning, or only over the answer-equivalent set;
+- which entity universe a collision check covers for each target category and
+  answer meaning;
+- whether a collision is a `03b` rejection, a release warning, or a stated limit
+  of answer-only grading; and
+- whether a collision-prone answer must become identity-bearing, which changes
+  the prompt, answer format, and release row.
+
+**Recommendation.** Define non-candidate answer collision in
+`task-structure.md` as a separate property from answer uniqueness, then add a
+`03b` quality gate that enumerates the target-category entities in the final
+solid state and rejects a definition when a non-candidate entity has the gold
+`same_answer` value. Record the rejection as an `answer_value_collision` failure
+row. If the owner chooses answer-only grading, record the same enumeration as an
+advisory release diagnostic and state in `evaluation.md` that accuracy is not
+target-identification accuracy. Carry the rule in `P1-W5` as an additional
+shortcut check, with a Go test whose non-candidate face has the target's edge
+count but fails a clue.
 
 ### Technical (P1)
 
