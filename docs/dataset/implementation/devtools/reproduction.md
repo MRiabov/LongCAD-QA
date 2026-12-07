@@ -22,6 +22,7 @@ uv run python tools/manual-verification/reproduce.py quickstart
 uv run python tools/manual-verification/reproduce.py dev-sample
 uv run python tools/manual-verification/reproduce.py fetch
 uv run python tools/manual-verification/reproduce.py eval --release <release.parquet>
+uv run python tools/manual-verification/reproduce.py eval-study --release <release.parquet>
 uv run python tools/manual-verification/reproduce.py review --run <run_dir>
 uv run python tools/manual-verification/reproduce.py review --release <release.parquet>
 uv run python tools/manual-verification/reproduce.py verify --run <run_dir>
@@ -37,6 +38,7 @@ Every command has a default for every input. `--help` lists the overrides.
 | `dev-sample` | Runs `01a`–`05` in `--dev-sample` mode over the pinned 100-program CADEvolve slice and the 500-task target. | Hugging Face range reads, about 25 MB | about eight minutes on a 4-job host with a cold cache; about 16 minutes for the full-pool path with `03c` expansion rounds, or about 10 minutes with `02b`/`02c` warm |
 | `fetch` | Downloads a published release, prompt-only view, manifest, card, and failures from a Hugging Face dataset repository, verifies the release table hash, and prints the review and evaluation commands. `--with-traces` also downloads the published evaluation traces. | Hugging Face download | seconds |
 | `eval` | Runs the Python evaluation runner against a release. The scripted provider is the default; `--provider openai` uses an OpenAI-compatible endpoint and the key in the named environment variable. | none for scripted; the endpoint for openai | minutes for the scripted provider; the LLM model's latency for openai |
+| `eval-study` | Runs the three harness modes over the same 20 tasks and three trials, then builds the cross-mode report. The provider is `openai` by default and the key is checked before the first mode starts. | the endpoint | the three modes' LLM latency and sandbox time |
 | `review` | Serves a run or an exported release in the dataset browser, deriving the CAD graph, support table, ledgers, and the reproduction's evaluation runs from the input. | none | until stopped with Ctrl-C |
 | `verify` | Reads a run or release and prints the counts, split, answer-format, and task-reasoning-step distributions. Exits 1 on an empty table, duplicate task ids, or a manifest count that disagrees with the table. | none | seconds |
 | `prepare-pool` | Owner-only: slices a local CADEvolve cache to a run's selected programs, writes the pinned manifest and the small pool, and prints the Hugging Face upload command. | none | seconds after the cache is local |
@@ -118,6 +120,13 @@ eval/
   generator
   prompt-only.parquet
   eval/
+eval-study/
+  generator
+  prompt-only.parquet
+  no_tools/eval/             one mode's attempts, grades, and report
+  numpy/eval/
+  cadquery/eval/
+  report.json                the cross-mode report
 ```
 
 An optional file a published release does not carry is absent from `fetch/`,
@@ -126,6 +135,50 @@ and `eval-traces/` is present only with `--with-traces`.
 The dev sample uses the shared cache under `runs/cache/`; `--no-cache` disables
 it. `runs/` is gitignored; the tool never writes an artifact into the tracked
 tree.
+
+## Evaluation study
+
+`eval-study` runs one LLM model over the same task selection in the three
+harness modes and then builds the report that pairs the modes by `task_id`.
+The default is 20 tasks and three trials: 180 attempts in total. `--trials`
+and `--limit` change the size, and `--split` pins the split; the default split
+rule is the same as `eval`.
+
+```bash
+export DEEPINFRA_API_KEY=...
+uv run python tools/manual-verification/reproduce.py eval-study \
+  --release <release.parquet> \
+  --model-config eval/configs/example.toml
+```
+
+The default provider is `openai`, because a scripted study cannot produce a
+result. Before it builds the generator or starts a mode, the command checks
+that the API-key variable named by the model configuration is set. A missing
+key, a missing release table, or a missing `numpy`/`cadquery` environment stops
+the command with a message naming the missing input; no mode runs first. The
+mode environments default to `~/.local/share/cadqa/envs/<mode>` and can be
+moved with `--mode-env-root`, `--numpy-mode-env`, and `--cadquery-mode-env`.
+
+The command builds the generator and the prompt-only view once, then runs
+`no_tools`, `numpy`, and `cadquery` in that order. It asserts that the three
+runs selected the same `task_ids` and stops if they did not, so the cross-mode
+report never compares different tasks. Each mode writes its own `eval/`
+directory; the combined report is `<out>/report.json`.
+
+`--max-cost-usd` is a per-mode cap, so the study's total cap is the sum of the
+three. The combined report's `cost_usd` is the measured total. Three trials per
+task is a demonstration, not the ten-trial study default; use `--trials 10` for
+a result that follows the canary rule.
+
+The printed summary attaches all three runs to the browser:
+
+```bash
+uv run python tools/manual-verification/reproduce.py review \
+  --release <release.parquet> \
+  --eval-run <out>/no_tools/eval \
+  --eval-run <out>/numpy/eval \
+  --eval-run <out>/cadquery/eval
+```
 
 ## Fetch
 
@@ -235,5 +288,9 @@ the ledger rule.
 covers the fixture input builder, the split choice, the pinned manifest, the
 command-line defaults, the fetch URL and path planning, the release hash check,
 one local HTTP download of a published bundle, and the review target and
-browser argument derivation. The tests do not run CadQuery or reach the public
-network; the quickstart command is the end-to-end check.
+browser argument derivation.
+[`tests/manual_verification/test_reproduce_eval.py`](../../../../tests/manual_verification/test_reproduce_eval.py)
+covers the study's key and environment preflight, the matched-task assertion,
+the three per-mode outputs, and the combined report. The tests do not run
+CadQuery or reach the public network; the quickstart command is the end-to-end
+check.

@@ -25,6 +25,7 @@ started with `review`.
 | Dev sample | The production scheduler and task constructor on a pinned 100-program slice, 500-task target. | About 25 MB from Hugging Face. | About 8 minutes on a 4-job host with a cold cache; about 16 minutes for the full-pool path. |
 | Fetch | Downloads the published release, verifies its release hash, and opens the read-only viewer. | The published repository and revision. | Seconds for the download; the viewer runs until stopped. |
 | LLM model evaluation | The Python evaluation runner on a release, with the scripted provider or a real OpenAI-compatible endpoint. | A release; for a real LLM model, an API key. | Minutes for the scripted provider; the LLM model's latency for a real run. |
+| Three-mode study | The three harness modes over the same 20 tasks and three trials, then the cross-mode report. | A release, an API key, and the two mode environments. | The three modes' LLM latency and sandbox time. |
 | Review | The dataset browser on a run or an exported release. | A run or release from one of the paths above. | Until stopped with Ctrl-C. |
 | Verify | A read-only structural summary of a run or release. | A run or release directory. | Seconds. |
 
@@ -386,6 +387,33 @@ pin it. The default mode is `no_tools`, which matches the P0 setting: the LLM
 model reads the program text and has no CadQuery access. The `numpy` and
 `cadquery` LLM harness modes need a prepared read-only mode environment; see
 [`eval/README.md`](../../eval/README.md#mode-environments).
+
+### Three-mode study
+
+`eval-study` is the real-run command. It runs the same LLM model over the same
+task selection in the three harness modes and builds the cross-mode report:
+
+```bash
+export OPENAI_API_KEY=...
+uv run python tools/manual-verification/reproduce.py eval-study \
+  --release <release.parquet> \
+  --model-config eval/configs/example.toml
+```
+
+The default is 20 tasks and three trials: 180 attempts across `no_tools`,
+`numpy`, and `cadquery`. The provider is `openai` by default. Before it builds
+anything, the command checks the API-key variable named by the model
+configuration and stops with that variable's name when it is unset. It also
+stops before the first mode when the release is missing or when the
+`numpy`/`cadquery` environment under `~/.local/share/cadqa/envs/` is missing.
+
+The command builds the generator and prompt-only view once, then writes
+`no_tools/eval/`, `numpy/eval/`, and `cadquery/eval/` under
+`runs/manual_verification/reproduction/eval-study/`, followed by `report.json`
+with the mode-transition table. It stops if the three runs selected different
+task ids, so the report never compares different tasks. Three trials is a
+demonstration; `--trials 10` follows the study's canary rule. `--max-cost-usd`
+is per mode, so the total cap is the sum of the three.
 
 The run writes under `runs/manual_verification/reproduction/eval/`:
 

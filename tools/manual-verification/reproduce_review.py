@@ -22,6 +22,7 @@ import sys
 import threading
 import time
 import webbrowser
+from collections.abc import Sequence
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -212,6 +213,7 @@ def review_command_line(
     path: Path,
     eval_run: Path | None = None,
     *,
+    eval_runs: Sequence[Path] | None = None,
     reviewer_mode: bool = False,
 ) -> str:
     """Return the ``review`` command a caller runs for one artifact."""
@@ -226,8 +228,8 @@ def review_command_line(
         str(path),
         "--reviewer" if reviewer_mode else "--no-reviewer",
     ]
-    if eval_run is not None:
-        parts.extend(["--eval-run", str(eval_run)])
+    for run in ([eval_run] if eval_run is not None else []) + list(eval_runs or []):
+        parts.extend(["--eval-run", str(run)])
     return " ".join(parts)
 
 
