@@ -21,6 +21,7 @@ interface TaskDetailProps {
   facets: Facets | null;
   reviewEnabled: boolean;
   reviewReason: string | null;
+  reviewerMode: boolean;
   onReview: (verdict: ReviewVerdict, note: string) => Promise<void>;
   onGoldVerdict: (verdict: GoldVerdict, note: string) => Promise<void>;
 }
@@ -463,12 +464,21 @@ export function TaskDetail({
   facets,
   reviewEnabled,
   reviewReason,
+  reviewerMode,
   onReview,
   onGoldVerdict,
 }: TaskDetailProps) {
-  const [openPanels, setOpenPanels] = useState<Record<string, boolean>>({
-    verification: true,
-  });
+  const [openPanels, setOpenPanels] = useState<Record<string, boolean>>(
+    reviewerMode ? { "full-prompt": true } : { verification: true },
+  );
+  const [reviewerDefaultsApplied, setReviewerDefaultsApplied] = useState(reviewerMode);
+  useEffect(() => {
+    if (!reviewerMode || reviewerDefaultsApplied) {
+      return;
+    }
+    setOpenPanels({ "full-prompt": true });
+    setReviewerDefaultsApplied(true);
+  }, [reviewerMode, reviewerDefaultsApplied]);
   const togglePanel = (id: string, open: boolean) =>
     setOpenPanels((current) => ({ ...current, [id]: open }));
   const panel = (id: string, title: string, children: ReactNode) => (
@@ -500,18 +510,13 @@ export function TaskDetail({
           "Full prompt",
           <PromptCode prompt={fullPrompt(detail)} numbered highlightedLines={citedLines} />,
         )}
-        {oracle === null
+        {reviewerMode || oracle === null
           ? null
           : panel("question", "Question", <p className="question">{oracle.task.question}</p>)}
-        {panel(
-          "program",
-          "Program",
-          <Code code={detail.program} language="python" numbered highlightedLines={citedLines} />,
-        )}
-        {oracle === null
+        {reviewerMode || oracle === null
           ? null
           : panel("clues", "Clue chain", <ClueChainContent oracle={oracle} />)}
-        {oracle === null || oracle.reference_sets.length === 0
+        {reviewerMode || oracle === null || oracle.reference_sets.length === 0
           ? null
           : panel("reference-sets", "Reference sets", <ReferenceSetsContent oracle={oracle} />)}
       </Group>
@@ -526,105 +531,107 @@ export function TaskDetail({
         <section className="answer-block">
           <h2>Answer</h2>
           <p className="answer">{detail.answer}</p>
-          {oracle === null ? null : <OracleStatus oracle={oracle} />}
+          {reviewerMode || oracle === null ? null : <OracleStatus oracle={oracle} />}
         </section>
-        {oracle !== null && reviewEnabled ? (
+        {reviewerMode ? null : oracle !== null && reviewEnabled ? (
           <GoldReviewContent oracle={oracle} onVerdict={onGoldVerdict} />
         ) : oracle === null && reviewEnabled ? (
           <ReviewContent review={review} onReview={onReview} />
         ) : (
           <p className="meta">Review unavailable: {reviewReason ?? "read-only input"}</p>
         )}
-        {oracle === null
+        {reviewerMode || oracle === null
           ? null
           : panel("verification", "Verification", <VerificationContent oracle={oracle} />)}
-        {oracle === null
+        {reviewerMode || oracle === null
           ? null
           : panel("gold-query", "Gold query", <GoldQueryContent oracle={oracle} />)}
       </Group>
 
-      <Group title="Other">
-        {oracle === null
-          ? null
-          : panel(
-              "task-description",
-              "Task description",
-              <TaskDescriptionContent oracle={oracle} />,
-            )}
-        {oracle === null
-          ? null
-          : panel("coverage", "Coverage", <CoverageContent oracle={oracle} />)}
-        {oracle === null ? null : (
+      {reviewerMode ? null : (
+        <Group title="Other">
+          {oracle === null
+            ? null
+            : panel(
+                "task-description",
+                "Task description",
+                <TaskDescriptionContent oracle={oracle} />,
+              )}
+          {oracle === null
+            ? null
+            : panel("coverage", "Coverage", <CoverageContent oracle={oracle} />)}
+          {oracle === null ? null : (
+            <Panel
+              id="excluded"
+              title="Excluded"
+              open={openPanels.excluded ?? false}
+              onToggle={togglePanel}
+            >
+              <ul className="choices">
+                {oracle.excluded.map((entry) => (
+                  <li key={`${entry.exclusion_kind}:${entry.reason}`}>
+                    <strong>{entry.exclusion_kind}</strong> {entry.reason}
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+          {oracle === null || oracle.notes.length === 0 ? null : (
+            <Panel id="notes" title="Notes" open={openPanels.notes ?? false} onToggle={togglePanel}>
+              <ul className="choices">
+                {oracle.notes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+          {oracle === null ? null : (
+            <Panel
+              id="environment"
+              title="Environment"
+              open={openPanels.environment ?? false}
+              onToggle={togglePanel}
+            >
+              <p className="meta">
+                CadQuery {oracle.environment.cadquery_version} · OCP{" "}
+                {oracle.environment.ocp_version} · Python {oracle.environment.python_version} ·
+                oracle tool {oracle.environment.oracle_tool_version}
+              </p>
+            </Panel>
+          )}
           <Panel
-            id="excluded"
-            title="Excluded"
-            open={openPanels.excluded ?? false}
+            id="diagnostics"
+            title="Diagnostics"
+            open={openPanels.diagnostics ?? false}
             onToggle={togglePanel}
+            action={
+              <CopyDiagnosticsButton
+                detail={detail}
+                scene={scene}
+                sceneError={sceneError}
+                review={review}
+                facets={facets}
+                reviewEnabled={reviewEnabled}
+                reviewReason={reviewReason}
+              />
+            }
           >
-            <ul className="choices">
-              {oracle.excluded.map((entry) => (
-                <li key={`${entry.exclusion_kind}:${entry.reason}`}>
-                  <strong>{entry.exclusion_kind}</strong> {entry.reason}
-                </li>
+            <dl>
+              {detail.diagnostics.map((entry) => (
+                <div key={entry.label}>
+                  <dt>{entry.label}</dt>
+                  <dd>{entry.value}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
+            <p className="meta">{counts}</p>
           </Panel>
-        )}
-        {oracle === null || oracle.notes.length === 0 ? null : (
-          <Panel id="notes" title="Notes" open={openPanels.notes ?? false} onToggle={togglePanel}>
-            <ul className="choices">
-              {oracle.notes.map((note) => (
-                <li key={note}>{note}</li>
-              ))}
-            </ul>
+          <Panel id="usage" title="Usage" open={openPanels.usage ?? false} onToggle={togglePanel}>
+            <p>Left-drag orbits. Right-drag or Shift-drag pans. The wheel zooms.</p>
+            <p className="axes">Axes: X (red), Y (green), Z (blue)</p>
           </Panel>
-        )}
-        {oracle === null ? null : (
-          <Panel
-            id="environment"
-            title="Environment"
-            open={openPanels.environment ?? false}
-            onToggle={togglePanel}
-          >
-            <p className="meta">
-              CadQuery {oracle.environment.cadquery_version} · OCP {oracle.environment.ocp_version}{" "}
-              · Python {oracle.environment.python_version} · oracle tool{" "}
-              {oracle.environment.oracle_tool_version}
-            </p>
-          </Panel>
-        )}
-        <Panel
-          id="diagnostics"
-          title="Diagnostics"
-          open={openPanels.diagnostics ?? false}
-          onToggle={togglePanel}
-          action={
-            <CopyDiagnosticsButton
-              detail={detail}
-              scene={scene}
-              sceneError={sceneError}
-              review={review}
-              facets={facets}
-              reviewEnabled={reviewEnabled}
-              reviewReason={reviewReason}
-            />
-          }
-        >
-          <dl>
-            {detail.diagnostics.map((entry) => (
-              <div key={entry.label}>
-                <dt>{entry.label}</dt>
-                <dd>{entry.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="meta">{counts}</p>
-        </Panel>
-        <Panel id="usage" title="Usage" open={openPanels.usage ?? false} onToggle={togglePanel}>
-          <p>Left-drag orbits. Right-drag or Shift-drag pans. The wheel zooms.</p>
-          <p className="axes">Axes: X (red), Y (green), Z (blue)</p>
-        </Panel>
-      </Group>
+        </Group>
+      )}
     </aside>
   );
 }

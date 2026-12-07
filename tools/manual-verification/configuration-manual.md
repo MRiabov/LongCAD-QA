@@ -1,6 +1,6 @@
 # CAD-QA configuration manual
 
-**Status:** working reference, 2026-12-03. This is the human walkthrough for
+**Status:** working reference, 2026-12-07. This is the human walkthrough for
 reproducing the CAD-QA dataset and the LLM model evaluation. It is written for a
 reviewer who has the repository and wants the shortest path from a clean
 checkout to the artifacts. The tool contract is
@@ -23,6 +23,7 @@ started with `review`.
 |---|---|---|---|
 | Quickstart | A real three-program run of the whole pipeline, then the scripted LLM evaluation on five tasks. Not an oracle and not a release. | Nothing beyond the install. No network, no API key. | About one minute. |
 | Dev sample | The production scheduler and task constructor on a pinned 100-program slice, 500-task target. | About 25 MB from Hugging Face. | About 8 minutes on a 4-job host with a cold cache; about 16 minutes for the full-pool path. |
+| Fetch | Downloads the published release, verifies its release hash, and opens the read-only viewer. | The published repository and revision. | Seconds for the download; the viewer runs until stopped. |
 | LLM model evaluation | The Python evaluation runner on a release, with the scripted provider or a real OpenAI-compatible endpoint. | A release; for a real LLM model, an API key. | Minutes for the scripted provider; the LLM model's latency for a real run. |
 | Review | The dataset browser on a run or an exported release. | A run or release from one of the paths above. | Until stopped with Ctrl-C. |
 | Verify | A read-only structural summary of a run or release. | A run or release directory. | Seconds. |
@@ -72,6 +73,75 @@ The generator starts its Python worker with `CADQA_PYTHON` when it is set, and
 otherwise with the repository virtual environment. The tool sets
 `CADQA_PYTHON` to the interpreter that runs it, so a worktree without its own
 `.venv` still uses the environment you installed.
+
+---
+
+## 2a. Choose a path
+
+There are two reviewer paths. They share the installer, the evaluation runner,
+and the browser; they differ in where the release comes from.
+
+| Path | Commands | What you get |
+|---|---|---|
+| Regenerate | `quickstart` or `dev-sample`, then `eval`, `review`, `verify` | A local run. The browser carries the run's CAD graph, task definitions, support table, and review ledger, so the full review workflow and clue colours are available. |
+| Fetch | `fetch`, then `eval`, `review`, `verify` | The published release. The browser is read-only: Tasks and Distribution work, the scene is neutral, and the review queue and support table are unavailable. |
+
+Regeneration is the longer path and proves the dataset pipeline. Fetching is the
+short path and proves that a reviewer can read the released tasks and answers.
+Human review of task quality is the owner's local run workflow, not a reviewer
+path; a fetched release has no review queue by design.
+
+---
+
+## 2b. Fetch a ready dataset
+
+```bash
+uv run python tools/manual-verification/reproduce.py fetch \
+  --repo MRiabov/cadqa-repro \
+  --revision <commit-or-tag>
+```
+
+`fetch` downloads only the release bundle. `release.parquet` and `manifest.json`
+are required. `prompt-only.parquet`, `dataset-card.md`, `failures.parquet`,
+`family-split-registry.parquet`, `absence-ledger.parquet`,
+`residual-ledger.parquet`, and `task-provenance.parquet` are downloaded when the
+repository carries them. `--prefix` reads the release files from a
+subdirectory, and `--out` moves the local output. The default output is
+`runs/manual_verification/reproduction/fetch/`.
+
+The command checks the downloaded `release.parquet` against
+`release_table_sha256` or `release_table_file_sha256` in the manifest. A
+mismatch, a manifest with neither field, or a missing required file stops the
+command.
+
+For the trajectory dataset, add `--with-traces`. It downloads every file under
+the published `eval-traces/` prefix:
+
+```bash
+uv run python tools/manual-verification/reproduce.py fetch \
+  --repo MRiabov/cadqa-repro \
+  --revision <commit-or-tag> \
+  --with-traces
+```
+
+The evaluation traces are the evaluation trace export, not the evaluation
+runner's run directory. Read them with the Hugging Face evaluation trace viewer
+or as files. They are not a `review --eval-run` input.
+
+The fetch command prints one JSON summary with the downloaded paths and the
+ready `review`, `verify`, and `eval` commands. The viewer is read-only, and
+`reproduce.py review` already defaults to reviewer mode, so no extra flag is
+needed:
+
+```bash
+uv run python tools/manual-verification/reproduce.py review \
+  --release runs/manual_verification/reproduction/fetch/release.parquet
+```
+
+It shows the Tasks and Distribution views with a neutral scene. It does not
+show the review queue, the support table, or clue colours, because those are
+run artifacts and the release bundle does not carry them. Use a regenerated run
+for the full browser experience.
 
 ---
 
@@ -125,12 +195,14 @@ artifacts to inspect. The summary's `review_command` opens the quickstart run in
 the dataset browser:
 
 ```bash
-uv run python tools/manual-verification/reproduce.py review --run \
+uv run python tools/manual-verification/reproduce.py review --no-reviewer --run \
   runs/manual_verification/reproduction/quickstart/runs/run0001
 ```
 
-The quickstart's tasks, the review queue, the distribution counts, and the five
-scripted attempts are then readable as one view;
+`--no-reviewer` opens the owner's full view. Without it, `reproduce.py review`
+uses the reviewer view, which hides the review queue, support table, and
+ledgers. The quickstart's tasks, the review queue, the distribution counts, and
+the five scripted attempts are then readable as one view;
 [section 6](#6-step-4--review-in-the-dataset-browser) describes what each view
 answers.
 
@@ -192,14 +264,15 @@ is at `runs/run0001/release/current/release.parquet`. The summary's
 table, the derived ledgers, and the run's CAD graph already attached:
 
 ```bash
-uv run python tools/manual-verification/reproduce.py review --run \
+uv run python tools/manual-verification/reproduce.py review --no-reviewer --run \
   runs/manual_verification/reproduction/dev-sample/runs/run0001
 ```
 
-That is the pass to read the dataset rather than its counts: the review queue
-orders the uncovered predicates and answer values, Distribution shows the
-composition at every task reasoning step count, and opening a task shows the
-prompt, the answer, and the final solid state with the target and the clue-bound
+`--no-reviewer` restores the owner's full view. That is the pass to read the
+dataset rather than its counts: the review queue orders the uncovered
+predicates and answer values, Distribution shows the composition at every task
+reasoning step count, and opening a task shows the prompt, the answer, and the
+final solid state with the target and the clue-bound
 entities in colour.
 
 ### Expected size and timing
@@ -347,37 +420,24 @@ model's reasoning, each tool call and its output, and the grade. A pass or fail
 is the projection of the grade, not a second score. This is the fastest way to
 read why a scripted run is `underpowered` or which task a real model failed.
 
-### Prebuilt outputs on Hugging Face
+### Fetched release
 
-A reviewer who does not want to regenerate the dataset can run only the
-evaluation against artifacts the owner publishes. The recommended layout is one
-dataset repository with two files and one session trace directory:
-
-```text
-<owner>/cadqa-repro
-  dev-sample/
-    release.parquet
-    prompt-only.parquet
-    manifest.json
-  eval-traces/
-    ...
-```
-
-Download the release and prompt-only view, then run:
+A reviewer who does not want to regenerate the dataset uses
+[section 2b](#2b-fetch-a-ready-dataset). The fetch command downloads the
+release, prompt-only view, manifest, card, and failures and verifies the
+release hash. Then run the evaluation against the downloaded files:
 
 ```bash
-hf download <owner>/cadqa-repro dev-sample/release.parquet \
-  dev-sample/prompt-only.parquet --repo-type dataset --local-dir /tmp/cadqa
 uv run python tools/manual-verification/reproduce.py eval \
-  --release /tmp/cadqa/dev-sample/release.parquet \
-  --prompt-only /tmp/cadqa/dev-sample/prompt-only.parquet \
+  --release runs/manual_verification/reproduction/fetch/release.parquet \
+  --prompt-only runs/manual_verification/reproduction/fetch/prompt-only.parquet \
   --provider openai --base-url <endpoint> --model-name <model-id> \
   --api-key-env OPENAI_API_KEY --trials 10
 ```
 
-The session trace directory is the published record of a completed evaluation
-run. It is not an input to the runner; it is the evidence a reviewer reads
-beside the report.
+The published session trace directory is the record of a completed evaluation
+run. It is not an input to the runner or to `review --eval-run`; it is the
+evidence a reviewer reads beside the report. Fetch it with `--with-traces`.
 
 ---
 
@@ -389,13 +449,21 @@ it never runs the generator or the evaluation. Its own contract is
 [`dataset-browser.md`](../../docs/dataset/implementation/devtools/dataset-browser.md).
 
 ```bash
-uv run python tools/manual-verification/reproduce.py review
+uv run python tools/manual-verification/reproduce.py review --no-reviewer
 ```
 
 With no input flag the command opens the newest reproduction run. Pass `--run`
 or `--release` to choose one, `--open` to open the URL when the server is
 listening, and `--port` to move it off 8765. It prints the URL before it starts
 serving; Ctrl-C stops it.
+
+`reproduce.py review` defaults to reviewer mode. It shows Tasks, Distribution,
+and any configured evaluation traces, and hides the review queue, review
+coverage, support table, ledger views, review-state filter and status badges,
+and the task detail's `Other` group. A gold record keeps only its `Full prompt`
+and `Answer` panels. Pass `--no-reviewer` for the owner's full view.
+`--reviewer-name` names the reviewer recorded in the task review ledger; it is
+only used when reviewer mode is off.
 
 The command derives the browser flags the run already answers: the `02c` CAD
 graph for the clue colours, the `03a` support table and the derived ledgers, the
@@ -406,24 +474,32 @@ eval trace pane. `--eval-run` adds another evaluation run, `--web-dist` and
 `--cache-dir` move the built app and the scene cache, and `--no-build` serves
 the API without building the app.
 
+For a fetched release, none of those run-sidecars exist. The browser opens the
+release table with the Tasks and Distribution views, a neutral scene, and no
+review queue or support table. That is the read-only fetch path in
+[section 2b](#2b-fetch-a-ready-dataset). In reviewer mode, the queue, coverage,
+support table, and `Other` views are hidden even when a regenerated run carries
+their sidecars; `--no-reviewer` restores them.
+
 The views answer different questions:
 
 | View | Read it for |
 |---|---|
-| Tasks | The prompt, the gold answer, and the final solid state with the target in the target colour and the clue-bound entities in theirs. The `solution` toggle hides the answer overlay, so the prompt can be read without the answer. |
-| Review queue | The next task to review, ordered by uncovered review predicate and then by uncovered answer type. |
-| Review coverage | How much review work is left: one row per review predicate, answer meaning, and answer format, its verdicts, and the current defect tasks. |
+| Tasks | The prompt, the gold answer, and the final solid state with the target in the target colour and the clue-bound entities in theirs. The `solution` toggle hides the answer overlay, so the prompt can be read without the answer. A fetched release shows a neutral scene. |
+| Review queue | The next task to review, ordered by uncovered review predicate and then by uncovered answer type. Owner's full view only (`--no-reviewer`). |
+| Review coverage | How much review work is left: one row per review predicate, answer meaning, and answer format, its verdicts, and the current defect tasks. Owner's full view only. |
 | Distribution | What the input contains, counted along every filter dimension and at every task reasoning step count. It copies the counts as a Markdown message for an agent. |
-| Support table | What the generator can construct at every dimension value and step count, with the reason each unsupported cell carries. |
+| Support table | What the generator can construct at every dimension value and step count, with the reason each unsupported cell carries. Owner's full view only. |
 | Eval traces | The configured evaluation run's attempts: grade, reasoning, tool calls, and output, beside the task. |
-| Other | The absence ledger, geometry residual ledger, live target ledger, and release selection. These are read-only. |
+| Other | The absence ledger, geometry residual ledger, live target ledger, and release selection. These are read-only. Owner's full view only. |
 
 A release row's verdict is `pass`, `pending`, or `defect`, and a `defect` needs
 a note. The browser appends each verdict to the run's task review ledger under
 `05-validate-and-export-release/review-ledger.parquet`, which is the ledger `05`
-reads; `--reviewer` names the reviewer. A `pending` row records that the task
-was looked at without a decision, and it never covers a predicate or answer
-value.
+reads; `--reviewer-name` names the reviewer. A `pending` row records that the
+task was looked at without a decision, and it never covers a predicate or answer
+value. This is the owner's review workflow: a fetched release has no ledger and
+is read-only.
 
 For a first pass on the quickstart or dev sample, open the review queue, work
 the uncovered predicates and answer values, and use Distribution to see which
@@ -440,6 +516,13 @@ uv run python tools/manual-verification/reproduce.py verify \
   --run runs/manual_verification/reproduction/dev-sample/runs/run0001
 ```
 
+For a fetched release, use `--release`:
+
+```bash
+uv run python tools/manual-verification/reproduce.py verify \
+  --release runs/manual_verification/reproduction/fetch/release.parquet
+```
+
 The command prints the release identity, the task and failure counts, the number
 of distinct task ids, and the split, answer-format, and task-reasoning-step
 distributions. It exits 1 when the release table is empty, when a task id
@@ -447,9 +530,10 @@ appears twice, or when the release manifest's `task_count` disagrees with the
 table. A zero exit code is a structural check, not a release verdict: the
 release checks are the `05` pipeline stage's report.
 
-The same summary is at the end of `quickstart` and `dev-sample`, so a separate
-`verify` is only needed when inspecting an existing run. It is a structural
-gate, not the reading pass: open the run with `review` to read the tasks.
+The same summary is at the end of `quickstart`, `dev-sample`, and `fetch`, so a
+separate `verify` is only needed when inspecting an existing artifact. It is a
+structural gate, not the reading pass: open the artifact with `review` to read
+the tasks.
 
 ---
 
@@ -542,9 +626,13 @@ optimization; a miss is a recomputation.
 | `pinned source code hash drifted` | The Hugging Face revision moved or the cache file changed. | Use the pinned revision in `dev-sample-pool.json`, or regenerate the pinned manifest with `prepare-pool`. |
 | The run stops at `02b` | CadQuery or OCP failed to import, or memory is short. | Check the worker stderr in the log; lower `--cadquery-jobs` (the CadQuery child bound), not `--jobs` (the logic bound); the run resumes with `--keep`. |
 | `Address already in use` when `review` starts | Another dataset browser is on the port. | Keep it and open its URL, or pass `--port <n>`. |
-| The browser's task list shows a neutral scene | No CAD graph was attached, so no entity can carry a clue colour. | Pass `--graph <run>/02c-build-cad-graph/parts`; `review --run` does this from the run directory. |
+| The browser's task list shows a neutral scene | No CAD graph was attached, so no entity can carry a clue colour. | Pass `--graph <run>/02c-build-cad-graph/parts`; `review --run` does this from the run directory. A fetched release has no graph and is expected to be neutral. |
 | `Web app ... (not built)` in the `review` banner | `dataset-browser/dist` is missing and the command could not build it, or `--no-build` was passed. | `cd tools/manual-verification/dataset-browser && pnpm install && pnpm build`, or drop `--no-build`. |
 | The `Traces` pane is absent in `review` | The browser started without `--eval-run`. | Pass `--eval-run <eval-run>`; a reproduction output's own `eval/` directory is added automatically. |
+| `release hash mismatch` from `fetch` | The downloaded release is not the file the manifest names. | Re-run `fetch` with the pinned `--revision`; do not keep a partial or hand-edited release. |
+| `the manifest names no release hash` from `fetch` | The published manifest is not a release manifest. | Publish the `05` manifest, which carries `release_table_sha256`. |
+| `Review queue: unavailable` for a fetched release | The release bundle has no task definitions or review ledger. | Expected. Use a regenerated run for human review. |
+| `Support table: unavailable` for a fetched release | The release bundle has no `03a` support table. | Expected. Use Distribution for the release composition; the support table is a run artifact. |
 
 ---
 
@@ -565,7 +653,10 @@ optimization; a miss is a recomputation.
 | Tolerance policy | version 1 | `generator/config/tolerance.yaml` |
 
 The run manifest records the hashes it observed, so a release names the policy
-files and component versions that produced it.
+files and component versions that produced it. A fetched release adds one pin
+of its own: the `fetch` command verifies the downloaded `release.parquet`
+against `release_table_sha256` in the published manifest, so pin the published
+repository revision the dataset card records.
 
 ---
 
@@ -583,11 +674,25 @@ runs/manual_verification/reproduction/
     generator
     inputs/cadevolve_sources.parquet
     runs/run0001/
+  fetch/
+    release.parquet
+    prompt-only.parquet
+    manifest.json
+    dataset-card.md
+    failures.parquet
+    family-split-registry.parquet
+    absence-ledger.parquet
+    residual-ledger.parquet
+    task-provenance.parquet
+    eval-traces/
   eval/
     generator
     prompt-only.parquet
     eval/
 ```
+
+An optional file a published release does not carry is absent from `fetch/`,
+and `eval-traces/` is present only with `--with-traces`.
 
 Every path is gitignored. The tracked inputs are the fixture pool, the pinned
 pool manifest, the selection policy, and the policy files under

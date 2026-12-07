@@ -98,8 +98,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--reviewer",
+        action="store_true",
+        help=(
+            "read-only reviewer mode: hide the review queue, review controls, "
+            "support table, and ledgers"
+        ),
+    )
+    parser.add_argument(
+        "--reviewer-name",
         default=getpass.getuser(),
-        help="reviewer name recorded in the ledger",
+        help="reviewer name recorded in the task review ledger",
     )
     parser.add_argument(
         "--support-table",
@@ -171,9 +179,10 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("--oracles-recursive needs --oracles")
     if args.oracles is not None:
         rows = load_oracle_rows(args.oracles, recursive=args.oracles_recursive)
-        gold_store = GoldStore(
-            args.oracles, args.reviewer, recursive=args.oracles_recursive
-        )
+        if not args.reviewer:
+            gold_store = GoldStore(
+                args.oracles, args.reviewer_name, recursive=args.oracles_recursive
+            )
         index = TaskIndex(
             rows,
             args.cache_dir,
@@ -183,10 +192,15 @@ def main(argv: list[str] | None = None) -> int:
             eval_traces=eval_traces,
             input_path=str(args.oracles),
             support_reason="gold records have no support table",
+            reviewer_mode=args.reviewer,
         )
         input_line = f"Gold oracles: {args.oracles}"
         title = "CAD-QA gold oracle review"
-        queue_line = "Review queue: unreviewed records first"
+        queue_line = (
+            "Review queue: hidden (reviewer mode)"
+            if args.reviewer
+            else "Review queue: unreviewed records first"
+        )
     else:
         if args.run is not None:
             run_dir = resolve_run_dir(args.run)
@@ -200,11 +214,16 @@ def main(argv: list[str] | None = None) -> int:
         definitions = load_definitions(args, run_dir)
         if args.graph is not None:
             graph = GraphIndex(graph_entity_paths(args.graph))
-        review_store = build_review_store(args, definitions, run_dir)
-        support, support_reason = build_support(args, run_dir)
         balance, balance_path = build_balance(args, run_dir, "release")
         mode = run_mode_of(run_dir)
-        queue, queue_reason = build_queue(rows, review_store, run_dir)
+        if args.reviewer:
+            review_store = None
+            support, support_reason = None, "reviewer mode"
+            queue, queue_reason = None, "reviewer mode"
+        else:
+            review_store = build_review_store(args, definitions, run_dir)
+            support, support_reason = build_support(args, run_dir)
+            queue, queue_reason = build_queue(rows, review_store, run_dir)
         index = TaskIndex(
             rows,
             args.cache_dir,
@@ -221,34 +240,44 @@ def main(argv: list[str] | None = None) -> int:
             balance=balance,
             balance_path=balance_path,
             run_mode=mode,
+            reviewer_mode=args.reviewer,
         )
-        if args.run is not None:
-            absence_path = args.absence_ledger or run_ledger_path(
-                run_dir, "absence-ledger.parquet"
-            )
-            residual_path = args.residual_ledger or run_ledger_path(
-                run_dir, "residual-ledger.parquet"
-            )
+        if args.reviewer:
+            ledger_store = LedgerStore(None, None)
         else:
-            absence_path = args.absence_ledger or default_ledger_path(
-                args.release, "absence-ledger.parquet"
+            if args.run is not None:
+                absence_path = args.absence_ledger or run_ledger_path(
+                    run_dir, "absence-ledger.parquet"
+                )
+                residual_path = args.residual_ledger or run_ledger_path(
+                    run_dir, "residual-ledger.parquet"
+                )
+            else:
+                absence_path = args.absence_ledger or default_ledger_path(
+                    args.release, "absence-ledger.parquet"
+                )
+                residual_path = args.residual_ledger or default_ledger_path(
+                    args.release, "residual-ledger.parquet"
+                )
+            ledger_store = LedgerStore(
+                absence_path,
+                residual_path,
+                args.target_ledger
+                or run_artifact(run_dir, "03a-allocate-task-quotas/target-ledger.json"),
+                args.release_selection
+                or run_artifact(
+                    run_dir, "03d-select-release-tasks/release-selection.json"
+                ),
             )
-            residual_path = args.residual_ledger or default_ledger_path(
-                args.release, "residual-ledger.parquet"
-            )
-        ledger_store = LedgerStore(
-            absence_path,
-            residual_path,
-            args.target_ledger
-            or run_artifact(run_dir, "03a-allocate-task-quotas/target-ledger.json"),
-            args.release_selection
-            or run_artifact(run_dir, "03d-select-release-tasks/release-selection.json"),
-        )
         title = "CAD-QA dataset browser"
         queue_line = (
-            "Review queue: available"
-            if queue is not None
-            else f"Review queue: unavailable ({queue_reason})"
+            "Review queue: hidden (reviewer mode)"
+            if args.reviewer
+            else (
+                "Review queue: available"
+                if queue is not None
+                else f"Review queue: unavailable ({queue_reason})"
+            )
         )
     server = ThreadingHTTPServer(
         (args.host, args.port),
@@ -267,7 +296,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Rows: {len(index.rows)}")
     print(queue_line)
     support_view = index.support_table()
-    if support_view.available:
+    if args.reviewer:
+        print("Support table: hidden (reviewer mode)")
+    elif support_view.available:
         total = support_view.supported_count + support_view.unsupported_count
         print(
             f"Support table: {support_view.supported_count} / {total} cells "
@@ -291,13 +322,19 @@ def main(argv: list[str] | None = None) -> int:
         )
     )
     print(f"Web app: {args.web_dist} ({built})")
-    if gold_store is not None:
+    if args.reviewer:
+        print("Review: read-only (reviewer mode)")
+    elif gold_store is not None:
         print(f"Review: accept/reject as {gold_store.reviewer}")
     else:
         print(
             f"Review: {'enabled' if review_store and review_store.enabled else 'read-only'}"
         )
-    if review_store is not None and review_store.reason is not None:
+    if (
+        not args.reviewer
+        and review_store is not None
+        and review_store.reason is not None
+    ):
         print(f"Review unavailable: {review_store.reason}")
     try:
         server.serve_forever()

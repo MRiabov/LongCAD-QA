@@ -42,6 +42,7 @@ from task_ledgers import (
     residual_page,
     target_ledger_page,
 )
+from task_oracles import load_oracle_rows
 from task_release import (
     ReviewStore,
     ReviewVerdict,
@@ -62,6 +63,55 @@ def entry(page: ReviewQueuePage, task_id: str) -> ReviewQueueEntry:
     matches = [entry for entry in page.entries if entry.task.task_id == task_id]
     assert matches, f"{task_id} is not in the queue"
     return matches[0]
+
+
+def test_copied_release_review_is_read_only() -> None:
+    store = ReviewStore(None, {}, "reviewer")
+
+    assert store.enabled is False
+    assert "read-only" in (store.reason or "")
+
+
+def test_reviewer_mode_hides_the_owner_panels(tmp_path: Path) -> None:
+    table = tmp_path / "release.parquet"
+    write_release(table)
+    index = TaskIndex(
+        load_release_rows(table),
+        tmp_path / "cache",
+        "release",
+        reviewer_mode=True,
+    )
+
+    assert index.facets.reviewer_mode is True
+    assert index.facets.review_enabled is False
+    assert index.facets.review_reason == "reviewer mode"
+    assert index.facets.review_queue_enabled is False
+    assert index.facets.review_queue_reason == "reviewer mode"
+
+
+def test_gold_reviewer_mode_hides_the_review_controls(tmp_path: Path) -> None:
+    oracles = (
+        Path(__file__).resolve().parents[2]
+        / "docs"
+        / "dataset"
+        / "implementation"
+        / "pipeline"
+        / "testing"
+        / "oracles"
+        / "task-construction"
+    )
+    index = TaskIndex(
+        load_oracle_rows(oracles),
+        tmp_path / "cache",
+        "gold",
+        reviewer_mode=True,
+    )
+
+    assert index.facets.reviewer_mode is True
+    assert index.facets.review_enabled is False
+    assert index.facets.review_reason == "reviewer mode"
+    assert index.facets.review_queue_enabled is False
+    assert index.facets.review_queue_reason == "reviewer mode"
 
 
 def test_queue_contains_every_release_row(tmp_path: Path) -> None:

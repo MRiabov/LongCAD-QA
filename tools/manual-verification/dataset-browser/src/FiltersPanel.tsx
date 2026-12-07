@@ -6,6 +6,7 @@ interface FiltersPanelProps {
   facets: Facets | null;
   query: TaskQuery;
   gold: boolean;
+  reviewerMode: boolean;
   onChange: (query: TaskQuery) => void;
 }
 
@@ -204,7 +205,7 @@ function RangeFields({
   );
 }
 
-export function FiltersPanel({ facets, query, gold, onChange }: FiltersPanelProps) {
+export function FiltersPanel({ facets, query, gold, reviewerMode, onChange }: FiltersPanelProps) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
 
@@ -337,16 +338,18 @@ export function FiltersPanel({ facets, query, gold, onChange }: FiltersPanelProp
             }
           />
 
-          <CheckGroup
-            label="Review state"
-            values={facets?.review_states ?? []}
-            selected={query.reviewStates}
-            onToggle={(reviewState) =>
-              set({
-                reviewStates: toggleValue(query.reviewStates, reviewState),
-              })
-            }
-          />
+          {reviewerMode ? null : (
+            <CheckGroup
+              label="Review state"
+              values={facets?.review_states ?? []}
+              selected={query.reviewStates}
+              onToggle={(reviewState) =>
+                set({
+                  reviewStates: toggleValue(query.reviewStates, reviewState),
+                })
+              }
+            />
+          )}
 
           {(facets?.splits.length ?? 0) < 2 ? null : (
             <CheckGroup

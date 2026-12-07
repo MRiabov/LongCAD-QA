@@ -22,6 +22,7 @@ export interface Facets {
   eval_traces_enabled: boolean;
   eval_runs: EvalRunFacet[];
   gold_progress: GoldProgress | null;
+  reviewer_mode: boolean;
 }
 
 export type TraceVerdict = "pass" | "fail" | "error" | "ungraded";

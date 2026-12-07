@@ -67,7 +67,8 @@ class ReviewRequest(BaseModel):
     cache_dir: Path = BROWSER_CACHE
     host: str = Field(default="127.0.0.1", min_length=1)
     port: int = Field(default=8765, ge=0, le=65535)
-    reviewer: str = Field(default_factory=getpass.getuser, min_length=1)
+    reviewer_name: str = Field(default_factory=getpass.getuser, min_length=1)
+    reviewer_mode: bool = True
     build_missing_app: bool = True
     open_browser: bool = False
 
@@ -165,14 +166,16 @@ def browser_argv(request: ReviewRequest) -> list[str]:
         argv.extend(["--graph", str(graph)])
     for eval_run in target.eval_runs:
         argv.extend(["--eval-run", str(eval_run)])
+    if request.reviewer_mode:
+        argv.append("--reviewer")
     argv.extend(
         [
             "--host",
             request.host,
             "--port",
             str(request.port),
-            "--reviewer",
-            request.reviewer,
+            "--reviewer-name",
+            request.reviewer_name,
             "--web-dist",
             str(request.web_dist),
             "--cache-dir",
@@ -204,8 +207,14 @@ def ensure_web_dist(request: ReviewRequest) -> None:
     run_checked([pnpm, "build"], BROWSER_APP, dict(os.environ))
 
 
-def review_command_line(flag: str, path: Path, eval_run: Path | None = None) -> str:
-    """Return the ``review`` command a reviewer runs for one artifact."""
+def review_command_line(
+    flag: str,
+    path: Path,
+    eval_run: Path | None = None,
+    *,
+    reviewer_mode: bool = False,
+) -> str:
+    """Return the ``review`` command a caller runs for one artifact."""
 
     parts = [
         "uv",
@@ -215,6 +224,7 @@ def review_command_line(flag: str, path: Path, eval_run: Path | None = None) -> 
         "review",
         flag,
         str(path),
+        "--reviewer" if reviewer_mode else "--no-reviewer",
     ]
     if eval_run is not None:
         parts.extend(["--eval-run", str(eval_run)])
@@ -248,7 +258,20 @@ def add_review_flags(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--reviewer", default=DEFAULT_REVIEWER)
+    parser.add_argument(
+        "--reviewer",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help=(
+            "reviewer mode: hide the review queue, support table, and ledgers; "
+            "use --no-reviewer for the owner's full view"
+        ),
+    )
+    parser.add_argument(
+        "--reviewer-name",
+        default=DEFAULT_REVIEWER,
+        help="reviewer name recorded in the task review ledger (owner view)",
+    )
     parser.add_argument("--web-dist", type=Path, default=BROWSER_DIST)
     parser.add_argument("--cache-dir", type=Path, default=BROWSER_CACHE)
     parser.add_argument(
@@ -286,7 +309,8 @@ def command_review(args: argparse.Namespace) -> int:
         cache_dir=args.cache_dir,
         host=args.host,
         port=args.port,
-        reviewer=args.reviewer,
+        reviewer_name=args.reviewer_name,
+        reviewer_mode=args.reviewer,
         build_missing_app=not args.no_build,
         open_browser=args.open,
     )

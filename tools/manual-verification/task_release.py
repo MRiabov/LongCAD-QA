@@ -327,6 +327,7 @@ class Facets(BaseModel):
     eval_traces_enabled: bool = Field(default=False)
     eval_runs: list[EvalRunFacet] = Field(default_factory=list)
     gold_progress: GoldProgress | None = Field(default=None)
+    reviewer_mode: bool = Field(default=False)
 
 
 class TaskPage(BaseModel):
@@ -830,11 +831,14 @@ class ReviewStore:
         """Why the approval action is unavailable, or None when it is."""
 
         if self.ledger_path is None:
-            return "the release is not inside a run; pass --review-ledger"
+            return (
+                "a fetched release is read-only; pass --review-ledger to review "
+                "a copied release"
+            )
         if not self.definition_hashes:
             return "the run has no task definitions; pass --definitions"
         if not self.reviewer.strip():
-            return "no reviewer name; pass --reviewer"
+            return "no reviewer name; pass --reviewer-name"
         return None
 
     def reviews(self) -> list[TaskReview]:

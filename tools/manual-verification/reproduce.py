@@ -20,6 +20,8 @@ Subcommands:
     programs are downloaded. A local pool or a small uploaded pool can be used
     instead.
 
+``fetch``  Download and verify a published release for a read-only review.
+
 ``eval``
     Run the Python evaluation runner against a release. The scripted provider is
     the default; a real OpenAI-compatible endpoint is opt-in and reads its key
@@ -61,6 +63,7 @@ from typing import Any
 import pyarrow.parquet as pq
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
+from reproduce_fetch import add_fetch_command
 from reproduce_pool import (
     CAD_EVOLVE_FILE,
     COVERAGE_FIXTURES,
@@ -753,6 +756,7 @@ def parser() -> argparse.ArgumentParser:
     dev.add_argument("--no-cache", action="store_true")
     dev.add_argument("--log-level", default="info")
     dev.set_defaults(handler=command_dev_sample)
+    add_fetch_command(subparsers, add_output_flag)
 
     evaluate = subparsers.add_parser("eval", help="run the LLM model evaluation")
     add_output_flag(evaluate, "eval")
