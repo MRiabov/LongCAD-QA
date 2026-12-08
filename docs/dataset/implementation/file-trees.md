@@ -320,7 +320,9 @@ generator/
         failures.go                        failure partition merge and reconciliation
         review_gate.go                     dataset release task review and geometry residual ledgers
         manifest.go                        release manifest and `release_id`
+        publication.go                     the UUID-as-text, reader-first upload bundle
         validate_and_export_release_test.go
+        publication_test.go                the publication export contract
   python/                                  Python worker package
     longcadqa_dataset_generator/
       __init__.py

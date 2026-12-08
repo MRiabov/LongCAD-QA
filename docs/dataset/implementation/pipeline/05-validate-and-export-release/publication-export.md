@@ -1,9 +1,9 @@
 # 05/publication export — the bundle that is uploaded
 
-**Status:** contract written 2026-12-08; the step in `05` is `missing`
-([`UF-25`](../../unimplemented-fixes.md)). Until it lands,
-`tools/manual-verification/publication_export.py` writes the same files from a
-release or merged-release directory
+**Status:** `verified`, 2026-12-08. `05` writes the bundle as part of the
+release export, and its Go test asserts the contract. A merged release — one
+directory that unions several run releases — is written by
+`tools/manual-verification/publication_export.py`
 ([`../../devtools/publication-export.md`](../../devtools/publication-export.md)).
 
 Parent:
@@ -205,12 +205,14 @@ should not have shipped is still that release's bundle.
 ## 8 — Verification
 
 ```bash
-uv run python tools/manual-verification/publication_export.py \
-  --release-dir runs/<run>/release/<release_id> \
-  --out /tmp/publication-check
+(cd generator && go test -count=1 \
+  -run 'TestPublication|TestRunWritesThePublication|TestRunRefreshes' \
+  ./internal/stages/05-validate-and-export-release/)
 uv run pytest -q tests/manual_verification/test_publication_export.py
 ```
 
-The step is `verified` when `05` writes the bundle itself and its Go test
-asserts the same three properties the tool test asserts: declared column order,
-no UUID column left, identical rows and values.
+The step is `verified`: `05` writes the bundle itself, and its Go test asserts
+the declared column order, the absence of any UUID column, identical rows and
+values, the `README.md` frontmatter, the size buckets, the refusals, and the
+re-export of a release directory that predates the bundle. The tool test covers
+the merged-release path through the same contract.

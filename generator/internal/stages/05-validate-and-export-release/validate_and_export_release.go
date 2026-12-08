@@ -239,6 +239,10 @@ func Run(ctx context.Context, input Input) (Output, error) {
 		cleanup()
 		return Output{}, err
 	}
+	if _, err := writePublicationExport(staging, filepath.Join(staging, publicationDirName)); err != nil {
+		cleanup()
+		return Output{}, err
+	}
 	if err := syncTree(staging); err != nil {
 		cleanup()
 		return Output{}, err
@@ -253,6 +257,10 @@ func Run(ctx context.Context, input Input) (Output, error) {
 	previousPath := ""
 	if existingHash, hashErr := shared.SHA256File(filepath.Join(releasePath, "release.parquet")); hashErr == nil {
 		if existingHash == tableHash {
+			if err := installPublication(staging, releasePath); err != nil {
+				cleanup()
+				return Output{}, err
+			}
 			cleanup()
 			if err := replaceCurrent(input.ReleaseRoot, releaseID); err != nil {
 				return Output{}, err

@@ -6,42 +6,50 @@
 **Contract under test:**
 [`../../05-validate-and-export-release/publication-export.md`](../../05-validate-and-export-release/publication-export.md).
 
-The contract is written and the `05` step is `missing`
-([`UF-25`](../../../unimplemented-fixes.md)). Until it lands,
-`tests/manual_verification/test_publication_export.py` covers the contract
-through `tools/manual-verification/publication_export.py`. When `05` writes the
-bundle itself, the same assertions move to a Go test in `05`, and the tool test
-stays as the merged-release path.
+The contract is `verified` by the Go test in
+`generator/internal/stages/05-validate-and-export-release/publication_test.go`.
+`tests/manual_verification/test_publication_export.py` covers the same contract
+through `tools/manual-verification/publication_export.py` for a merged release.
 
 ## Tests
 
-`test_orders_columns_and_renders_uuids_as_text` — a synthetic release with a
-UUID at a struct field, a UUID inside a list-of-struct, and a top-level UUID
+`TestPublicationExportOrdersColumnsAndConvertsUUIDs` — a synthetic release with
+a UUID at a struct field, a UUID inside a list-of-struct, and a top-level UUID
 column produces a bundle whose schema names equal the declared order for each
 table, whose schema text carries no `uuid`, and whose UUID values equal the
 canonical text of the release values. A non-UUID column and a nested non-UUID
 field keep their values, and the row count is unchanged.
 
-`test_declared_order_must_cover_every_column` — a table carrying a column the
-declared order omits stops the export and names the mismatch. The same applies
-in the other direction: a declared column absent from the table stops it.
+`TestPublicationExportRefusesUndeclaredOrAbsentColumns` — a table carrying a
+column the declared order omits stops the export and names the mismatch. The
+same applies in the other direction: a declared column absent from the table
+stops it.
 
-`test_export_requires_the_release_table` — a directory with the other tables but
-no `release.parquet` stops the export and names the file.
+`TestPublicationExportRequiresTheReleaseTable` — a directory with the other
+tables but no `release.parquet` stops the export and names the file.
 
-`test_readme_declares_one_config_per_table` — the composed `README.md` parses as
-YAML frontmatter with `pretty_name`, the row-count `size_categories` bucket, and
-one `configs` entry per table; every entry's split is `rows` and its path is
-`<table>.parquet`. A frontmatter block on the release's `dataset-card.md` is
-removed rather than nested, the card body is present verbatim, and the
-publication note is present.
+`TestPublicationReadmeDeclaresOneConfigPerTable` — the composed `README.md`
+parses as YAML frontmatter with `pretty_name`, the row-count `size_categories`
+bucket, and one `configs` entry per table; every entry's split is `rows` and its
+path is `<table>.parquet`. A frontmatter block on the release's
+`dataset-card.md` is removed rather than nested, the card body is present
+verbatim, and the publication note is present.
 
-`test_size_category_boundaries` — the row-count bucket flips at 1,000, 10,000,
-100,000, and 1,000,000.
+`TestPublicationSizeBucketBoundaries` — the row-count bucket flips at 1,000,
+10,000, 100,000, and 1,000,000.
 
-`test_main_refuses_a_non_empty_output` — an existing non-empty output directory
-is refused without overwrite, and with overwrite a stale file from the previous
-bundle is removed rather than uploaded next to the new tables.
+`TestPublicationExportIsDeterministic` — two exports of the same release
+produce the same bundle bytes.
+
+`TestRunWritesThePublicationExport` — a full `05` export writes
+`<release>/publication/`, the bundle carries one table per release table plus
+the manifest byte copy and the README, and the internal review ledgers are not
+part of it.
+
+`TestRunRefreshesThePublicationBundleOfAnExistingRelease` — a second pass over
+the same release inputs finds the same release table and restores a bundle that
+was removed, so a release written before the bundle existed is brought up to
+date.
 
 ## Not covered by a test
 

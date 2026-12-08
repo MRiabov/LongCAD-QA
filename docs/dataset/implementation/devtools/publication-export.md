@@ -1,10 +1,10 @@
 # Publication export tool
 
 **Status:** `available`, written 2026-12-08. The tool writes the Hub publication
-bundle from a release or merged-release directory. The format contract is
+bundle from a merged-release directory. The format contract is
 [`../pipeline/05-validate-and-export-release/publication-export.md`](../pipeline/05-validate-and-export-release/publication-export.md);
-`05` is expected to write the same files itself and does not yet
-([`UF-25`](../unimplemented-fixes.md)).
+`05` writes the same files for a single-run release, so the tool remains the
+merged-release path.
 
 ## 1. What the tool proves
 
@@ -64,5 +64,6 @@ rendered page is the confirmation.
 with a UUID at a struct field, inside a list-of-struct, and as a top-level
 column, and asserts the declared order, the absence of any UUID column, the
 canonical text values, the `README.md` frontmatter, and the refusal paths. The
-test contract is
+step's own contract is asserted by the Go test in `05`; the tool test covers the
+merged-release path. The test contract is
 [`../pipeline/testing/05-validate-and-export-release/publication-export.md`](../pipeline/testing/05-validate-and-export-release/publication-export.md).
