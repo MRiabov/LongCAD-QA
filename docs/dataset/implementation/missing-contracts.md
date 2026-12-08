@@ -168,10 +168,10 @@ answer value is indistinguishable at grading time.
 
 The worked face-edge-count task from 2026-12-07 shows the gap. Six faces have
 four edges; the answer-equivalent set holds the two small cylindrical faces at
-`y ≈ ±96`, while four other faces also answer `4`. A model that picks one of
-those four and reports `4` is graded correct. The browser correctly labels only
-the candidates `T`/`T?`; the missing contract is in the task's answer space, not
-in the scene overlay.
+`y ≈ ±96`, while four other faces also answer `4`. An LLM model that picks one
+of those four and reports `4` is graded correct. The browser correctly labels
+only the candidates `T`/`T?`; the missing contract is in the task's answer
+space, not in the scene overlay.
 
 This is neither answer uniqueness as `DS-REQ-15` defines it nor shortcut
 resistance. `DS-REQ-15` compares the answer-equivalent set, and
@@ -184,7 +184,7 @@ The docs do not decide:
 
 - whether answer uniqueness must hold over every entity that can be a target for
   the answer meaning, or only over the answer-equivalent set;
-- which entity universe a collision check covers for each target category and
+- which entity set a collision check covers for each target category and
   answer meaning;
 - whether a collision is a `03b` rejection, a release warning, or a stated limit
   of answer-only grading; and
