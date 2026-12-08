@@ -19,7 +19,7 @@ import (
 // contributes the set's conditions and no extra reference step, and the set
 // clues are numbered before the target clue.
 func TestNamedReferenceSetConstructsDefinition(t *testing.T) {
-	graph, _ := syntheticGraph(t, []syntheticFace{{area: 10}, {area: 20}, {area: 20}, {area: 30}})
+	graph, _ := syntheticGraph(t, []syntheticFace{{area: 10}, {area: 20}, {area: 30}, {area: 40}, {area: 50}})
 	program := ProgramGraph{
 		ProgramID:                graph.programID,
 		ProgramSHA256:            graph.programSHA256,
@@ -38,19 +38,17 @@ func TestNamedReferenceSetConstructsDefinition(t *testing.T) {
 	var named evaluatedClue
 	witness := -1
 	for _, fact := range facts {
-		if fact.fact.namedSet == nil {
+		if fact.fact.namedSet == nil || checkReferenceAggregates(fact.fact.check) {
 			continue
 		}
-		for candidate := range projected.rows {
-			if fact.extension.has(candidate) {
-				named = fact
-				witness = candidate
-				break
-			}
+		// The reader must also identify the target, so the definition's
+		// answer-equivalence gate has one candidate to read.
+		if fact.extension.count() != 1 {
+			continue
 		}
-		if witness >= 0 {
-			break
-		}
+		named = fact
+		witness = fact.extension.indices()[0]
+		break
 	}
 	if witness < 0 {
 		t.Fatal("the P1 fact vocabulary produced no named reference set reader")

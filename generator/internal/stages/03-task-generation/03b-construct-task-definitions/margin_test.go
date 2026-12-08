@@ -162,4 +162,116 @@ func Test03bPredicateMarginConstructedRows(t *testing.T) {
 			}
 		}
 	})
+
+	t.Run("a comparison tie on the deciding side is undecided", func(t *testing.T) {
+		// Two distinct faces share the same area, so the strict comparison is
+		// false for both of them and the graph reading is the same. The
+		// expanded kernel can measure one above the other, so the tie must be
+		// rejected rather than measured only from the candidates it selects.
+		graph, _ := syntheticGraph(t, []syntheticFace{
+			{area: 50, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+			{area: 100, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+			{area: 100, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+		})
+		projected := mustProject(t, graph, iocontracts.TargetFace, iocontracts.AnswerArea)
+		category := string(iocontracts.TargetFace)
+		margin, err := comparisonPredicateMargin(graph, projected, iocontracts.ComparisonCheck{
+			Measurement: measurementArea,
+			Comparator:  comparatorLT,
+			Reference:   iocontracts.BindingRef{ValueKind: "filtered", Category: &category},
+		}, nil)
+		if err != nil {
+			t.Fatalf("comparison margin: %v", err)
+		}
+		if margin >= predicateMargin {
+			t.Fatalf("a comparison tie measured %g relative, want below the margin %g", margin, predicateMargin)
+		}
+	})
+
+	t.Run("a candidate is not compared with itself", func(t *testing.T) {
+		// The reference set is the candidate category, so every candidate also
+		// reads itself. That pair is one reading and is exactly false; it must
+		// not make an otherwise decided comparison undecided.
+		graph, _ := syntheticGraph(t, []syntheticFace{
+			{area: 50, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+			{area: 100, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+			{area: 200, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+		})
+		projected := mustProject(t, graph, iocontracts.TargetFace, iocontracts.AnswerArea)
+		category := string(iocontracts.TargetFace)
+		margin, err := comparisonPredicateMargin(graph, projected, iocontracts.ComparisonCheck{
+			Measurement: measurementArea,
+			Comparator:  comparatorLT,
+			Reference:   iocontracts.BindingRef{ValueKind: "filtered", Category: &category},
+		}, nil)
+		if err != nil {
+			t.Fatalf("comparison margin: %v", err)
+		}
+		if margin < predicateMargin {
+			t.Fatalf("a self pair made a decided comparison undecided at %g relative", margin)
+		}
+	})
+
+	t.Run("a reference that does not decide the comparison does not shrink the margin", func(t *testing.T) {
+		// The cylinder is selected by the distant plane, and the nearby plane
+		// is on the false side of the existential comparison, so it cannot move
+		// the candidate across the boundary.
+		graph, _ := syntheticGraph(t, []syntheticFace{
+			{area: 99.5, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+			{area: 400, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+			{area: 100, faceSurfaceKind: iocontracts.FaceSurfaceCylinder},
+		})
+		projected := mustProject(t, graph, iocontracts.TargetFace, iocontracts.AnswerArea)
+		category := string(iocontracts.TargetFace)
+		kind := string(iocontracts.FaceSurfacePlane)
+		margin, err := comparisonPredicateMargin(graph, projected, iocontracts.ComparisonCheck{
+			Measurement: measurementArea,
+			Comparator:  comparatorLT,
+			Reference: iocontracts.BindingRef{
+				ValueKind:       "filtered",
+				Category:        &category,
+				FaceSurfaceKind: &kind,
+			},
+		}, nil)
+		if err != nil {
+			t.Fatalf("comparison margin: %v", err)
+		}
+		if margin < predicateMargin {
+			t.Fatalf("a non-deciding reference shrank the margin to %g relative", margin)
+		}
+	})
+
+	t.Run("a measured angle at the threshold on the failing side is undecided", func(t *testing.T) {
+		// The cylinder is perpendicular to the only reference face, so the
+		// strict comparison is false exactly at the threshold. The expanded
+		// kernel can measure it just below the threshold, so the tie must be
+		// rejected as undecided.
+		plusZ := iocontracts.Vector3D{Z: 1}
+		plusX := iocontracts.Vector3D{X: 1}
+		graph, keys := syntheticGraph(t, []syntheticFace{
+			{area: 50, faceSurfaceKind: iocontracts.FaceSurfacePlane},
+			{area: 100, faceSurfaceKind: iocontracts.FaceSurfaceCylinder},
+		})
+		graph.nodes[keys[0]].Attributes.Face.OutwardNormal = &plusZ
+		graph.nodes[keys[1]].Attributes.Face.OutwardNormal = &plusX
+		projected := mustProject(t, graph, iocontracts.TargetFace, iocontracts.AnswerArea)
+		category := string(iocontracts.TargetFace)
+		kind := string(iocontracts.FaceSurfacePlane)
+		margin, err := anglePredicateMargin(graph, projected, iocontracts.AngleRelationCheck{
+			Measurement: measurementAngle,
+			Comparator:  comparatorLT,
+			Threshold:   "90",
+			Object: iocontracts.BindingRef{
+				ValueKind:       "filtered",
+				Category:        &category,
+				FaceSurfaceKind: &kind,
+			},
+		}, nil)
+		if err != nil {
+			t.Fatalf("angle margin: %v", err)
+		}
+		if margin >= predicateMargin {
+			t.Fatalf("a measured-angle tie measured %g relative, want below the margin %g", margin, predicateMargin)
+		}
+	})
 }

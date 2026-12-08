@@ -360,14 +360,30 @@ which is why the state supplies the scale.
   margin from zero. Kernel noise on an exactly degenerate pair stays inside
   `tolerance`, so an exactly parallel pair and an exact contact remain usable.
 - **Threshold predicate.** A comparison against a stated value is decided when
-  the threshold is at least `1e-2` relative (1%) from every candidate value it
-  separates, as the threshold rule in
+  the threshold is at least `1e-2` relative (1%) from every candidate value on
+  either side of it, as the threshold rule in
   [`prompt-content.md`](../../../../requirements/prompt-content.md) requires.
   The significance margin replaces the kernel margin here, because a stated
   value separates two measured values rather than a measurement from zero
   (`DS-REQ-53`). The margin costs supply - `1e-2` measured 1,135 fewer tasks
   than `1e-3` on run0006 (`2026-11-29`) - and the owner accepted that cost as
   the price of a difference a reader can see.
+- **Comparison.** A comparison fact has no stated threshold; both readings are
+  measured values. A candidate's membership is decided by the nearest reference
+  member on the side the comparison reads: the nearest member that satisfies
+  the comparison for a candidate the clue selects, and the nearest member for a
+  candidate it does not select, because that is the reading that would move the
+  candidate across the boundary. The deciding pair must differ by at least the
+  threshold margin. A reference member on the other side of an already
+  satisfied comparison cannot change the existential result and does not shrink
+  the margin. A candidate is never compared with itself: that pair is one
+  reading and is exactly decided, so it is not an undecided comparison.
+- **Measured-angle relation.** The candidate values are the angles to the
+  reference members and the stated value is the threshold. The nearest angle on
+  either side of the threshold decides the candidate, so an angle exactly at the
+  threshold or within the margin is undecided whether or not it satisfies the
+  comparator. A self angle of zero is a real reading when the reference set
+  contains the target.
 - **Membership.** The probe carries the margin it was tested against, and a
   probe that would have been undecided was dropped at `02b`; the constructor
   reads the recorded margin and does not re-derive it. A probe keeps the kernel
@@ -701,7 +717,7 @@ Aggregation stays P1 and is not a fact kind.
 | Direction | property | `angle(outward_normal, axis) < t` or `> t` | none | midpoint of adjacent distinct angles, at least the clear-case margin from each | `dataset.clue.property.direction` |
 | Named relation | relation | `relation_type` from the candidate to a filtered reference set, or from it to the candidate, in a direction the P0 clue phrase reads | one filtered-reference condition; P0 uses face surface kind and face position, `P0-W4b` adds direction, measured value, and earlier clue | exact relation truth | `dataset.clue.relation` |
 | Measured-angle relation | relation | `angle(candidate, reference_member) < t` or `> t` | a reference set from a filtered, earlier-clue, or aggregated reference | midpoint of adjacent distinct angles, at least the clear-case margin from each | `dataset.clue.relation.angle` |
-| Comparison | comparison | `measurement(candidate) comparator measurement(reference_member)` | a reference set from a filtered, earlier-clue, or aggregated reference, including a CadQuery operation's added or removed material (`DS-REQ-47`) | the two measured values must differ by at least the clear-case margin; the reference value is not a cut | `dataset.clue.comparison` |
+| Comparison | comparison | `measurement(candidate) comparator measurement(reference_member)` | a reference set from a filtered, earlier-clue, or aggregated reference, including a CadQuery operation's added or removed material (`DS-REQ-47`) | the candidate and the reference member that decides its membership must differ by at least the clear-case margin; the reference value is not a cut | `dataset.clue.comparison` |
 | Provenance | provenance | the candidate was created by the typed operation or CadQuery profile expression | none | exact expression equality | `dataset.clue.provenance.operation`, `dataset.clue.provenance.profile` |
 
 **A fact names only a labelled value.** A categorical feature, a filtered
@@ -762,10 +778,11 @@ The **measured-reference** condition applies the same cut rule to the reference
 pool: the cuts are the canonical midpoints between adjacent distinct values of
 the candidate measurement plus the reference pool, and a cut closer than the
 clear-case margin to any value is not emitted. A comparison fact has no cut of
-its own: the two measured values must differ by at least the clear-case margin,
-or the predicate is undecided. An **angle** fact uses the same midpoint rule
-over the distinct angles the candidates make with the reference or the axis; an
-angle closer than the clear-case margin to the threshold is not emitted.
+its own: the candidate and the reference member that decides its membership
+must differ by at least the clear-case margin, or the predicate is undecided.
+An **angle** fact uses the same midpoint rule over the distinct angles the
+candidates make with the reference or the axis; an angle closer than the
+clear-case margin to the threshold on either side is not emitted.
 
 A fact is kept only when it is true of the witness, its extension contains the
 candidate, and its extension is a proper, non-empty subset of the
