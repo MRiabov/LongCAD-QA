@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // KnownMissInput is the small JSON control document named by --known-misses.

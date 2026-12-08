@@ -185,7 +185,7 @@ programs partitions into two independent views, each with its own graph identity
 and final state, and the pass groups its input by part directory while keeping
 each program's input index. `TestPipelineEndToEnd` compares the release bytes at
 `--jobs 2` with the serial run, which pins the schedule-independent merge. The
-benchmark `BenchmarkShardGraphViews` (skipped unless `CADQA_GRAPH_SHARD_DIR`
+benchmark `BenchmarkShardGraphViews` (skipped unless `LONGCADQA_GRAPH_SHARD_DIR`
 names a `02c` part) reports the part's decode cost and allocation, so a
 per-program re-decode regression is visible.
 

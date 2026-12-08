@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // questionFixture builds a namespace with one question template and the label

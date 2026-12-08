@@ -3,8 +3,8 @@ package shared_test
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // manifest returns a manifest with distinct values in the fields the tests

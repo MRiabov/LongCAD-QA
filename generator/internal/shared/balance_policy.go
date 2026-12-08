@@ -9,7 +9,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // Split is a release split name.

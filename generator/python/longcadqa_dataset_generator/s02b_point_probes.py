@@ -15,7 +15,7 @@ import math
 import random
 from typing import Any
 
-from cadqa_dataset_generator.canonicalization import point, round_double
+from longcadqa_dataset_generator.canonicalization import point, round_double
 
 GEOMETRIC_TOLERANCE = 1e-6
 CLEAR_CASE_MULTIPLIER = 100

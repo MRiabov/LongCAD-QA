@@ -494,7 +494,7 @@ def test_json_names_skip_schema_vocabulary(tmp_path: Path) -> None:
     assert "node" in values
     assert "Kind" in values
     assert "clue_type" in values
-    # ``"type": "object"`` is schema vocabulary, not a CAD-QA name.
+    # ``"type": "object"`` is schema vocabulary, not a LongCAD-QA name.
     assert "type" not in values
 
 

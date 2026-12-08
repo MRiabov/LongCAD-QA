@@ -1,7 +1,7 @@
 [project]
-name = "cad-qa"
+name = "longcad-qa"
 version = "0.1.0"
-description = "Trace-derived CAD-QA dataset generation and evaluation tools."
+description = "Trace-derived LongCAD-QA dataset generation and evaluation tools."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -58,7 +58,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["generator/python/cadqa_dataset_generator"]
+packages = ["generator/python/longcadqa_dataset_generator"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "generator/python/tests", "eval/tests"]
@@ -75,7 +75,7 @@ addopts = "-n auto"
 # sorted-imports rule would otherwise rewrite the blank line before this
 # package.
 [tool.ruff.lint.isort]
-known-first-party = ["cadqa_dataset_generator"]
+known-first-party = ["longcadqa_dataset_generator"]
 
 [tool.pyrefly]
 preset = "strict"

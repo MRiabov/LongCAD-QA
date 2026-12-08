@@ -1,4 +1,4 @@
-"""Don't-say checker for CAD-QA docs, code, and JSON contracts.
+"""Don't-say checker for LongCAD-QA docs, code, and JSON contracts.
 
 Run it as ``tools/ci_cd/dont-say`` (or ``uv run python tools/ci_cd/check_dont_say.py``); it
 is a whole-repository scan, so it is a script rather than a pytest test.
@@ -19,7 +19,7 @@ What is checked, per language:
   with ``go/parser``; the checker never guesses.
 - JSON: ``description`` and ``title`` as prose; ``properties``, ``$defs``,
   ``definitions``, ``patternProperties``, ``dependentSchemas``, ``enum``, and
-  ``const`` values as names. Schema vocabulary is not a CAD-QA name.
+  ``const`` values as names. Schema vocabulary is not a LongCAD-QA name.
 - Every scanned file: its stem and its folder names as names.
 
 A name matches when the rule's words appear as consecutive name segments, so
@@ -43,7 +43,7 @@ if str(REPO) not in sys.path:
 from tools.ci_cd.dont_say_rules import Hit, parse_rules
 from tools.ci_cd.dont_say_scan import SCAN_ROOTS, collect_hits
 
-logger = logging.getLogger("cadqa.check_dont_say")
+logger = logging.getLogger("longcadqa.check_dont_say")
 
 
 def format_hit(hit: Hit) -> str:
@@ -96,7 +96,7 @@ def enforce_ratchet(
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(
-        description="Fail on Don't-say terms in CAD-QA docs, code, and contracts."
+        description="Fail on Don't-say terms in LongCAD-QA docs, code, and contracts."
     )
     parser.add_argument("--glossary", type=Path, default=REPO / "docs/glossary.md")
     parser.add_argument(

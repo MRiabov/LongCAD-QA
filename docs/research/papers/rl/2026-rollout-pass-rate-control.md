@@ -28,13 +28,13 @@ regime under a fixed rollout budget.
 - Group filtering (dropping all-zero/all-one groups) is necessary but not
   sufficient; skew remains.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - Hardens the system plan's RL-eligible pass-rate choice: aim the distribution
   at ~0.5, not merely "not degenerate".
-- For CAD-QA, a hop tier whose SFT pass rate is 7/8 is *technically* learnable
-  but provides weak gradient; the RL-readiness gate should prefer tiers nearer
-  the middle, or rebalance data, before spending rollout compute.
+- For LongCAD-QA, a hop tier whose SFT pass rate is 7/8 is *technically*
+  learnable but provides weak gradient; the RL-readiness gate should prefer
+  tiers nearer the middle, or rebalance data, before spending rollout compute.
 
 ## Related
 

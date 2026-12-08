@@ -7,7 +7,7 @@ tags under `## Current status`). **Harbor is deferred to P2** (D-E2 update).
 
 ## Purpose
 
-Run an LLM model with no access to CadQuery over CAD-QA rows and score exact
+Run an LLM model with no access to CadQuery over LongCAD-QA rows and score exact
 structured answers, under a switchable compute mode, both for the local
 fine-tuned small LLM model and for cost-effective external models through the
 same tool-call harness (Harbor is a deferred P2 path; D-E9).
@@ -16,13 +16,13 @@ same tool-call harness (Harbor is a deferred P2 path; D-E9).
 
 Inputs:
 
-- **Public CAD-QA dataset row column set** — the answer-free LLM model input.
-  The canonical field set is `dataset.release.public.PUBLIC_FIELDS`
+- **Public LongCAD-QA dataset row column set** — the answer-free LLM model
+  input. The canonical field set is `dataset.release.public.PUBLIC_FIELDS`
   (`dataset/release/public.py::PUBLIC_FIELDS`): `row_id`, `source_id`,
   `source_code`, `prompt`, `answer_format`, `split`, and public metadata (hop
   counts, difficulty tier, relation families, measurement scopes, prompt
   version).
-- **Private CAD-QA dataset row column set** — the Query verifier artifacts
+- **Private LongCAD-QA dataset row column set** — the Query verifier artifacts
   (`dataset/release/public.py::PRIVATE_FIELDS`): `gold_answer`,
   `query_program`, `candidate_trace`, `clue_map`, `verifier_status`, and the
   answer format. Never exposed to the LLM model.
@@ -97,7 +97,7 @@ whitespace normalization.
 The harness owns the system prompt, the answer instruction, and the submit tool.
 The dataset prompt is the user message and does not contain them
 ([`DS-REQ-24`](../../dataset/requirements/decisions.md#ds-req-24--the-dataset-prompt-is-the-user-message)).
-The CAD-QA dataset row supplies `answer_format` and `answer_meaning`; the
+The LongCAD-QA dataset row supplies `answer_format` and `answer_meaning`; the
 dataset card states the unit convention, because CadQuery is unitless. The
 harness maps them to one typed submit tool:
 
@@ -112,10 +112,10 @@ harness maps them to one typed submit tool:
 | `structured` | `submit_workplane` | the answer schema's fields |
 
 `submit_boolean` is new: the deleted harness had no boolean entry, so a boolean
-CAD-QA dataset row would fail at load or eval
+LongCAD-QA dataset row would fail at load or eval
 ([`development-context.md`](../../development-context.md)). The new harness must
 add it. A change to a submit tool or to the answer instruction does not change
-the CAD-QA dataset row or `prompt_sha256`.
+the LongCAD-QA dataset row or `prompt_sha256`.
 
 The tool names and arguments are the harness's contract, not the dataset's. The
 dataset's `answer_format` is the closed set in
@@ -135,13 +135,13 @@ subprocess can still be escaped.
 ## Harbor
 
 Harbor is the environment and runner used to evaluate cost-effective external
-models (`glossary.md`). CAD-QA keeps the CAD graph, query synthesis, and Query
-verifier; the public/private split; and the grading; Harbor supplies the shell
-environment and the coding agent. The mechanics are documented in
+models (`glossary.md`). LongCAD-QA keeps the CAD graph, query synthesis, and
+Query verifier; the public/private split; and the grading; Harbor supplies the
+shell environment and the coding agent. The mechanics are documented in
 `docs/_archive/harbor.md`; this section records the contract.
 
 **How an LLM model is run.** `dataset/harbor.py::materialize_harbor_tasks`
-writes one Harbor task directory per selected CAD-QA dataset row:
+writes one Harbor task directory per selected LongCAD-QA dataset row:
 `instruction.md` (the rule-rendered prompt plus the no-access-to-CadQuery
 rules), `task.toml` (metadata, agent and Query verifier timeouts),
 `environment/Dockerfile` (`python:3.11-slim` with NumPy, pyarrow, PyYAML),
@@ -167,8 +167,8 @@ error. `train_and_eval/harbor.py::_load_submission` classifies the submission as
 (`dataset/harbor.py::_grade_script`) loads the task's public and private rows,
 turns the submission into a single response record, and calls
 `train_and_eval/grading/grade.py::grade_public_private`. That function merges
-the answer-free Public CAD-QA dataset row column set with the private gold key
-by `row_id`, parses the answer by `answer_format`
+the answer-free Public LongCAD-QA dataset row column set with the private gold
+key by `row_id`, parses the answer by `answer_format`
 (`train_and_eval/grading/parse.py::parse_answer`), and applies exact match. The
 Query verifier writes the scalar reward (1 only for a correct, non-invalid,
 parsed answer; 0 otherwise) to `reward.txt` and the full artifact to
@@ -182,8 +182,8 @@ Public/private hygiene is audited in the same layer:
 `train_and_eval/grading/no_cadquery_access.py::no_cadquery_access_request_audit`
 fails when a request leaks a hidden field (`gold_answer`, `query_program`,
 `candidate_trace`, `clue_map`, `verifier_status`), when request coverage is
-incomplete, or when the request's answer format disagrees with the Public CAD-QA
-dataset row column set; `no_cadquery_access.py` also calls
+incomplete, or when the request's answer format disagrees with the Public
+LongCAD-QA dataset row column set; `no_cadquery_access.py` also calls
 `dataset.release.public.public_private_audit` for the row-level split check.
 `train_and_eval/grading/tool_assisted.py::run_tool_assisted_upper_bound` builds
 deterministic responses from private Query verifier artifacts. It is an analysis
@@ -196,8 +196,8 @@ grades with `tool_calls.py::tool_call_matches` (its native tool spelling is
 currently the gemma-era `<|tool_call|>`; the Phase 3 target is LFM2.5
 `<|tool_call_start|>`/`<|tool_call_end|>` — `../fine-tuning/training.md` §5.4).
 Harbor ran an external coding agent that writes answer files and grades with
-`grade_public_private`. Both share the CAD-QA dataset row contract (public and
-private column sets) and the exact-answer principle, but they do not share a
+`grade_public_private`. Both share the LongCAD-QA dataset row contract (public
+and private column sets) and the exact-answer principle, but they do not share a
 grader implementation.
 
 ## Current status

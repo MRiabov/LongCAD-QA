@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 var sha256Pattern = regexp.MustCompile(`^[0-9a-f]{64}$`)

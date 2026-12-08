@@ -3,8 +3,8 @@ package evaluation
 import (
 	"fmt"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // PromptOnlyView projects a release table onto the answer-free serving columns.

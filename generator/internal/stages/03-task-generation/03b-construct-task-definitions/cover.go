@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // chainSearch is one bounded search for a chain of exactly `clues` clues whose

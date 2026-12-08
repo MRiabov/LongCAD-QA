@@ -30,7 +30,7 @@ prompt, and filters prompts into an intermediate-difficulty range.
 - An asynchronous fixed-batch implementation replaces filtered prompts without
   shrinking the batch.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - Gives the number behind the system plan's RL-eligible pass rate (refs
   [21][22]): keep the learnable middle, drop the saturated and the unreachable.

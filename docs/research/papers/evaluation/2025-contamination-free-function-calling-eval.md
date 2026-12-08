@@ -31,7 +31,7 @@ functions.
 - Applied to seven LLM models, it exposes failure modes of reasoning models
   under long call chains and connected distractor functions.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - It confirms, at `[peer-reviewed]` level, that tool-calling
   **benchmark and corpus contamination is a recognized problem** — exactly the
@@ -40,9 +40,9 @@ functions.
 - Design principle for our canaries: a **train-disjoint, ideally generated**
   evaluation set is what makes a tool-format number interpretable; reusing a
   public corpus the base may have seen does not.
-- CAD-QA's own task evaluation (internal) is naturally contamination-free; the
-  risk is the external format canary (`tool_valid`), which should use disjoint
-  sources or our own `submit_*` rows.
+- LongCAD-QA's own task evaluation (internal) is naturally contamination-free;
+  the risk is the external format canary (`tool_valid`), which should use
+  disjoint sources or our own `submit_*` rows.
 
 ## Related
 

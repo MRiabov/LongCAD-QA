@@ -3,7 +3,7 @@ package validate_and_export_release
 import (
 	"fmt"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // mergeFailures reads every per-pipeline stage failure partition, merges duplicates by

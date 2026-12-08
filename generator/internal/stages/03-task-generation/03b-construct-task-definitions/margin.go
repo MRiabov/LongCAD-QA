@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"math"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // clearCaseRange is the two-range decision boundary of one predicate operand

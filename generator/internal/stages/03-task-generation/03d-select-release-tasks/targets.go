@@ -3,8 +3,8 @@ package select_release_tasks
 import (
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // Two synthetic row dimensions the plan does not publish as quota targets. The

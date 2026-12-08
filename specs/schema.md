@@ -1,4 +1,4 @@
-# CAD-QA Schema
+# LongCAD-QA Schema
 
 The schema is intentionally small and graph-first. Internal `DatasetRow`
 records contain both public model-input fields and private verifier fields;

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 func TestLoadBalancePolicy(t *testing.T) {

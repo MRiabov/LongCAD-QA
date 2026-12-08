@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"fmt"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // constructionRequest is one cell the fill scheduler assigns to one program at

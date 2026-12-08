@@ -1,4 +1,4 @@
-# Deep-3D-CAD-QA: A Dataset Verifying Geometry Reasoning over Complex Procedural CAD Programs
+# Deep-3D-LongCAD-QA: A Dataset Verifying Geometry Reasoning over Complex Procedural CAD Programs
 
 Maksym Riabov · 25194372 · MSc Research Project · School of Computing, National
 College of Ireland Supervisor: Syed Abidi
@@ -182,7 +182,7 @@ standard for factual question-answering training, with the advantage of:
 <!--
 - One paragraph: reviewed work either reconstructs a shape, answers a single-fact numeric question about a program, or evaluates generation quality.
 - None combines: the full CAD graph (operations, solid states, faces, edges, vertices, CadQuery profiles, CadQuery workplanes, regions), multi-clue selection with distractors, a rule-derived gold answer, a non-numeric answer contract, a no-kernel setting, and a task reasoning step curriculum.
-- Update the phrasing from CA2: the gap is depth above BenchCAD Code QA, not the existence of a comprehension task. The one-sentence version: "BenchCAD occupies the base task shape and does it well; CAD-QA occupies the depth above it, and the depth is where editing, agents and industrial use fail."
+- Update the phrasing from CA2: the gap is depth above BenchCAD Code QA, not the existence of a comprehension task. The one-sentence version: "BenchCAD occupies the base task shape and does it well; LongCAD-QA occupies the depth above it, and the depth is where editing, agents and industrial use fail."
 - Evidence that the depth matters, keep to one sentence each: instruction-guided editing succeeds ~37% and industrial edit prediction 29.0%; GUI work 17.5%; cross-application 3.6%. All three bottom out in entity and constraint resolution, which is comprehension.
 - TODO(citation): cite Frontier3DBench (Lin et al., 2026, arXiv:2611.09017) here, next to the "depth matters" evidence, as the adjacent 3D-creation neighbour: 145 coding-agent tasks across objects, scenes and interactive open worlds, best overall 66.02/100, and structural consistency stays at 70–85 even for frontier models (L1 mean 72.77, best 83.27; L2 best 74.57; L3 best 86.37), not 90+. It is creation, not comprehension, so use it only as evidence that 3D structure is unsaturated. Full entry for the reference list: Lin, X., Liu, Q., Li, W., Lam, J., Wang, X., Hong, D., Gao, M., Jiang, Z., Chi, Y., Zheng, Y., Xiao, C., Yang, K. and Gao, H. (2026) 'Frontier3DBench: Benchmarking Coding Agents for 3D Creation across Objects, Scenes, and Interactive Open Worlds', arXiv preprint arXiv:2611.09017.
 - Keep CA2's three-part niche statement, not only the depth part: (1) reasoning depth beyond single-step tasks; (2) a measurable shortest required reasoning path, which is the conciseness contribution; (3) distractor-rich, non-clean problems rather than one-step textbook cases. The 2026 literature adds a fourth: an exact, non-geometric answer contract.
@@ -280,7 +280,7 @@ internal reasoning of models:
 
 <!--
 - Public programs and public data; no human subjects; check each corpus licence and record it.
-- Contamination: dedup CAD-QA programs against every benchmark we evaluate on; exclude their families from the release.
+- Contamination: dedup LongCAD-QA programs against every benchmark we evaluate on; exclude their families from the release.
 - Reproducibility: tagged release, Dataset card, run manifest with versions and hashes, one command to regenerate.
 - Logging: every LLM call, internal reasoning, visible output and tool call is recorded and reconstructable.
 - Compute: small open models on a single GPU; report cost and hardware.

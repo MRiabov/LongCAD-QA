@@ -3,7 +3,7 @@ package allocate_task_quotas
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // Test03aFormatIsDerivedFromMeaning pins TG-35: an answer format has one

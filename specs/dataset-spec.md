@@ -1,4 +1,4 @@
-# CAD-QA Dataset Specification
+# LongCAD-QA Dataset Specification
 
 The dataset is code-plus-label internally, but release artifacts separate the
 public benchmark surface from private verifier artifacts. Public rows contain
@@ -84,7 +84,7 @@ manual release review and treated as unfinished coverage.
 
 ## Release Tiers
 
-CAD-QA has three release-tier names, but only one is acceptable for public
+LongCAD-QA has three release-tier names, but only one is acceptable for public
 benchmark claims or real fine-tuning dataset creation:
 
 | Tier | Purpose | May support public benchmark or real fine-tuning claims? |
@@ -108,7 +108,7 @@ not weaker benchmark-release levels and cannot be promoted by prose.
 
 ## Benchmark-Release Contract
 
-`benchmark-release` is the normative dataset level for CAD-QA. It is not a
+`benchmark-release` is the normative dataset level for LongCAD-QA. It is not a
 larger smoke run, a best-effort release candidate, or a post-hoc paper label.
 It is the blocking contract for the public benchmark artifact and for any
 default SFT dataset that is claimed to be ready for real fine-tuning.

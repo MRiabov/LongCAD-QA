@@ -1,4 +1,4 @@
-# Prompt templates for the CAD-QA dataset generator.
+# Prompt templates for the LongCAD-QA dataset generator.
 #
 # `04` render prompt and choices reads the `dataset` namespace; it is the only
 # namespace. The evaluation harness owns its own prompts and reads no template

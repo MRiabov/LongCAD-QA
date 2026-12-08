@@ -7,9 +7,10 @@ key-path check are current. 2026-10-07.
 
 ## Purpose
 
-Record what an LLM model must beat on CAD-QA: the trivial and shortcut systems
-whose accuracy bounds how much of the benchmark is answerable without real CAD
-reasoning, and the reference numbers for small and cost-effective LLM models.
+Record what an LLM model must beat on LongCAD-QA: the trivial and shortcut
+systems whose accuracy bounds how much of the benchmark is answerable without
+real CAD reasoning, and the reference numbers for small and cost-effective LLM
+models.
 
 ## Requirement
 

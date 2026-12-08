@@ -17,15 +17,15 @@ import uuid
 from dataclasses import dataclass, field, replace
 from typing import Any, NoReturn
 
-from cadqa_dataset_generator.canonicalization import (
+from longcadqa_dataset_generator.canonicalization import (
     CANONICALIZATION_VERSION,
     canonical_json,
     sha256_canonical,
 )
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.s02a_ast_values import (
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.s02a_ast_values import (
     argument as bound_argument,
 )
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.s02a_ast_values import (
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.s02a_ast_values import (
     call_name,
     expression,
     filter_predicate,
@@ -36,7 +36,7 @@ from cadqa_dataset_generator.s02a_extract_cadquery_ast.s02a_ast_values import (
     vector,
     vector_expression,
 )
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.signatures import (
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.signatures import (
     CADQUERY_PROFILE_KINDS,
     CADQUERY_SELECTOR_CATEGORIES,
     MODULE_ALIAS,

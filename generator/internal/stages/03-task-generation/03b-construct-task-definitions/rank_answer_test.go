@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 const rankAnswerChamferProgram = "import cadquery as cq\n\nwp = cq.Workplane(\"XY\")\nbox = wp.box(20, 10, 5)\ntop_front = box.edges(\">Z and >Y\")\nchamfer1 = top_front.chamfer(1)\ntop_right = chamfer1.edges(\">Z and >X\")\nresult = top_right.chamfer(2)\n"

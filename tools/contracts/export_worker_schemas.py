@@ -18,11 +18,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from cadqa_dataset_generator.contracts import SCHEMA_MODELS
+from longcadqa_dataset_generator.contracts import SCHEMA_MODELS
 
 REPO = Path(__file__).resolve().parents[2]
 SCHEMA_ROOT = REPO / "contracts" / "worker" / "v1"
-SCHEMA_URI_ROOT = "https://github.com/MRiabov/CAD-QA/contracts/worker/v1"
+SCHEMA_URI_ROOT = "https://github.com/MRiabov/LongCAD-QA/contracts/worker/v1"
 
 
 def render_schema(stem: str, contract_model: type) -> str:

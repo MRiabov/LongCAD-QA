@@ -693,7 +693,7 @@ export default function App() {
   };
 
   const gold = facets?.input_kind === "gold";
-  const title = gold ? "CAD-QA gold oracle review" : "CAD-QA dataset browser";
+  const title = gold ? "LongCAD-QA gold oracle review" : "LongCAD-QA dataset browser";
   const countLabel =
     facets === null
       ? "loading…"

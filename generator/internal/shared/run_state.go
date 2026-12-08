@@ -15,7 +15,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 	"github.com/parquet-go/parquet-go"
 )
 

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // Test03cDecisionsCarryTheSupplyIdentity pins TG-31: every ruling names the

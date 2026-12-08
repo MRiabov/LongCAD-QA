@@ -11,7 +11,7 @@ import os
 import signal
 import time
 
-from cadqa_dataset_generator import s02b_child_process as boundary
+from longcadqa_dataset_generator import s02b_child_process as boundary
 
 
 def test_wait_ready_reports_a_missed_deadline() -> None:

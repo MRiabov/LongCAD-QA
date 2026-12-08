@@ -118,7 +118,7 @@ has 11 tracked children, within its 15 limit.
 
 ## Go module
 
-Module path `github.com/MRiabov/CAD-QA/generator`. The module root is
+Module path `github.com/MRiabov/LongCAD-QA/generator`. The module root is
 `generator/`; the repository root is not a Go module. There is one binary, so
 `main.go` sits at the module root rather than under `cmd/`. The Python worker
 lives under `generator/python/`; `go test ./...` ignores it because it contains
@@ -321,7 +321,7 @@ generator/
         manifest.go                        release manifest and `release_id`
         validate_and_export_release_test.go
   python/                                  Python worker package
-    cadqa_dataset_generator/
+    longcadqa_dataset_generator/
       __init__.py
       contracts.py                         JSON worker protocol contracts
       schemas.py                           explicit Parquet schemas
@@ -385,15 +385,15 @@ directory layout and the part, flush, and resume rules are in
 
 ## Python worker
 
-Package `generator/python/cadqa_dataset_generator/` under the Go module root,
-imported with `pythonpath = ["generator/python"]` and listed in
+Package `generator/python/longcadqa_dataset_generator/` under the Go module
+root, imported with `pythonpath = ["generator/python"]` and listed in
 `[tool.hatch.build.targets.wheel] packages`. It is a worker, not an
 orchestrator: the Go entry point starts it as a child process and passes typed
 Parquet paths and a small JSON request. Python owns `01d`, `02a`, and `02b`
 only; it does not write a release artifact or load `prompts.yaml`.
 
 ```text
-generator/python/cadqa_dataset_generator/
+generator/python/longcadqa_dataset_generator/
   __init__.py
   contracts.py                             JSON worker protocol contracts
   schemas.py                               explicit Parquet schemas shared by the worker stages

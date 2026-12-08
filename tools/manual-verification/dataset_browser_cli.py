@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
             reviewer_mode=args.reviewer,
         )
         input_line = f"Gold oracles: {args.oracles}"
-        title = "CAD-QA gold oracle review"
+        title = "LongCAD-QA gold oracle review"
         queue_line = (
             "Review queue: hidden (reviewer mode)"
             if args.reviewer
@@ -269,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
                     run_dir, "03d-select-release-tasks/release-selection.json"
                 ),
             )
-        title = "CAD-QA dataset browser"
+        title = "LongCAD-QA dataset browser"
         queue_line = (
             "Review queue: hidden (reviewer mode)"
             if args.reviewer

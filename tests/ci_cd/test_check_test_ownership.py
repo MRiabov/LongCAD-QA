@@ -37,14 +37,14 @@ def test_python_test_outside_a_root_is_rejected() -> None:
     rows = rows_for(
         [
             "docs/test_example.py",
-            "generator/python/cadqa_dataset_generator/test_worker.py",
+            "generator/python/longcadqa_dataset_generator/test_worker.py",
         ]
     )
 
     assert rows == [
         ("docs/test_example.py", Rule.PYTHON_ROOT),
         (
-            "generator/python/cadqa_dataset_generator/test_worker.py",
+            "generator/python/longcadqa_dataset_generator/test_worker.py",
             Rule.PYTHON_ROOT,
         ),
     ]

@@ -29,14 +29,14 @@ Optimality-Preserving Shaping (ADOPS) to the LLM RLVR setting.
   optimality-preserving shaping methods that provably do not change the optimal
   policy set.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - Directly constrains the system plan's composite reward: if a dense
   format/process term is added on top of outcome exact-match, it must be
   optimality-preserving (GRM/ADOPS) or it will be hacked.
 - Argues for keeping the **outcome term primary** and any dense term bounded —
-  the temptation in CAD-QA is a large format/tool-valid bonus, which is exactly
-  the hackable dense signal.
+  the temptation in LongCAD-QA is a large format/tool-valid bonus, which is
+  exactly the hackable dense signal.
 - Pairs with the scorer-failure audit [24]: dense *and* noisy is the worst case.
 
 ## Related

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // TestFamilySplitRegistryIsSortedAndUnique pins the registry writer: one row per

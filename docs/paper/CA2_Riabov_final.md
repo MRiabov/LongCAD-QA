@@ -1,4 +1,4 @@
-# CAD-QA: A Benchmark Verifying Geometry Reasoning over Complex Procedural CAD Programs
+# LongCAD-QA: A Benchmark Verifying Geometry Reasoning over Complex Procedural CAD Programs
 
 Maksym Riabov · 25194372 · Research in Computing · National College of Ireland
 
@@ -110,7 +110,7 @@ whereas we propose up to ten.
 
 As such, we survey the field and find that existing benchmarks evaluate models' reconstruction abilities, simple comprehension or question answering, but rarely dig deeper on the mathematical capabilities of models or deriving complex relationships between CAD parts in code. Nor they evaluate - or provide means to measure the shortest required reasoning for solving the problem. The problems are also relatively "clean" - one-step tasks that don't require discerning real-world noise or larger problems. These are three problems that we aim to improve on.
 
-Table 1 compares CAD-QA with the closest prior work. The differentiators are reasoning depth (up to ten hops), a code-only setting, exact verifiable answers, and a hop-labelled curriculum.
+Table 1 compares LongCAD-QA with the closest prior work. The differentiators are reasoning depth (up to ten hops), a code-only setting, exact verifiable answers, and a hop-labelled curriculum.
 
 | Work | Task | Input → output | Grading | Max reasoning hop count | Curriculum / critical path |
 |---|---|---|---|---|---|
@@ -126,7 +126,7 @@ Table 1 compares CAD-QA with the closest prior work. The differentiators are rea
 | SiT-Bench (Guo et al., 2026) | spatial intelligence | scene text → answer | accuracy | — | no |
 | Real-3DQA (Ma et al., 2026) | 3D spatial relations | scene text → answer | accuracy | — | no |
 | BenchCAD (Zhang et al., 2026) | generation, edit, numeric QA | image / CadQuery code → program / number | IoU, ratio accuracy | 1–2 | no |
-| **CAD-QA (ours)** | code-only geometry reasoning | CadQuery code → structured answer | exact match | **1–10** | hop curriculum + critical path |
+| **LongCAD-QA (ours)** | code-only geometry reasoning | CadQuery code → structured answer | exact match | **1–10** | hop curriculum + critical path |
 
 Table 1: Comparison of related CAD and geometry-reasoning benchmarks.
 
@@ -244,8 +244,8 @@ can solve these tasks at around 10%, that is a useful baseline. We treat 10% and
 **planning estimates, not pre-registered targets**: the base rate is measured on the immutable slice
 first (a small LLM model run through OpenRouter or manual inference is sufficient), and the success
 threshold is set from that measurement. The primary result (P0) is a substantial,
-uncertainty-quantified improvement over the base and the format-only/answer-only controls on CAD-QA.
-The transfer result (P1) is a percentage-point improvement on BenchCAD `qa_code` against no-CAD-QA
+uncertainty-quantified improvement over the base and the format-only/answer-only controls on LongCAD-QA.
+The transfer result (P1) is a percentage-point improvement on BenchCAD `qa_code` against no-LongCAD-QA
 controls; as a P2 stretch we test whether the tuned model surpasses its teacher under the same
 harness. RL is an expensive process, and as
 such, and in our position, it is infeasible to train larger

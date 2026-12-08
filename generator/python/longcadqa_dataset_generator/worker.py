@@ -1,8 +1,8 @@
-"""Worker entry point for the CAD-QA dataset generator.
+"""Worker entry point for the LongCAD-QA dataset generator.
 
 The Go orchestrator starts one long-lived worker per pipeline stage:
 
-    python -m cadqa_dataset_generator.worker <pipeline_stage>
+    python -m longcadqa_dataset_generator.worker <pipeline_stage>
 
 The worker imports its pipeline stage module, calls its optional ``preload()``
 hook, and writes one ready document to standard output:
@@ -21,7 +21,7 @@ worker could not start its pipeline stage. Logs go to standard error so
 standard output stays one JSON document per line.
 
 A pipeline stage with an entry in
-:data:`cadqa_dataset_generator.contracts.PIPELINE_STAGE_CONTRACTS` validates its request
+:data:`longcadqa_dataset_generator.contracts.PIPELINE_STAGE_CONTRACTS` validates its request
 and result against the typed model before and after the runner.
 A pipeline stage without a contract keeps the free-form dict path until its
 contract lands.
@@ -39,8 +39,8 @@ from typing import Any
 import orjson
 from pydantic import ValidationError
 
-from cadqa_dataset_generator import PipelineStageNotImplemented
-from cadqa_dataset_generator.contracts import (
+from longcadqa_dataset_generator import PipelineStageNotImplemented
+from longcadqa_dataset_generator.contracts import (
     PIPELINE_STAGE_CONTRACTS,
     WORKER_PROTOCOL_VERSION,
     WorkerError,
@@ -73,9 +73,9 @@ def _resident_bytes() -> int | None:
 # Wire pipeline stage name -> module that implements it. The module name is `s` + name.
 # The wire name is the snake-case pipeline stage name used by the failure record.
 PIPELINE_STAGE_MODULES: dict[str, str] = {
-    "01d_normalize_programs": "cadqa_dataset_generator.s01d_normalize_programs",
-    "02a_extract_cadquery_ast": "cadqa_dataset_generator.s02a_extract_cadquery_ast",
-    "02b_execute_cadquery": "cadqa_dataset_generator.s02b_execute_cadquery",
+    "01d_normalize_programs": "longcadqa_dataset_generator.s01d_normalize_programs",
+    "02a_extract_cadquery_ast": "longcadqa_dataset_generator.s02a_extract_cadquery_ast",
+    "02b_execute_cadquery": "longcadqa_dataset_generator.s02b_execute_cadquery",
 }
 
 
@@ -260,8 +260,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the worker command line."""
 
     parser = argparse.ArgumentParser(
-        prog="cadqa_dataset_generator.worker",
-        description="Run one CAD-QA dataset generator Python stage worker.",
+        prog="longcadqa_dataset_generator.worker",
+        description="Run one LongCAD-QA dataset generator Python stage worker.",
     )
     parser.add_argument("pipeline_stage", nargs="?", help="pipeline stage to serve")
     parser.add_argument(

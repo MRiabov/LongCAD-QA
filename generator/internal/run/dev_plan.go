@@ -3,8 +3,8 @@ package run
 import (
 	"path/filepath"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 const devReusePlanSchemaVersion = "cadqa-02b-dev-reuse-plan-v1"

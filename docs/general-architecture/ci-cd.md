@@ -14,9 +14,9 @@ cheap job always runs and decides which test suites the change can reach. CI
 never runs a suite the diff cannot reach; the full suite is a local command, run
 when the owner needs it.
 
-CAD-QA has no deployable service. "CD" here means the checks that keep a change
-safe to keep; there is no deployment step. LLM training and GPU evaluation are
-experiments, not CI jobs.
+LongCAD-QA has no deployable service. "CD" here means the checks that keep a
+change safe to keep; there is no deployment step. LLM training and GPU
+evaluation are experiments, not CI jobs.
 
 ## Triggers
 
@@ -130,12 +130,12 @@ worker code that `02a`/`02b` run as a subprocess. A cached pass after one of
 those changed is a false green, so the test gate re-executes. The build cache
 still works, and the geometry a re-execution would repeat is restored from the
 [fixture cache](../dataset/implementation/pipeline/testing/00-testing-strategy.md#fixture-cache);
-a push to `main` also runs the witness tier with `CADQA_TEST_CACHE=off` as the
-cold control.
+a push to `main` also runs the witness tier with `LONGCADQA_TEST_CACHE=off` as
+the cold control.
 
 The Go job installs the `worker-bridge` dependency group, not the full
 environment. `generator/internal/shared/python_worker_test.go` starts
-`cadqa_dataset_generator.worker` as a child process, and that worker imports
+`longcadqa_dataset_generator.worker` as a child process, and that worker imports
 only `orjson` and `pydantic`. The group is 8 MB; the full environment is 2.3 GB.
 
 ### Python

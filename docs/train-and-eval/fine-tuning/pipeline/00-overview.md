@@ -13,10 +13,10 @@ single contract for the artifacts and fields that pass between stages.
 ## Pipeline-stage map (DAG order)
 
 ```text
-dataset file (immutable CAD-QA rows)
+dataset file (immutable LongCAD-QA rows)
       │
       ▼
-[01 rows-loader]  decoded CAD-QA dataset rows
+[01 rows-loader]  decoded LongCAD-QA dataset rows
       │
       ▼
 [02 teacher-sampling]  agent training traces (`learn_the_cadqa_task`, rejection-sampled)
@@ -46,7 +46,7 @@ but must match this table.
 
 | Pipeline stage | In | Out | Owner |
 |---|---|---|---|
-| 01 rows-loader | CAD-QA dataset file (`rows.parquet`) | decoded CAD-QA dataset rows + `split` + pool assignment | `01-rows-loader.md` |
+| 01 rows-loader | LongCAD-QA dataset file (`rows.parquet`) | decoded LongCAD-QA dataset rows + `split` + pool assignment | `01-rows-loader.md` |
 | 02 teacher-sampling | decoded rows in `sft_train` | agent training traces (`learn_the_cadqa_task`) for `sft_train` + sampling log | `02-teacher-sampling.md` |
 | 03 preparation | traces + External datasets + pool assignment | `TrainingExample` set (`pool=sft_train`) → Liquid `messages` SFT set + manifest | `03-preparation.md` |
 | 04 SFT | Liquid `messages` set from `sft_train` | LoRA adapter | `04-sft.md` |
@@ -58,15 +58,15 @@ but must match this table.
 
 There is more than one dataset; each has one role (glossary).
 
-- **CAD-QA dataset file** — the immutable benchmark rows (`rows.parquet`) from
-  `dataset_generation`; the input to the fine-tuning pipeline, read by 01. (The
-  Dataset file.)
-- **Data pools** — every eligible CAD-QA row is assigned to `sft_train`,
+- **LongCAD-QA dataset file** — the immutable benchmark rows (`rows.parquet`)
+  from `dataset_generation`; the input to the fine-tuning pipeline, read by 01.
+  (The Dataset file.)
+- **Data pools** — every eligible LongCAD-QA row is assigned to `sft_train`,
   `rl_train`, or `eval` (target ~70/15/15); the assignment is owned by
   `../data.md` §5, recorded in `split_manifest.json`, and orthogonal to the
   dataset's `train`/`validation`/`test` split. SFT uses `sft_train` only; the
   RL-readiness gate and RL/RFT use `rl_train`; `eval` is never trained.
-- **External dataset** — a dataset published outside CAD-QA (tool format,
+- **External dataset** — a dataset published outside LongCAD-QA (tool format,
   general tasks, priming), registered with a pinned revision; blended into a
   Mixed training dataset at 03.
 - **`TrainingExample` set** — the typed training records produced by 03.

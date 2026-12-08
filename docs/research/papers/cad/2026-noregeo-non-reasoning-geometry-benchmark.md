@@ -62,16 +62,16 @@ coordinates, circle properties) that a human answers by intuition.
   misformat structured output.
 - High variance across categories.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - Direct evidence that geometric understanding is a distinct, weak capability,
-  and that it is not created by ordinary fine-tuning — relevant to CAD-QA's
+  and that it is not created by ordinary fine-tuning — relevant to LongCAD-QA's
   difficulty and to the "fine-tuning without gain" question.
 - It sharpens the boundary with GeoGramBench: GeoGramBench tests
   program-to-geometry *reasoning*; NoReGeo strips reasoning away and tests
-  perception. CAD-QA sits mostly on the reasoning side, so NoReGeo is a caution
-  rather than a direct ceiling: if a capability is absent, supervised imitation
-  is unlikely to install it.
+  perception. LongCAD-QA sits mostly on the reasoning side, so NoReGeo is a
+  caution rather than a direct ceiling: if a capability is absent, supervised
+  imitation is unlikely to install it.
 - Its linear-probe result (fixed encoder) is a reminder that a representation
   may contain the signal while the policy does not use it — an argument for
   representation-aware methods over pure output imitation.

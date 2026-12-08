@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	select_release_tasks "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03d-select-release-tasks"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	select_release_tasks "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03d-select-release-tasks"
 )
 
 // releaseSelectionPath is the control record 03d writes and 04 reads.
@@ -72,7 +72,7 @@ func (e *environment) releaseSelectionTaskSetHash() (iocontracts.Sha256, error) 
 
 // pipelineStage03d selects the release subset from the accepted candidate
 // definitions. It writes the ReleaseSelection `04` renders from; it writes no
-// CAD-QA dataset row and no failure row, because an unselected candidate is a
+// LongCAD-QA dataset row and no failure row, because an unselected candidate is a
 // candidate, not a failure.
 func (e *environment) pipelineStage03d(ctx context.Context) (pipelineStageResult, error) {
 	definitions, err := e.taskDefinitions()

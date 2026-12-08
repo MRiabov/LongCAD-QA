@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Evaluate a trained LLM model over CAD-QA rows under a selectable
+Evaluate a trained LLM model over LongCAD-QA rows under a selectable
 **LLM harness mode**, grading every mode the same way with the one scorer.
 
 ## Modes (D-E1)

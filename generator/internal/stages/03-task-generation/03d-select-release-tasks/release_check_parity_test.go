@@ -7,9 +7,9 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	validate_and_export_release "github.com/MRiabov/CAD-QA/generator/internal/stages/05-validate-and-export-release"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	validate_and_export_release "github.com/MRiabov/LongCAD-QA/generator/internal/stages/05-validate-and-export-release"
 )
 
 // The parity fixture is a small release that follows the shipped check policy

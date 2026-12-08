@@ -9,8 +9,9 @@ are
 the LLM model-invocation harness and evaluation prompts stay external
 (`DS-ADR-20`).
 
-This directory documents how CAD-QA is evaluated: the harnesses that run an LLM
-model over dataset rows, and the baselines those results are compared against.
+This directory documents how LongCAD-QA is evaluated: the harnesses that run an
+LLM model over dataset rows, and the baselines those results are compared
+against.
 
 ## Reading order
 

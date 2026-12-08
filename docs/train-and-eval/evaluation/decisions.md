@@ -21,8 +21,8 @@ decision log. Open questions stay in `plan.md` §11.
 - **Context:** the local checkpoint speaks native tool calls, while Harbor runs
   a general coding agent that writes files; the two answer protocols differ.
 - **Decision:** the local harness (`train_and_eval/eval/eval_bench.py`) and
-  **Harbor** are **separate execution environments** sharing the CAD-QA dataset
-  row contract — not one harness with two backends.
+  **Harbor** are **separate execution environments** sharing the LongCAD-QA
+  dataset row contract — not one harness with two backends.
 - **Consequences:** grading is not literally shared; a change to one grader must
   be mirrored deliberately and is an audit item (TA-A3). Reconcile via one
   authoritative grader (Q1).
@@ -67,10 +67,10 @@ decision log. Open questions stay in `plan.md` §11.
 - **Status:** accepted.
 - **Context:** the mechanism claim (H4) needs the dataset's value linked to the
   independent benchmark.
-- **Decision:** the dataset's value is measured as a dose-response (H4): CAD-QA
-  pass rate against the independent-benchmark score, at fixed recipe and matched
-  compute, with the `preserve_general_math_and_code_reasoning` evaluation
-  dataset as covariate.
+- **Decision:** the dataset's value is measured as a dose-response (H4):
+  LongCAD-QA pass rate against the independent-benchmark score, at fixed recipe
+  and matched compute, with the `preserve_general_math_and_code_reasoning`
+  evaluation dataset as covariate.
 - **Consequences:** Detail: `plan.md` §5.1.
 
 ## D-E7 — Evaluation is the datasets that serve H1–H4, at four points
@@ -106,8 +106,8 @@ decision log. Open questions stay in `plan.md` §11.
 - **Decision:** Harbor is **deferred to P2** and is off the thesis path.
   **Training and evaluation use the same tool-call harness, scorer, and rollout
   loop**; external/teacher evaluation runs through the local rollouts, not
-  Harbor. RL runs on the **single CAD-QA task environment** — blending multiple
-  datasets is an SFT concern; multi-task RL is P2.
+  Harbor. RL runs on the **single LongCAD-QA task environment** — blending
+  multiple datasets is an SFT concern; multi-task RL is P2.
 - **Consequences:** H1–H4 are provable without Harbor; the grader-drift question
   (D-E2 Q1) narrows to the one local scorer (D-E8). Harbor remains the only
   sandbox for genuinely untrusted agent code (optional).

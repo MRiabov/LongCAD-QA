@@ -16,10 +16,10 @@ the modes, and the scale. The failure rule and the grading handoff are
 
 ## 1. Purpose
 
-Run a set of CAD-QA tasks against an LLM model in one fixed LLM harness mode,
-inside a sandbox, and write the responses file the grader consumes. The runner
-is a batch tool. It does not train an LLM model, grade an answer, or read an
-answer column.
+Run a set of LongCAD-QA tasks against an LLM model in one fixed LLM harness
+mode, inside a sandbox, and write the responses file the grader consumes. The
+runner is a batch tool. It does not train an LLM model, grade an answer, or read
+an answer column.
 
 The study needs three things from it, in order: an answer text per attempt, a
 record of what happened when no answer was produced, and enough identity to

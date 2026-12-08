@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // GeneratorVersion is the declared generator version. A release records it; it

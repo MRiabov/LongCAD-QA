@@ -9,7 +9,7 @@ optimizer/recipe, hardware/budget and serving/export, the surviving-code
 boundary (FT-D12), and training P0/P1/P2.
 
 **The data doc** (`data.md`) owns datasets, mix ratios, contamination/licensing,
-training-phase/tier-gating schedule, and the CAD-QA task dataset.
+training-phase/tier-gating schedule, and the LongCAD-QA task dataset.
 **The system doc** (`system.md`) owns the `TrainingExample` record, its
 converter, and the ingest/normalize/quality/dedup/sample stages.
 
@@ -49,8 +49,8 @@ Two facts drive the training recipe:
 
 1. **You are not teaching the LLM model to think from zero.** A ~2.6B base LLM
    model already reasons and follows instructions to some degree. The recipe
-   *steers* it toward our task shape (CAD-QA prompts + `submit_*` tools) and,
-   optionally, a reasoning *style* — it does not build the capability.
+   *steers* it toward our task shape (LongCAD-QA prompts + `submit_*` tools)
+   and, optionally, a reasoning *style* — it does not build the capability.
 2. **Everything you train on, the LLM model learns to imitate — including the
    format and even the question text.** If a training example includes the
    prompt and it is not masked, the LLM model also learns to
@@ -69,9 +69,9 @@ on its own generations.** See the evaluation doc §1.
 `../../prior-art.md` records (refs [1]–[4]) that
 **base LLM model choice predicts little; the recipe and the data predict most**,
 and that small LLM models can be driven to 90–98% on narrow tool-calling tasks.
-CAD-QA's recorded "lots of effort, little gain" (`../../development-context.md`)
-is therefore most likely a **recipe/data** problem, not a base problem. So we
-invest in:
+LongCAD-QA's recorded "lots of effort, little gain"
+(`../../development-context.md`) is therefore most likely a **recipe/data**
+problem, not a base problem. So we invest in:
 
 - **Format compliance** (teach the native tool-call format and the `submit_*`
   contract),
@@ -83,17 +83,17 @@ invest in:
 
 Two predictions this architecture commits to and must test:
 
-- **H1 (format):** a small, curated tool-format + CAD-QA-format mix raises
+- **H1 (format):** a small, curated tool-format + LongCAD-QA-format mix raises
   tool-valid rate sharply using the cookbook recipe (LoRA, cookbook epochs,
   prompt-masked).
-- **H2 (reasoning, P0 core):** CAD-QA reasoning traces raise held-out accuracy
-  *beyond* an answer-only control on the same task rows, general mix, and
-  loss-bearing token budget. The primary comparison is
+- **H2 (reasoning, P0 core):** LongCAD-QA reasoning traces raise held-out
+  accuracy *beyond* an answer-only control on the same task rows, general mix,
+  and loss-bearing token budget. The primary comparison is
   **Reasoning vs Answer-only (H2a)**; Reasoning vs Format-only is a secondary
   *bundle* control (task + format + reasoning), not a reasoning isolation.
   External reasoning-distillation (**H2b**) is **P3/optional** and is not
   required for the thesis.
-- **H3 (transfer, P1):** graph-derived CAD-QA supervision raises accuracy on
+- **H3 (transfer, P1):** graph-derived LongCAD-QA supervision raises accuracy on
   **existing, credible** external benchmarks — **BenchCAD `qa_code`** (official
   split, reported in percentage points), with BenchCAD `edit_code` and a text-in
   text-to-CAD benchmark as end/defect corroboration — *beyond* the Base,
@@ -102,11 +102,11 @@ Two predictions this architecture commits to and must test:
   weakens the dataset-usefulness claim to an internal-split result. Suite, arms,
   and preconditions: `../evaluation/plan.md` §5.1 (D-E5).
 - **H4 (means → end, P1 mechanism):** the pass rate an LLM model reaches on the
-  CAD-QA task predicts its performance on the independent credible benchmark
+  LongCAD-QA task predicts its performance on the independent credible benchmark
   (FT-D15: the lever is the task environment + scorer, not the corpus). Tested
   as a dose-response at fixed recipe and matched compute, with the
   `preserve_general_math_and_code_reasoning` evaluation dataset as covariate and
-  a non-CAD-QA counter-arm: `../evaluation/plan.md` §5.1 (D-E6).
+  a non-LongCAD-QA counter-arm: `../evaluation/plan.md` §5.1 (D-E6).
 
 **Priority.** H2 (P0 core), H3 (P1 transfer), H4 (P1 mechanism), H1 (P1
 control). The experiments run in dependency order H1 → H2 → H4, with H3 measured
@@ -128,7 +128,7 @@ package. The mixes that test H1 and H2 are defined in the data doc.
 The biggest risk is not the LLM model or the data — it is that the author has
 not built a fine-tuning pipeline before. Mitigate by
 **copying a working cookbook end to end before changing anything**, then
-swapping in CAD-QA data one variable at a time.
+swapping in LongCAD-QA data one variable at a time.
 
 Each step below has a pass condition; do not start the next until the previous
 passes.
@@ -139,7 +139,7 @@ passes.
    **unchanged**. Pass condition: training completes, an adapter is produced,
    and the standalone eval (`short_answer` metric, vLLM backend) writes
    `results.json`. This proves the toolchain, the GPU path, and the HF/Modal
-   path before CAD-QA enters.
+   path before LongCAD-QA enters.
 2. **Reproduce the Home Assistant loop.** Follow
    `docs.liquid.ai/examples/customize-models/home-assistant`: generate a small
    synthetic JSONL, convert it with the cookbook's `prepare_data.py` to the LFM2
@@ -182,7 +182,7 @@ Rules for the whole effort:
 - **Do not start by wiring external benchmark environments.** Run the cookbook
   and the first mix on **verified-at-origin** corpora first; standing up the
   external-role verification environments (Docker/harness/shipped baseline LLM
-  models) is a known time sink and can consume the budget before any CAD-QA
+  models) is a known time sink and can consume the budget before any LongCAD-QA
   result exists (`data.md` §1, `datasets.md`). Add one only when a role's corpus
   demands it.
 
@@ -272,8 +272,8 @@ doc's contract:
 | QLoRA (4-bit NF4) | ~6–8 GB | fallback only, to fit a ≤16 GB card at moderate sequence length |
 | Full FT | ~40 GB | **not** needed |
 
-Add headroom for activation at the CAD-QA agent training trace length and its
-**long tail** — a multi-round agent training trace (up to ~10 `run_code`
+Add headroom for activation at the LongCAD-QA agent training trace length and
+its **long tail** — a multi-round agent training trace (up to ~10 `run_code`
 round-trips) can fill the 16,384-token admission window (`pipeline/04-sft.md`;
 individual assistant responses are capped at 6,144) — and for longer external
 reasoning traces. The card must fit `max_seq_length=16,384`; re-check the VRAM
@@ -488,7 +488,7 @@ Detail: FT-D12 in `decisions.md`.
 
 | Item | Tier | Rationale |
 |---|---|---|
-| Reproduce the Liquid SFT example verbatim (`smoltalk`, Modal) end to end | **P0** | proves the toolchain/GPU/HF path before CAD-QA data; de-risks a first-time pipeline author (§2) |
+| Reproduce the Liquid SFT example verbatim (`smoltalk`, Modal) end to end | **P0** | proves the toolchain/GPU/HF path before LongCAD-QA data; de-risks a first-time pipeline author (§2) |
 | Reproduce the Home Assistant loop (synthetic data → train → merge → export → benchmark) | **P0** | proves the full narrow-task loop the cookbook provides |
 | Completion-only loss verified on the `messages` format | **P0** | fixes the B3 flat-`text` defect the cookbook way, without hand-rolling masking |
 | Re-author the `[answer contract]` / `submit_*` rendering for LFM2.5 native tool tokens | **P0** | base-specific; the exact Aug-2026 failure mode (`../../development-context.md`) |
@@ -529,10 +529,10 @@ Detail: FT-D12 in `decisions.md`.
   evaluation dataset at this scale? The repo `pipeline/04-sft.md` records a
   code/narrative conflict (4-bit vs 16-bit) from the gemma runs; settle it with
   a measured A/B on the evaluation dataset.
-- **Q5.** H2 (§1) expects an external reasoning-distillation mix to raise CAD-QA
-  accuracy, while FT-D15 and `system.md` §0 call external general data
-  *support*, not the lever (the task environment + scorer is). Reconcile: is the
-  reasoning third a support/anchoring term or a lever for H2? `[open]`
+- **Q5.** H2 (§1) expects an external reasoning-distillation mix to raise
+  LongCAD-QA accuracy, while FT-D15 and `system.md` §0 call external general
+  data *support*, not the lever (the task environment + scorer is). Reconcile:
+  is the reasoning third a support/anchoring term or a lever for H2? `[open]`
 
 ---
 
@@ -556,8 +556,8 @@ Detail: FT-D12 in `decisions.md`.
   template's `render_tool_calls` branch never runs. Verify with a tool-bearing
   fixture through the **installed** `liquid-finetune` template
   (token/label-level assertion, `pipeline/04-sft.md` §Verification) before
-  trusting any CAD-QA number. Do not vendor, patch, or override the template to
-  make the check pass.
+  trusting any LongCAD-QA number. Do not vendor, patch, or override the template
+  to make the check pass.
 - **Q2.** *(2026-10-09)* **The `submit_*` tool list passes through unchanged.**
   The LFM2.5 template serializes any `tools` list into the system prompt
   (`List of tools: [<json>, …]`) with no name allowlist. Conditions: omit

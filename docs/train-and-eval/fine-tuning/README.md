@@ -6,7 +6,7 @@ The design and rationale live in `training.md` (how we train), `data.md` (which
 data, in what order), `system.md` (the post-training loop), `testing.md` (the
 integration + end-to-end tests), and `../evaluation/plan.md` (harness + scorer).
 
-This directory documents how CAD-QA turns an immutable **dataset file** plus
+This directory documents how LongCAD-QA turns an immutable **dataset file** plus
 **External datasets** into a trained small LLM model: teacher
 **rejection sampling** → **preparation** (mixing + conversion to Liquid
 `messages`) → **two-phase SFT** → a **RL-readiness gate** and optional **RL** →

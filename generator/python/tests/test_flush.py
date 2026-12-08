@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import time
 
-from cadqa_dataset_generator.flush import FlushTracker
+from longcadqa_dataset_generator.flush import FlushTracker
 
 
 def test_flush_tracker_triggers_on_rows() -> None:
@@ -30,7 +30,7 @@ def test_flush_tracker_triggers_on_interval() -> None:
 
 
 def test_part_writer_commits_in_submission_order() -> None:
-    from cadqa_dataset_generator.parquet_writer import PartWriter
+    from longcadqa_dataset_generator.parquet_writer import PartWriter
 
     committed: list[int] = []
     writer = PartWriter(queue_depth=1)
@@ -41,7 +41,7 @@ def test_part_writer_commits_in_submission_order() -> None:
 
 
 def test_part_writer_close_raises_the_first_write_error() -> None:
-    from cadqa_dataset_generator.parquet_writer import PartWriter
+    from longcadqa_dataset_generator.parquet_writer import PartWriter
 
     writer = PartWriter()
 

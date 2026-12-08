@@ -1,4 +1,4 @@
-# CAD-QA dataset browser
+# LongCAD-QA dataset browser
 
 Vite+ app for the dataset browser. The contract is
 [`docs/dataset/implementation/devtools/dataset-browser.md`](../../../docs/dataset/implementation/devtools/dataset-browser.md).

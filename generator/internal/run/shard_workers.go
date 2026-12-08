@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // runShardWorkers runs independent shard units through a pool of Python

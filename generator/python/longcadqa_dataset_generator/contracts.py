@@ -17,7 +17,10 @@ from typing import Any, NamedTuple, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from cadqa_dataset_generator.flush import DEFAULT_FLUSH_INTERVAL_MS, DEFAULT_FLUSH_ROWS
+from longcadqa_dataset_generator.flush import (
+    DEFAULT_FLUSH_INTERVAL_MS,
+    DEFAULT_FLUSH_ROWS,
+)
 
 # The wire version of the request and response documents. It is independent of
 # pipeline stage schema versions and of the generator version.

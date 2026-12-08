@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 func TestPlanCensusesEveryProgramInOneShard(t *testing.T) {
@@ -170,11 +170,11 @@ func TestCensusDropsRowsNoAnswerReads(t *testing.T) {
 }
 
 // BenchmarkShardCensus reports the decode cost of one real 02c part. Set
-// CADQA_GRAPH_SHARD_DIR to a part directory and run with -bench.
+// LONGCADQA_GRAPH_SHARD_DIR to a part directory and run with -bench.
 func BenchmarkShardCensus(b *testing.B) {
-	directory := os.Getenv("CADQA_GRAPH_SHARD_DIR")
+	directory := os.Getenv("LONGCADQA_GRAPH_SHARD_DIR")
 	if directory == "" {
-		b.Skip("CADQA_GRAPH_SHARD_DIR is not set")
+		b.Skip("LONGCADQA_GRAPH_SHARD_DIR is not set")
 	}
 	reports, err := shared.ReadParquet[iocontracts.GraphCompletenessReport](filepath.Join(directory, "completeness.parquet"))
 	if err != nil {
@@ -203,13 +203,13 @@ func BenchmarkShardCensus(b *testing.B) {
 	}
 }
 
-// BenchmarkPoolCensus decodes every part under CADQA_GRAPH_POOL_DIR with the
+// BenchmarkPoolCensus decodes every part under LONGCADQA_GRAPH_POOL_DIR with the
 // pipeline stage's shard grouping. Set it to a run's 02c-build-cad-graph/parts
 // directory.
 func BenchmarkPoolCensus(b *testing.B) {
-	root := os.Getenv("CADQA_GRAPH_POOL_DIR")
+	root := os.Getenv("LONGCADQA_GRAPH_POOL_DIR")
 	if root == "" {
-		b.Skip("CADQA_GRAPH_POOL_DIR is not set")
+		b.Skip("LONGCADQA_GRAPH_POOL_DIR is not set")
 	}
 	parts, err := os.ReadDir(root)
 	if err != nil {

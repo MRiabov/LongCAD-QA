@@ -17,7 +17,7 @@ assignment here is canonical; change it here, then propagate.
 
 - Every **External dataset** has exactly one **DatasetRole**; a
   **Mixed training dataset** is a blend of roles at fixed weights.
-- Two forms: an **External dataset** (published outside CAD-QA) and a
+- Two forms: an **External dataset** (published outside LongCAD-QA) and a
   **Mixed training dataset** (a blend at fixed weights).
 - A dataset enters only with a pinned revision hash and a recorded license (data
   plan §5). Sizes and licenses are survey-time and must be re-verified.
@@ -53,7 +53,7 @@ than building an executor. We do **not** build a CAD kernel.
 | `preserve_general_math_and_code_reasoning` | native (R1/Claude reasoning) | check the final answer; execute code | standard math/code checker (library) |
 | `expose_general_python_code` | native (Python + R1 CoT) | execute against unit tests | standard Python sandbox (library) |
 | `expose_cadquery_programs` | native (code/label pairs; no CoT) | `BenchCAD code_gen` is verified at origin; text2CAD/edit tasks | **the external benchmark's environment** (Docker/harness/baseline LLM model) — no kernel of ours |
-| `learn_the_cadqa_task` | **teacher-generated (`02`)** | the Query verifier accepts the call | our CAD-QA task environment (Query verifier) |
+| `learn_the_cadqa_task` | **teacher-generated (`02`)** | the Query verifier accepts the call | our LongCAD-QA task environment (Query verifier) |
 
 The **text2CAD + edits** third and the H3 transfer targets (`Text2CAD-Bench`,
 `Text-to-CadQuery`, `CAD-Editor`, BenchCAD `edit_code`; `../evaluation/plan.md`
@@ -64,9 +64,9 @@ minimum and prefer verified-at-origin corpora; the external roles are support,
 not the lever (FT-D15).
 
 **Do not start there.** Wiring these environments is a known time sink:
-beginning with it can consume the budget before any CAD-QA result exists. Run
-the cookbook and the first mix on **verified-at-origin** corpora, and stand up
-an external environment only when a specific role's corpus demands it and the
+beginning with it can consume the budget before any LongCAD-QA result exists.
+Run the cookbook and the first mix on **verified-at-origin** corpora, and stand
+up an external environment only when a specific role's corpus demands it and the
 evaluation shows that role matters.
 
 ### `emit_our_tool_call_format`
@@ -129,8 +129,8 @@ programming.
 ### `expose_cadquery_programs`
 
 CadQuery/3D representation exposure so the base LLM model is not blind to CAD —
-representation priming, not a generation capability. Must not leak the CAD-QA
-held-out programs.
+representation priming, not a generation capability. Must not leak the
+LongCAD-QA held-out programs.
 
 | Dataset | Status |
 |---|---|
@@ -145,20 +145,19 @@ held-out programs.
 
 ### `learn_the_cadqa_task`
 
-The CAD-QA task itself: a CAD-QA dataset row → a rule-rendered prompt plus a
-typed `submit_*` answer with hop reasoning. This is the comprehension corpus and
-the dataset contribution; there is no external equivalent. Its rows carry a
-**hop tier** (release hops `{1..10}`; 1-step is the lowest tier, 2–5 are the
-main tiers, and 6–10 are P1 gated); the first run uses the low-hop end only,
-and later tiers are
-added through the measured advancement gate in `fine-tuning/data.md` §4.1 and
-the 6–10 pilot, not by ordering a static dataset. Row generation is planned and
-owned in `../../dataset/`; the agent training trace distillation is
-`fine-tuning/pipeline/02-teacher-sampling.md`.
+The LongCAD-QA task itself: a LongCAD-QA dataset row → a rule-rendered prompt
+plus a typed `submit_*` answer with hop reasoning. This is the comprehension
+corpus and the dataset contribution; there is no external equivalent. Its rows
+carry a **hop tier** (release hops `{1..10}`; 1-step is the lowest tier, 2–5 are
+the main tiers, and 6–10 are P1 gated); the first run uses the low-hop end only,
+and later tiers are added through the measured advancement gate in
+`fine-tuning/data.md` §4.1 and the 6–10 pilot, not by ordering a static dataset.
+Row generation is planned and owned in `../../dataset/`; the agent training
+trace distillation is `fine-tuning/pipeline/02-teacher-sampling.md`.
 
 | Dataset | Status |
 |---|---|
-| The CAD-QA task dataset (teacher-distilled) | Internal; dataset rows **regenerated** — the current release is superseded — with row generation planned/owned in `../../dataset/`; agent training trace distillation in `fine-tuning/pipeline/02-teacher-sampling.md` |
+| The LongCAD-QA task dataset (teacher-distilled) | Internal; dataset rows **regenerated** — the current release is superseded — with row generation planned/owned in `../../dataset/`; agent training trace distillation in `fine-tuning/pipeline/02-teacher-sampling.md` |
 
 ## Mixed training datasets
 
@@ -179,7 +178,7 @@ are not yet named (`plan.md` §6).
 
 | Serves | Evaluation dataset | Tier |
 |---|---|---|
-| H2 (thesis number) | CAD-QA held-out (`learn_the_cadqa_task`) | P0 |
+| H2 (thesis number) | LongCAD-QA held-out (`learn_the_cadqa_task`) | P0 |
 | H3, H4 | BenchCAD `qa_code` | P0 (means) |
 | H3 | BenchCAD `edit_code` T4/T5 | P1 (end) |
 | H3 | Text2CAD-Bench | P1 (end/defect) |

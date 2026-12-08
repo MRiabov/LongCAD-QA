@@ -99,12 +99,12 @@ The `.agents/skills/run-experiments` skill predates the rebuild and names
 
 The replacement:
 
-- `generator/` — Go module `github.com/MRiabov/CAD-QA/generator`: the CLI and
+- `generator/` — Go module `github.com/MRiabov/LongCAD-QA/generator`: the CLI and
   orchestrator (`internal/run`), shared tables, writer, and cache
   (`internal/shared`), typed pipeline stage I/O (`internal/iocontracts`), the
   prompt-only evaluation view and grader (`internal/evaluation`), and one
   package per Go pipeline stage under `internal/stages/`.
-- `generator/python/cadqa_dataset_generator/` — the Python worker and its
+- `generator/python/longcadqa_dataset_generator/` — the Python worker and its
   protocol, plus the three Python pipeline stages `01d`, `02a`, and `02b`.
 - `contracts/worker/v1/` — the checked-in JSON Schema for the worker documents
   (`DS-ADR-13`). The Pydantic authoring classes in `contracts.py` export it;
@@ -176,7 +176,7 @@ the same relative path under `docs/dataset/implementation/pipeline/streamlined/`
 and `docs/dataset/implementation/pipeline/testing/`.
 
 The worker-contract gate regenerates the checked-in JSON Schema from
-`generator/python/cadqa_dataset_generator/contracts.py`, regenerates the `01d`
+`generator/python/longcadqa_dataset_generator/contracts.py`, regenerates the `01d`
 Go struct, and fails when either output differs.
 
 The Don't-say ratchet only improves, and it has two counts: prose and declared
@@ -209,7 +209,7 @@ oracle, golden record, and release artifact contract.
 Python tests cover Python code only, in the suite that owns it:
 
 - `generator/python/tests/` — the worker protocol and the `01d`/`02a`/`02b`
-  modules under `generator/python/cadqa_dataset_generator/`. No other pipeline
+  modules under `generator/python/longcadqa_dataset_generator/`. No other pipeline
   stage is tested in Python.
 - `tests/ci_cd/` — the `tools/ci_cd/` gates.
 - `tests/manual_verification/` — the Python devtools in
@@ -243,7 +243,7 @@ assertion. "It needs CadQuery" does not make a pytest file. The full rule is in
   `journal_shard_count` produce byte-identical parts and the same `run_id`. A
   forced recompute that produces different bytes is a defect.
 - **The worker protocol is a checked-in schema** (`DS-ADR-13`).
-  `generator/python/cadqa_dataset_generator/contracts.py` is the authoring form
+  `generator/python/longcadqa_dataset_generator/contracts.py` is the authoring form
   for `contracts/worker/v1/`; the `01d` Go struct is generated from it and the
   `02a`/`02b` structs are hand-written against their schemas. Change the Python
   class, then regenerate the `01d` half; `check-worker-contracts` fails
@@ -318,9 +318,9 @@ assertion. "It needs CadQuery" does not make a pytest file. The full rule is in
   graphs and the support derivation from the primary checkout's
   `runs/test-cache`; every worktree resolves that directory through its `.git`
   file, so concurrent agents reuse identical inputs and stay disjoint on
-  different ones. `CADQA_TEST_CACHE=off` forces a cold run, and a path
+  different ones. `LONGCADQA_TEST_CACHE=off` forces a cold run, and a path
   overrides the root. Entries are read-only and self-prune once an hour to
-  `CADQA_TEST_CACHE_MAX_AGE_DAYS` (14) and `CADQA_TEST_CACHE_MAX_BYTES`
+  `LONGCADQA_TEST_CACHE_MAX_AGE_DAYS` (14) and `LONGCADQA_TEST_CACHE_MAX_BYTES`
   (4 GiB). `rm -rf` is safe but cold for every checkout.
 - Commit after each completed, self-contained step. Commit locally; do not push,
   open a pull request, or run CI unless the owner asks in that conversation.

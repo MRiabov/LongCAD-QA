@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // exponentNumber matches a number in exponent form, the text DS-REQ-14

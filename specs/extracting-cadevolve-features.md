@@ -1,6 +1,6 @@
 # Extracting CADEvolve Features
 
-CADEvolve executable CadQuery scripts are the primary source for CAD-QA.
+CADEvolve executable CadQuery scripts are the primary source for LongCAD-QA.
 
 Extraction proceeds in layers:
 

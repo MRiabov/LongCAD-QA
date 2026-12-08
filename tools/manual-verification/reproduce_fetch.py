@@ -1,4 +1,4 @@
-"""Fetch a published CAD-QA release for a read-only review.
+"""Fetch a published LongCAD-QA release for a read-only review.
 
 This is the fetch half of the reproduction CLI. The regeneration half
 (``quickstart`` and ``dev-sample``) builds a local run and carries the run

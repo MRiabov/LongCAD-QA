@@ -3,13 +3,14 @@
 ## Purpose
 
 Produce **agent training traces** for `learn_the_cadqa_task` by sampling a
-**teacher** LLM model over decoded CAD-QA dataset rows and keeping only attempts
-the Query verifier accepts (**rejection sampling**), tagged with the release hop
-tier (`{1..10}`) for later tier gating; sampling does not depend on row order.
+**teacher** LLM model over decoded LongCAD-QA dataset rows and keeping only
+attempts the Query verifier accepts (**rejection sampling**), tagged with the
+release hop tier (`{1..10}`) for later tier gating; sampling does not depend on
+row order.
 
 ## Inputs / outputs
 
-- **In:** decoded CAD-QA dataset rows (01) **in the `sft_train` pool** —
+- **In:** decoded LongCAD-QA dataset rows (01) **in the `sft_train` pool** —
   `prompt`, `answer_format`, `gold_answer`, `reasoning_hop_count`,
   `relation_families`, `measurement_scopes`. `rl_train` rows are **not** sampled
   for SFT; the RL gate uses their gold answers directly, and any teacher

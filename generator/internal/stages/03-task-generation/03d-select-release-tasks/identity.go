@@ -1,8 +1,8 @@
 package select_release_tasks
 
 import (
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // promptIdentity is the grouping key of DS-REQ-35, as `03b` computes it:

@@ -1,9 +1,9 @@
-# PRD — CAD-QA evaluation
+# PRD — LongCAD-QA evaluation
 
 **Status:** draft for owner review, 2026-12-03.
 
-**What this document is.** The product requirements for evaluating LLM models
-on the CAD-QA release. It states what the measurement must show, at what scale,
+**What this document is.** The product requirements for evaluating LLM models on
+the LongCAD-QA release. It states what the measurement must show, at what scale,
 and what counts as done. It does not describe how the runner is built; that is
 [`../implementation/runner.md`](../implementation/runner.md).
 
@@ -19,8 +19,8 @@ dose-response, transfer). That design assumed trained arms; this one does not.
 
 ## 1. What the user gets
 
-- A reproducible measurement of how a set of LLM models performs on the CAD-QA
-  release, in three access conditions.
+- A reproducible measurement of how a set of LLM models performs on the
+  LongCAD-QA release, in three access conditions.
 - A failure-mode result: which task cells fail consistently, and which failure
   changes when compute or a CAD kernel is available.
 - Evidence that the grader gives a clean, deterministic reward on the same
@@ -47,10 +47,10 @@ The paper makes three measurable statements.
 
 ## 3. Unit of analysis and the slices
 
-A task is one CAD-QA release row: one `task_id`, one prompt, one program, and a
-multiset of clue predicates and reference conditions. The analysis unit is that
-multiset. A slice is a group of tasks that contain one predicate or operation;
-the rows overlap, because a task carries several predicates.
+A task is one LongCAD-QA release row: one `task_id`, one prompt, one program,
+and a multiset of clue predicates and reference conditions. The analysis unit is
+that multiset. A slice is a group of tasks that contain one predicate or
+operation; the rows overlap, because a task carries several predicates.
 
 | Slice | Per task | Values | Study use |
 |---|---|---|---|

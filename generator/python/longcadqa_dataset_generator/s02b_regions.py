@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from cadqa_dataset_generator.canonicalization import point, round_double
+from longcadqa_dataset_generator.canonicalization import point, round_double
 
 # A change below this magnitude is kernel noise, not material. The same
 # threshold is `volumeTolerance` in `02c`'s material_change.go.

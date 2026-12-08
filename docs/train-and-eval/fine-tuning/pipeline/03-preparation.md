@@ -9,7 +9,7 @@ a typed `TrainingExample` set, then render it to **Liquid's `messages` SFT set**
 ## Inputs / outputs
 
 - **In:** agent training traces (02), External datasets (`../data.md` §2), and
-  the frozen pool assignment (`../data.md` §5). Only `sft_train` CAD-QA rows
+  the frozen pool assignment (`../data.md` §5). Only `sft_train` LongCAD-QA rows
   enter; External **training** datasets are SFT-only support and are treated as
   `sft_train`. `rl_train` and `eval` are excluded.
 - **Out:** the `TrainingExample` set (`../system.md` §7) →
@@ -54,11 +54,11 @@ None.
 ## Resolved questions
 
 - **Q1.** *(2026-10-09)* Preparation consumes
-  **only the 02 agent training traces + External datasets**; the raw CAD-QA task
-  rows are **not** an input — we SFT on traces, and the phase-1 low-hop slice is
-  a slice of the traces. The rows are already consumed at 01/02.
+  **only the 02 agent training traces + External datasets**; the raw LongCAD-QA
+  task rows are **not** an input — we SFT on traces, and the phase-1 low-hop
+  slice is a slice of the traces. The rows are already consumed at 01/02.
 - **Q2.** *(2026-10-09)* Dedup/contamination stays **simple**: the mix blends
   **orthogonal** datasets (distinct distillation origins/teacher paths), so
   cross-dataset duplicates are unlikely — use exact/near-dup (normalized hash)
-  within the mix plus the hard CAD-QA held-out blocklist (`../data.md` §5). No
-  MinHash/LSH unless a measured collision appears.
+  within the mix plus the hard LongCAD-QA held-out blocklist (`../data.md` §5).
+  No MinHash/LSH unless a measured collision appears.

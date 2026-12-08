@@ -34,7 +34,7 @@ from eval.runs import RunDirectory, atomic_write, safe_task_id, trace_filename
 from eval.text import tool_text
 
 HARNESS_ID = "cadqa.eval"
-REPOSITORY_URL = "https://github.com/MRiabov/CAD-QA"
+REPOSITORY_URL = "https://github.com/MRiabov/LongCAD-QA"
 CONTRACT_URL = f"{REPOSITORY_URL}/blob/main/docs/eval/implementation/runner.md"
 
 
@@ -229,10 +229,10 @@ tags:
 - agent-traces
 - cad
 - cadquery
-pretty_name: CAD-QA evaluation traces
+pretty_name: LongCAD-QA evaluation traces
 ---
 
-# CAD-QA evaluation traces
+# LongCAD-QA evaluation traces
 
 One `*.jsonl` file per trial, in the Hub's
 [Session Trace Simple Format](https://huggingface.co/docs/hub/en/session-traces-format)

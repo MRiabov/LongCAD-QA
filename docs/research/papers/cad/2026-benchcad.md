@@ -1,7 +1,7 @@
 # BenchCAD: programmatic CAD benchmark and its Code QA overlap (2026)
 
 **Status:** external study note, not our result. Added 2026-10-09 to record the
-BenchCAD task suite, its frontier scores, its overlap with CAD-QA, and the
+BenchCAD task suite, its frontier scores, its overlap with LongCAD-QA, and the
 timing consequence. Re-checked 2026-11-25.
 
 ## Currency of the Code QA scores (re-checked 2026-11-25)
@@ -53,14 +53,15 @@ lines: **1.0** (the four tasks below, with the arXiv paper) and **2.0**
 | Vision QA | renders + numeric question → number | symmetric ratio accuracy |
 | **Code QA** | **CadQuery program + numeric question → number** | **symmetric ratio accuracy** |
 
-- **Code QA is the CAD-QA-adjacent task.** 2,400 numeric questions (dimensions,
-  counts, ratios) over 200 parts; the same 2,400 questions are asked in an image
-  mode and a code mode. Questions come from a per-family question bank
-  hand-authored by a domain author (6–12 question templates per family),
-  parameterised by each family's exposed parameters.
+- **Code QA is the LongCAD-QA-adjacent task.** 2,400 numeric questions
+  (dimensions, counts, ratios) over 200 parts; the same 2,400 questions are
+  asked in an image mode and a code mode. Questions come from a per-family
+  question bank hand-authored by a domain author (6–12 question templates per
+  family), parameterised by each family's exposed parameters.
 - Grading: symmetric ratio accuracy `min(pred, gt) / max(pred, gt)` for
   dimensions and ratios; exact match for integer, count, and boolean. Ratio
-  accuracy is partial credit; CAD-QA's structured-answer scoring is exact match.
+  accuracy is partial credit; LongCAD-QA's structured-answer scoring is exact
+  match.
 - Capability hierarchy: L1 recognition → L4 spatial/code reasoning.
 
 ## Findings
@@ -114,7 +115,7 @@ The published L1–L4 labels are a capability hierarchy (recognition → operati
 understanding → parametric abstraction → synthesis), not a count of Reasoning
 hops. BenchCAD Code QA therefore occupies the *numeric QA over CadQuery programs
 with no access to CadQuery, deterministic grading* base task, but not the
-multi-hop, CAD ontology resolution space CAD-QA targets.
+multi-hop, CAD ontology resolution space LongCAD-QA targets.
 
 ### Vision2Code scores and the saturation trajectory
 
@@ -156,13 +157,13 @@ scorer). 2.1 scores are explicitly not comparable with 2.0. No Code QA.
 **Why it does not change the overlap.** 2.0 and 2.1 are
 generation/reconstruction only — they add assemblies and PCB wiring, not
 comprehension. Neither carries a numeric-QA or multi-hop task, so the closest
-BenchCAD task to CAD-QA remains 1.0 Code QA. It matters as context: the
+BenchCAD task to LongCAD-QA remains 1.0 Code QA. It matters as context: the
 benchmark's center of gravity is reconstruction and assemblies, which leaves
 multi-hop comprehension as the unoccupied corner.
 
-### Comparison with CAD-QA
+### Comparison with LongCAD-QA
 
-| Dimension | CAD-QA | BenchCAD 1.0 Code QA | BenchCAD 2.0 (T1–T6) |
+| Dimension | LongCAD-QA | BenchCAD 1.0 Code QA | BenchCAD 2.0 (T1–T6) |
 |---|---|---|---|
 | Purpose | multi-hop reasoning over given CadQuery programs | numeric comprehension of CadQuery programs | reconstruction of parts, assemblies, and PCB wiring |
 | Input | CadQuery program + rule-rendered prompt | CadQuery program + numeric question | part/assembly drawings, renders, supplied STEP + BOM |
@@ -177,8 +178,8 @@ multi-hop comprehension as the unoccupied corner.
 
 The base task shape of BenchCAD 1.0 Code QA — read a CadQuery program, answer a
 geometry question, grade deterministically with no LLM judge and no kernel — is
-the same as CAD-QA. CAD-QA differs in reasoning depth, answer contract, and
-automated construction; BenchCAD 2.0 is a different construct entirely
+the same as LongCAD-QA. LongCAD-QA differs in reasoning depth, answer contract,
+and automated construction; BenchCAD 2.0 is a different construct entirely
 (reconstruction).
 
 ## Saturation and timing
@@ -188,12 +189,12 @@ is still ~0.27, but provider-reported voxel IoU with no access to CadQuery is
 now ~0.49–0.75 and agentic is ~0.87–0.96. The BenchCAD generation framing is
 therefore approaching saturation. The **comprehension** framing is not:
 BenchCAD's own Code QA Spatial Reasoning axis is 0.537–0.731 against a 0.42
-blind baseline, so a comprehension gap remains open. CAD-QA's premise is
+blind baseline, so a comprehension gap remains open. LongCAD-QA's premise is
 comprehension, not generation; the window is narrower than the original proposal
 assumed and must be measured against the immutable hard slice before any gap
 claim stands.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - **Positioning.** The paper's claim that no open dataset reliably measures CAD
   program comprehension with no access to CadQuery is now false: BenchCAD Code
@@ -211,9 +212,9 @@ claim stands.
   Training on BenchCAD programs and then evaluating transfer on BenchCAD Code QA
   leaks (shared 17,900-program / 200-part base); exclude BenchCAD items from
   training or keep the transfer evaluation disjoint.
-- **Comparable baseline.** Report the CAD-QA hard slice and BenchCAD Code QA
-  side by side, and run the current frontier models on the immutable CAD-QA hard
-  slice to establish whether the multi-hop gap is still live.
+- **Comparable baseline.** Report the LongCAD-QA hard slice and BenchCAD Code QA
+  side by side, and run the current frontier models on the immutable LongCAD-QA
+  hard slice to establish whether the multi-hop gap is still live.
 
 ## Landscape — works citing BenchCAD and adjacent benchmarks (2026-10-09)
 

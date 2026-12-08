@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 var runDirectoryPattern = regexp.MustCompile(`^run[0-9]{4}$`)

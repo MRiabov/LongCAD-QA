@@ -33,14 +33,14 @@ Training stage that teaches the scaffold.
   **under-doing it** leaves the policy at the floor with **no reward variance**,
   so RL has nothing to push on.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - This is the crisp justification for the system plan's thin SFT Training stage:
   run SFT only until the `submit_*` format holds and pass@k > 0 on the task,
   then switch to RL. It also warns against treating SFT accuracy as the target.
-- It explains why a small CAD-QA LLM model needs a cold-start before Training
-  stage 3, and why "just do more SFT" is the wrong move once the readiness check
-  clears.
+- It explains why a small LongCAD-QA LLM model needs a cold-start before
+  Training stage 3, and why "just do more SFT" is the wrong move once the
+  readiness check clears.
 - It pairs with the RL-readiness gate (FT-D13) and the environment-first
   decision (FT-D15).
 

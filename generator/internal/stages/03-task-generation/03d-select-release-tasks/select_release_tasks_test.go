@@ -5,9 +5,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	"github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/deficit-fill"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/deficit-fill"
 )
 
 // testBalance is a small release policy: six tasks over the three splits.

@@ -1,4 +1,4 @@
-module github.com/MRiabov/CAD-QA/generator
+module github.com/MRiabov/LongCAD-QA/generator
 
 go 1.27.4
 

@@ -76,7 +76,7 @@ def test_system_prompt_is_mode_specific() -> None:
 def test_the_system_prompt_does_not_name_the_dataset() -> None:
     prompt_set = load_prompts()
     for mode in Mode:
-        assert "CAD-QA" not in build_system_prompt(prompt_set, mode)
+        assert "LongCAD-QA" not in build_system_prompt(prompt_set, mode)
 
 
 def test_the_mode_text_is_part_of_the_prompt_hash() -> None:

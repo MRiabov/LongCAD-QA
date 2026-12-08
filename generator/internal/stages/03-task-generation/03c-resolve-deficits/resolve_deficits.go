@@ -12,7 +12,7 @@ import (
 	"math"
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // DefaultMissOwner is the owner recorded when the expansion stop rule ends the

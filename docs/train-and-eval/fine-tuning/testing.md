@@ -76,13 +76,14 @@ number. (Layer 4 is the LE-2 answer: the load-bearing assertions need no GPU.)
 
 ## The fixture and seeding contract
 
-- a **5-row CAD-QA dataset fixture**, immutable, pinned by revision, covering at
-  least one row per Answer format — `candidate_label`, `coordinate`, `text`,
-  `number`, `integer`, `boolean`, `bbox`, and `json` (the `submit_workplane`
-  tool) — so the format the legacy pool never covered is exercised;
+- a **5-row LongCAD-QA dataset fixture**, immutable, pinned by revision,
+  covering at least one row per Answer format — `candidate_label`, `coordinate`,
+  `text`, `number`, `integer`, `boolean`, `bbox`, and `json` (the
+  `submit_workplane` tool) — so the format the legacy pool never covered is
+  exercised;
 - a separate **32-row easy math set** (GSM8K or a pinned basic-arithmetic slice)
-  for the layer-7 deploy check; CAD-QA rows are not used because the base model
-  is near chance there;
+  for the layer-7 deploy check; LongCAD-QA rows are not used because the base
+  model is near chance there;
 - a **scripted teacher** keyed by prompt, returning accepted agent training
   traces and one rejected one;
 - **local External-dataset slices** so 03 preparation has real mix inputs

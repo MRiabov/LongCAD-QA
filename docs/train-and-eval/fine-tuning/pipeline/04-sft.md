@@ -11,7 +11,7 @@ RL-readiness gate/RL pool) and `eval` are excluded (`../data.md` §5).
 - **Phase 1 — refocus on coding (plus easy tasks):** the general mix (⅓ coding
   agent, ⅓ 3D math, ⅓ text2CAD + edits) + a low-hop slice of
   `learn_the_cadqa_task`.
-- **Phase 2 — CAD-QA task + preserve:** the remaining release hop tiers
+- **Phase 2 — LongCAD-QA task + preserve:** the remaining release hop tiers
   (`{3..10}`; 6–10 are added only after the 6–10 release gate and through the
   §4.1 advancement gate) alongside the general mix.
   **No separate `emit_our_tool_call_format`** — the format is carried by the

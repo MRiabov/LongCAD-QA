@@ -5,9 +5,9 @@ prompt-only view of a dataset release. The training-arm evaluation in
 [`../train-and-eval/evaluation/`](../train-and-eval/evaluation/) is superseded
 design input.
 
-This directory owns the evaluation of LLM models on the CAD-QA release. It does
-not own the dataset or the grader: the prompt-only view, the grader, and the
-release contract stay in [`../dataset/`](../dataset/).
+This directory owns the evaluation of LLM models on the LongCAD-QA release. It
+does not own the dataset or the grader: the prompt-only view, the grader, and
+the release contract stay in [`../dataset/`](../dataset/).
 
 ## Documents
 

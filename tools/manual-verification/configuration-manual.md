@@ -1,7 +1,7 @@
-# CAD-QA configuration manual
+# LongCAD-QA configuration manual
 
 **Status:** working reference, 2026-12-07. This is the human walkthrough for
-reproducing the CAD-QA dataset and the LLM model evaluation. It is written for a
+reproducing the LongCAD-QA dataset and the LLM model evaluation. It is written for a
 reviewer who has the repository and wants the shortest path from a clean
 checkout to the artifacts. The tool contract is
 [`docs/dataset/implementation/devtools/reproduction.md`](../../docs/dataset/implementation/devtools/reproduction.md);
@@ -70,9 +70,9 @@ binary under the output directory. If Go is not on `PATH`, build once and pass
 uv run python tools/manual-verification/reproduce.py quickstart --generator /tmp/cadqa-generator
 ```
 
-The generator starts its Python worker with `CADQA_PYTHON` when it is set, and
+The generator starts its Python worker with `LONGCADQA_PYTHON` when it is set, and
 otherwise with the repository virtual environment. The tool sets
-`CADQA_PYTHON` to the interpreter that runs it, so a worktree without its own
+`LONGCADQA_PYTHON` to the interpreter that runs it, so a worktree without its own
 `.venv` still uses the environment you installed.
 
 ---

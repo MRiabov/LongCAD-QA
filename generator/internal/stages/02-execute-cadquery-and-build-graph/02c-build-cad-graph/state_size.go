@@ -3,7 +3,7 @@ package build_cad_graph
 import (
 	"fmt"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // StateSizeError reports a solid state above the implementation-scope entity

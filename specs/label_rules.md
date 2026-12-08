@@ -1,4 +1,4 @@
-# CAD-QA Label Rules
+# LongCAD-QA Label Rules
 
 Labels are valid only when they are produced by deterministic source, trace, or
 ontology evidence and verified by the query resolver.

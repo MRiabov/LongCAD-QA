@@ -5,12 +5,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // TestAbsenceLedgerOverPoolRun derives the absence ledger over a real
-// pre-release pool run and, when CADQA_W3C_ABSENCE_OUT names a directory, writes
+// pre-release pool run and, when LONGCADQA_W3C_ABSENCE_OUT names a directory, writes
 // the ledger for the dataset browser. It is the W3c pool verification: the run
 // directory is repository-external state, so the test skips when it is not
 // supplied.
@@ -19,9 +19,9 @@ import (
 //	  -run TestAbsenceLedgerOverPoolRun \
 //	  -args -pool-run=/path/to/run0001 -out=/path/to/absence
 func TestAbsenceLedgerOverPoolRun(t *testing.T) {
-	runDir := os.Getenv("CADQA_W3C_RUN_DIR")
+	runDir := os.Getenv("LONGCADQA_W3C_RUN_DIR")
 	if runDir == "" {
-		t.Skip("CADQA_W3C_RUN_DIR is not set; skipping the pool run")
+		t.Skip("LONGCADQA_W3C_RUN_DIR is not set; skipping the pool run")
 	}
 	manifest, err := shared.ReadRunManifest(runDir)
 	if err != nil {
@@ -128,7 +128,7 @@ func TestAbsenceLedgerOverPoolRun(t *testing.T) {
 	}
 	t.Logf("program rows: %d, extractor_gap rows: %d, reasons: %v", bySubjectKind[iocontracts.AbsenceProgram], extractorGap, byReason)
 
-	out := os.Getenv("CADQA_W3C_ABSENCE_OUT")
+	out := os.Getenv("LONGCADQA_W3C_ABSENCE_OUT")
 	if out == "" {
 		return
 	}

@@ -33,14 +33,14 @@ environment designs.
 - Environment scaling covers the generation/execution/feedback stages and the
   difficulty/coverage/diversity of tasks.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - It is the high-level justification for treating the
-  **CAD-QA task environment + scorer** (a task generator, the exact-match
+  **LongCAD-QA task environment + scorer** (a task generator, the exact-match
   reward, the `run_code`/kernel tool interface) as the primary asset — not the
   SFT mix.
-- It reframes the CAD-QA task dataset: a
-  **generator of CAD-QA tasks with verifiable answers**, from which both RL
+- It reframes the LongCAD-QA task dataset: a
+  **generator of LongCAD-QA tasks with verifiable answers**, from which both RL
   rollouts and (filtered) SFT cold-start data are drawn — not a fixed pile of
   teacher-distilled examples.
 - It warns that a fixed task set saturates; coverage/difficulty diversity is

@@ -3,7 +3,7 @@ package build_cad_graph
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 func TestGraphIdentityNamesContentAndScope(t *testing.T) {

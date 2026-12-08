@@ -1,6 +1,6 @@
 package allocate_task_quotas
 
-import "github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+import "github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 
 // AcceptedTask is the projection of one committed 03b definition the supply
 // check reads. The check needs the program, split, step, and the candidate each

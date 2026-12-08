@@ -21,7 +21,7 @@ from typing import Any
 
 import pyarrow.parquet as pq
 
-from cadqa_dataset_generator.canonicalization import (
+from longcadqa_dataset_generator.canonicalization import (
     CANONICALIZATION_VERSION,
     canonical_json,
     entity_key,
@@ -32,28 +32,28 @@ from cadqa_dataset_generator.canonicalization import (
     shape_hash,
     topology_id,
 )
-from cadqa_dataset_generator.contracts import (
+from longcadqa_dataset_generator.contracts import (
     S02bExecuteCadqueryRequest,
     S02bExecuteCadqueryResult,
 )
-from cadqa_dataset_generator.parquet_writer import (
+from longcadqa_dataset_generator.parquet_writer import (
     replace_directory,
     sync_directory,
     table_from_rows,
     write_parquet_atomic,
 )
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.extract import (
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.extract import (
     AST_SCHEMA_VERSION,
 )
-from cadqa_dataset_generator.s02b_child_process import run_in_child
-from cadqa_dataset_generator.s02b_pair_distances import capture_pair_distances
-from cadqa_dataset_generator.s02b_point_probes import (
+from longcadqa_dataset_generator.s02b_child_process import run_in_child
+from longcadqa_dataset_generator.s02b_pair_distances import capture_pair_distances
+from longcadqa_dataset_generator.s02b_point_probes import (
     bindable_state_ids,
     capture_point_probes,
 )
-from cadqa_dataset_generator.s02b_profile_areas import capture_profile_area
-from cadqa_dataset_generator.s02b_regions import capture_region
-from cadqa_dataset_generator.schemas import (
+from longcadqa_dataset_generator.s02b_profile_areas import capture_profile_area
+from longcadqa_dataset_generator.s02b_regions import capture_region
+from longcadqa_dataset_generator.schemas import (
     FAILURE_RECORD,
     RUNTIME_TABLES,
 )

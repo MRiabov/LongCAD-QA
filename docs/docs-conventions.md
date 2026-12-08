@@ -1,11 +1,11 @@
-# CAD-QA documentation conventions
+# LongCAD-QA documentation conventions
 
 **Status:** active — initial version, 2026-10-07. Based on the plan
 `plans/oct/7/restructure-docs.md`.
 
-This is the contract for how CAD-QA docs are structured and written. It is the
-meta-doc: every other doc follows it and, eventually, lint enforces it. Read it
-before adding or editing a doc.
+This is the contract for how LongCAD-QA docs are structured and written. It is
+the meta-doc: every other doc follows it and, eventually, lint enforces it. Read
+it before adding or editing a doc.
 
 ## Audience
 
@@ -180,8 +180,9 @@ for decisions scoped to the module. `pipeline/extraction/` and
   `NN[a-z]-<slug>.md` (`01-source-ingestion.md`, `01a-…`, `04c-…`).
 - Headings are part of the interface. Rename them deliberately; anchors are
   referenced elsewhere.
-- Code package directories use underscores (`cadqa_dataset_generator`) because
-  they are Python imports. Hyphens are for docs only (`docs/train-and-eval/`).
+- Code package directories use underscores (`longcadqa_dataset_generator`)
+  because they are Python imports. Hyphens are for docs only
+  (`docs/train-and-eval/`).
 
 ## Prompt text
 
@@ -287,7 +288,7 @@ treated as a P0/P1 commitment.
   declared name is matched as a name: class, function, method, parameter,
   variable, field, declared type, constant, file, and folder. JSON checks
   `description` and `title` as prose, and property, definition, enum, and const
-  values as names; schema vocabulary is not a CAD-QA name. Run
+  values as names; schema vocabulary is not a LongCAD-QA name. Run
   `tools/ci_cd/dont-say`, or
   `tools/ci_cd/dont-say --ratchet tools/ci_cd/dont_say_baseline.txt --names-ratchet tools/ci_cd/dont_say_names_baseline.txt`
   to enforce both ratchets.

@@ -20,7 +20,7 @@ import math
 from collections.abc import Callable
 from typing import Any
 
-from cadqa_dataset_generator.canonicalization import round_double
+from longcadqa_dataset_generator.canonicalization import round_double
 
 # The six bounding-box extreme planes of a solid state, in the graph's
 # `position` vocabulary.

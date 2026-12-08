@@ -9,12 +9,12 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	select_program_pool "github.com/MRiabov/CAD-QA/generator/internal/stages/01-external-dataset-etl/01b-select-program-pool"
-	allocate_task_quotas "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03a-allocate-task-quotas"
-	construct_task_definitions "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03b-construct-task-definitions"
-	resolve_deficits "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03c-resolve-deficits"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	select_program_pool "github.com/MRiabov/LongCAD-QA/generator/internal/stages/01-external-dataset-etl/01b-select-program-pool"
+	allocate_task_quotas "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03a-allocate-task-quotas"
+	construct_task_definitions "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03b-construct-task-definitions"
+	resolve_deficits "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03c-resolve-deficits"
 )
 
 // targetLedgerPath is the one control document 03a initializes, 03b updates,

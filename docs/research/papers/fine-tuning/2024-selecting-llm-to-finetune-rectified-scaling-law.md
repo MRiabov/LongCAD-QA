@@ -31,7 +31,7 @@ and run experiments on 30 LLM models from 100M to 7B parameters.
   with orders of magnitude less compute than full fine-tuning of every
   candidate.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 The peer-reviewed basis for the practitioner claim that base rank does not
 predict fine-tuned rank. It directly supports measuring candidates on our own

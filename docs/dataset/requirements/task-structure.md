@@ -1,6 +1,6 @@
 # Task structure
 
-**Status:** draft, 2026-10-21. This document defines how a CAD-QA task is
+**Status:** draft, 2026-10-21. This document defines how a LongCAD-QA task is
 described. It replaces the flat task list in the PRD.
 
 This document owns the task vocabulary and the task-level reading of the graph.

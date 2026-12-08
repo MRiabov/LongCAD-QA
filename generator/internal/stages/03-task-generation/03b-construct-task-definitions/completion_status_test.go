@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // TestUpperBoundHonorsCompletionStatus pins TG-36: only a complete no_cover

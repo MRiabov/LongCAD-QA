@@ -37,7 +37,7 @@ and the pass/fail signal.
 Python tests cover only Python code, in the suite that owns it:
 
 - `generator/python/tests/` — the worker protocol and the `01d`/`02a`/`02b`
-  modules under `generator/python/cadqa_dataset_generator/`.
+  modules under `generator/python/longcadqa_dataset_generator/`.
 - `tests/ci_cd/` — the `tools/ci_cd/` gates.
 - `tests/manual_verification/` — the Python devtools in
   `tools/manual-verification/`; the dataset browser's frontend behaviour belongs
@@ -135,12 +135,12 @@ Python code outside this list needs a decision.
 
 ## Worker protocol
 
-The Go orchestrator starts a bounded pool of Python workers once per
-pipeline stage, not one process per request. The pool size is a pipeline stage's
+The Go orchestrator starts a bounded pool of Python workers once per pipeline
+stage, not one process per request. The pool size is a pipeline stage's
 concurrency bound from [`run-contract.md`](run-contract.md#45-concurrency). Each
 worker is started as
-`<python> -m cadqa_dataset_generator.worker <pipeline_stage>` and stays alive
-until the orchestrator closes the pool, the worker crashes, or it reaches
+`<python> -m longcadqa_dataset_generator.worker <pipeline_stage>` and stays
+alive until the orchestrator closes the pool, the worker crashes, or it reaches
 `worker_request_limit` requests.
 
 The worker imports its pipeline stage module and calls the module's optional
@@ -188,7 +188,7 @@ The JSON documents are defined once, in JSON Schema 2020-12 under
 pipeline stage has one `<pipeline-stage>.schema.json` holding its request and
 result definitions.
 
-- `generator/python/cadqa_dataset_generator/contracts.py` is the executable
+- `generator/python/longcadqa_dataset_generator/contracts.py` is the executable
   authoring form. The Pydantic classes validate a request before a pipeline
   stage runs and a result before the worker writes it.
 - `tools/contracts/export_worker_schemas.py` exports the checked-in schemas from

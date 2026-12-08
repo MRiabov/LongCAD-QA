@@ -17,9 +17,9 @@ sys.path.insert(0, str(TOOLS))
 
 import brep_projection as projection
 
-from cadqa_dataset_generator.contracts import S02aExtractCadqueryAstRequest
-from cadqa_dataset_generator.s02a_extract_cadquery_ast import run as run_02a
-from cadqa_dataset_generator.schemas import NORMALIZED_PROGRAM
+from longcadqa_dataset_generator.contracts import S02aExtractCadqueryAstRequest
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast import run as run_02a
+from longcadqa_dataset_generator.schemas import NORMALIZED_PROGRAM
 
 BOX = (
     "import cadquery as cq\n"

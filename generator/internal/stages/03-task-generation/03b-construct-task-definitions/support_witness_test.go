@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/fixturecache"
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/fixturecache"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // coverageFixtureDocument is the committed fixture set's shape. 03b's witness
@@ -83,7 +83,7 @@ func coverageSupportFixtures(t *testing.T, root string, scope iocontracts.Implem
 // committed fixture's graph, runs the derivation, and compares the result with
 // the checked-in expected table.
 //
-// Set CADQA_SUPPORT_TABLE_OUT to regenerate the expected table after an
+// Set LONGCADQA_SUPPORT_TABLE_OUT to regenerate the expected table after an
 // intentional vocabulary or constructor change; review the diff before
 // committing it.
 func TestSupportTableOverCoverageFixtures(t *testing.T) {
@@ -92,7 +92,7 @@ func TestSupportTableOverCoverageFixtures(t *testing.T) {
 		steps:              []int{1, 2, 3, 4, 5},
 		scopeConstantsPath: "generator/config/scope-constants.yaml",
 		expectedFile:       "support-table.json",
-		regenerateEnv:      "CADQA_SUPPORT_TABLE_OUT",
+		regenerateEnv:      "LONGCADQA_SUPPORT_TABLE_OUT",
 	})
 }
 
@@ -100,19 +100,19 @@ func TestSupportTableOverCoverageFixtures(t *testing.T) {
 // scope-only shortcut-resistance gate, so its expected table is derived at P1
 // scope and covers the P1 tail through the policy's highest step.
 //
-// Set CADQA_SUPPORT_TABLE_P1_OUT to regenerate the expected table after an
+// Set LONGCADQA_SUPPORT_TABLE_P1_OUT to regenerate the expected table after an
 // intentional fixture, vocabulary, or constructor change; review the diff
 // before committing it.
 func TestSupportTableOverCoverageFixturesP1(t *testing.T) {
-	if os.Getenv("CADQA_P1_SUPPORT_TIER") == "" && os.Getenv("CADQA_SUPPORT_TABLE_P1_OUT") == "" {
-		t.Skip("set CADQA_P1_SUPPORT_TIER=1 to run the P1 support witness tier")
+	if os.Getenv("LONGCADQA_P1_SUPPORT_TIER") == "" && os.Getenv("LONGCADQA_SUPPORT_TABLE_P1_OUT") == "" {
+		t.Skip("set LONGCADQA_P1_SUPPORT_TIER=1 to run the P1 support witness tier")
 	}
 	runSupportTableTier(t, supportTableTier{
 		scope:              iocontracts.ScopeP1,
 		steps:              []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10},
 		scopeConstantsPath: "generator/config/p1/scope-constants.yaml",
 		expectedFile:       "support-table-p1.json",
-		regenerateEnv:      "CADQA_SUPPORT_TABLE_P1_OUT",
+		regenerateEnv:      "LONGCADQA_SUPPORT_TABLE_P1_OUT",
 	})
 }
 

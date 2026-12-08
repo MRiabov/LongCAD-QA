@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from cadqa_dataset_generator import s02b_profile_areas as profiles
+from longcadqa_dataset_generator import s02b_profile_areas as profiles
 
 CADQUERY_PROFILE: dict[str, object] = {
     "profile_id": "op:000001:0",

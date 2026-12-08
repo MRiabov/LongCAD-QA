@@ -5,8 +5,8 @@ import (
 	"math"
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/deficit-fill"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/deficit-fill"
 )
 
 // passKind is one of the three deficit-fill passes. The order is the tier order:

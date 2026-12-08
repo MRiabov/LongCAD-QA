@@ -29,7 +29,7 @@ and includes relevance detection (withholding a call when no function fits).
 - It is the benchmark the vendor tool-calling blog posts use, so it gives their
   numbers a shared, auditable basis.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 A peer-reviewed benchmark to cite when we evaluate tool calling, and a reason to
 treat vendor tool-calling numbers as indicative rather than authoritative — the

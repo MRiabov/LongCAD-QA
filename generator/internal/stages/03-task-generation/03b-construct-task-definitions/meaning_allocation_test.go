@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // solidStateMeaningScheduler is the step-1 solid-state cell from the P1 mixed

@@ -117,13 +117,13 @@ from task_support import (
     load_support_table,
 )
 
-LOGGER = logging.getLogger("cadqa.dataset_browser")
+LOGGER = logging.getLogger("longcadqa.dataset_browser")
 MAX_PAGE_SIZE = 200
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 FALLBACK_HTML = """<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>CAD-QA dataset browser</title></head>
+<head><meta charset="utf-8"><title>LongCAD-QA dataset browser</title></head>
 <body style="font-family:system-ui;padding:2rem;max-width:46rem">
 <h1>Dataset browser is not built</h1>
 <p>The API is running, but <code>dataset-browser/dist</code> does not exist.</p>
@@ -573,7 +573,7 @@ class TaskIndex:
 class DatasetBrowserHandler(BaseHTTPRequestHandler):
     """The JSON API and the static app."""
 
-    server_version = "CADQADatasetBrowser/1"
+    server_version = "LongCADQADatasetBrowser/1"
     index: TaskIndex
     ledger_store: LedgerStore
     web_dist: Path

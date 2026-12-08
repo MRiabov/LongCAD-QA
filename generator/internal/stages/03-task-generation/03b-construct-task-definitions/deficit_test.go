@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // Test03bProbeDeficit pins the failure-mode rule: a membership request on a

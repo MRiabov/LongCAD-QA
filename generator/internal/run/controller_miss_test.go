@@ -3,8 +3,8 @@ package run
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	resolve_deficits "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03c-resolve-deficits"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	resolve_deficits "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03c-resolve-deficits"
 )
 
 // Test03cEmptyDeltaMissesPerRow pins the 03c Q1 ruling: an empty program delta

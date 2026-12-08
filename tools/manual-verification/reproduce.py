@@ -1,4 +1,4 @@
-"""Reproduce the CAD-QA dataset pipeline and LLM model evaluation.
+"""Reproduce the LongCAD-QA dataset pipeline and LLM model evaluation.
 
 The tool is written for a person, not for CI: every subcommand has a default
 for every input, so the whole run is one short command. It writes under
@@ -149,7 +149,7 @@ def generator_environment(python: Path) -> dict[str, str]:
     """Return the environment the generator uses for its Python worker."""
 
     environment = dict(os.environ)
-    environment.setdefault("CADQA_PYTHON", str(python))
+    environment.setdefault("LONGCADQA_PYTHON", str(python))
     return environment
 
 

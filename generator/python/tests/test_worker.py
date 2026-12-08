@@ -15,7 +15,7 @@ from typing import Any
 
 import pytest
 
-from cadqa_dataset_generator import worker
+from longcadqa_dataset_generator import worker
 
 S01D_REQUEST: dict[str, Any] = {
     "program_pool_part_paths": ["runs/run0001/01c/pool-000.parquet"],
@@ -33,7 +33,7 @@ S01D_RESULT: dict[str, Any] = {
 
 def run_worker(*args: str, request: str = "") -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, "-m", "cadqa_dataset_generator.worker", *args],
+        [sys.executable, "-m", "longcadqa_dataset_generator.worker", *args],
         input=request,
         text=True,
         capture_output=True,
@@ -94,7 +94,7 @@ def test_ready_document() -> None:
 def test_stage_not_implemented_is_data(monkeypatch: pytest.MonkeyPatch) -> None:
     def runner(request: Any) -> Any:
         del request
-        from cadqa_dataset_generator import PipelineStageNotImplemented
+        from longcadqa_dataset_generator import PipelineStageNotImplemented
 
         raise PipelineStageNotImplemented("99_free_form")
 
@@ -139,7 +139,7 @@ def test_worker_serves_multiple_requests() -> None:
         [
             sys.executable,
             "-m",
-            "cadqa_dataset_generator.worker",
+            "longcadqa_dataset_generator.worker",
             "02a_extract_cadquery_ast",
         ],
         stdin=subprocess.PIPE,

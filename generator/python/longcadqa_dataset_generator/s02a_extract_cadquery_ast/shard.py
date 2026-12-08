@@ -18,23 +18,23 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from cadqa_dataset_generator.canonicalization import (
+from longcadqa_dataset_generator.canonicalization import (
     CANONICALIZATION_VERSION,
     shard_for,
 )
-from cadqa_dataset_generator.contracts import (
+from longcadqa_dataset_generator.contracts import (
     S02aExtractCadqueryAstRequest,
     S02aExtractCadqueryAstResult,
 )
-from cadqa_dataset_generator.flush import FlushTracker
-from cadqa_dataset_generator.parquet_writer import (
+from longcadqa_dataset_generator.flush import FlushTracker
+from longcadqa_dataset_generator.parquet_writer import (
     PartWriter,
     replace_directory,
     sync_directory,
     table_from_rows,
     write_parquet_atomic,
 )
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.extract import (
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.extract import (
     AST_SCHEMA_VERSION,
     EXTRACTOR_VERSION,
     PIPELINE_STAGE,
@@ -43,7 +43,7 @@ from cadqa_dataset_generator.s02a_extract_cadquery_ast.extract import (
     ProgramAst,
     failure_record,
 )
-from cadqa_dataset_generator.schemas import AST_TABLES, FAILURE_RECORD
+from longcadqa_dataset_generator.schemas import AST_TABLES, FAILURE_RECORD
 
 
 def run(request: S02aExtractCadqueryAstRequest) -> S02aExtractCadqueryAstResult:

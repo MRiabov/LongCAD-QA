@@ -5,7 +5,7 @@ doc (data + schedule), `training.md`, `system.md`, and `../evaluation/plan.md`.
 
 **This doc owns — which data we train on and when:** dataset roles, candidate
 external datasets, the mix recipe, training-phase / tier-gating schedule,
-licensing and contamination policy, and the CAD-QA task dataset.
+licensing and contamination policy, and the LongCAD-QA task dataset.
 
 **The architecture doc owns — how we train the LLM model:** `training.md` (base
 LLM model and stack, cookbook-first execution, capability preservation, the
@@ -30,8 +30,8 @@ procedure, grading reconciliation, judge independence, baselines).
 - **H1/H2** — owned by the architecture doc; the mixes they test are defined
   here (§3).
 
-**Scope boundary.** The CAD-QA **dataset rows** themselves (the benchmark) are
-generated and planned in `docs/dataset/` (now a fresh PRD at
+**Scope boundary.** The LongCAD-QA **dataset rows** themselves (the benchmark)
+are generated and planned in `docs/dataset/` (now a fresh PRD at
 `../../dataset/requirements/PRD.md`; the old pipeline docs are archived); this
 directory consumes the Dataset file and owns the
 **agent training trace distillation** (`pipeline/02-teacher-sampling.md`) and
@@ -63,7 +63,7 @@ scorer is (`system.md` §0) — so collect them selectively, not blindly.
 | `preserve_general_math_and_code_reasoning` | general software / math / engineering tasks, replayed to prevent reasoning collapse | external | native corpus | P1 |
 | `expose_general_python_code` | general Python / coding exposure | external | native corpus | P1/P2 |
 | `expose_cadquery_programs` | CadQuery / 3D representation exposure so the base LLM model is not CAD-blind | external | native corpus | P1/P2 |
-| `learn_the_cadqa_task` | the CAD-QA task itself: prompt → `submit_*` with hop reasoning | internal (**§6 only defines the dataset**) | **teacher-generated (`02`)** | P0 (separate plan) |
+| `learn_the_cadqa_task` | the LongCAD-QA task itself: prompt → `submit_*` with hop reasoning | internal (**§6 only defines the dataset**) | **teacher-generated (`02`)** | P0 (separate plan) |
 | evaluation dataset | never trained on; used to detect regression | external + internal | not trained on | P0 |
 
 **Rule:** evaluation-dataset rows must be **hashed and excluded** from every
@@ -190,8 +190,8 @@ reasoning traces.
 ### 2.6 3D and CAD priming (`expose_cadquery_programs`)
 
 The earlier "no large public CadQuery corpus" claim was **wrong** — there are
-several. This role exists so the base LLM model has seen 3D/CAD before CAD-QA —
-**representation priming, not a CadQuery-generation capability**.
+several. This role exists so the base LLM model has seen 3D/CAD before
+LongCAD-QA — **representation priming, not a CadQuery-generation capability**.
 
 | Dataset | Date | Size | Shape | License | Adopt/reject |
 |---|---|---|---|---|---|
@@ -199,14 +199,14 @@ several. This role exists so the base LLM model has seen 3D/CAD before CAD-QA �
 | `BenchCAD/BenchCAD` (`code_gen`) | 2026 | 17.9k | CadQuery GT code + 5 renders, 106 part families | CC-BY-4.0 | **Adopt**; execution-verified synthetic CadQuery — preferred corpus (keep out of the transfer eval) |
 | `ricemonster/NeurIPS11092` | 2025 | 170k | text → CadQuery (Text2CAD via Gemini 2.0 Flash) | see card | **P2 / caution** — third-party generation, unverified; execution-filter or drop (FT-D17) |
 | `azizzjr/qwen3-32b-fusion360-98k-v2` | 2025-07 | 98k | Fusion360 code | see card | **P2**; Fusion360, not CadQuery |
-| `MRiabov/IntersectionQA-15K` / `-90K` | 2026-04 | 15k / 90k | 3D intersection QA (owner's own) | see card | **Exclude (`[unknown]`)** — same area as CAD-QA and likely an unfinished release, like the benchmark; not a training candidate |
+| `MRiabov/IntersectionQA-15K` / `-90K` | 2026-04 | 15k / 90k | 3D intersection QA (owner's own) | see card | **Exclude (`[unknown]`)** — same area as LongCAD-QA and likely an unfinished release, like the benchmark; not a training candidate |
 | `sanjuhs/cadforge-cadquery-agentic-traces` | 2026-04 | 174 | agentic CadQuery traces | see card | **Study**; tiny, but exactly our agentic shape |
 | `hhllzz/surprise-3d` (SURPRISE3D) | 2025-07 | 190k | 3D-scene spatial-reasoning VQA | MIT | **P2**; scene-level, image/point-cloud grounded |
 | PointLLM / Cap3D captions | 2023 | 730k | object point cloud + text instructions | see card | **P2**; object-level |
 | `hiyouga/geometry3k` | 2025 | 3k | image geometry VQA | MIT | **P2**; image-based |
 | `LiAuto-DSR/GeoGramBench` | 2025 | 500 | program-to-geometry benchmark | see card | **Eval only**; already ref [10] |
 
-**Contamination rule:** `expose_cadquery_programs` must not leak the CAD-QA
+**Contamination rule:** `expose_cadquery_programs` must not leak the LongCAD-QA
 held-out programs or their generating corpus. Any same-area set (including an
 owner-authored one) carries a higher leakage risk: run the quality gate
 (`system.md` §7) and a held-out overlap check before mixing.
@@ -230,7 +230,7 @@ rows or drop `code_gen` from training and use another CadQuery corpus.
 image and point-cloud inputs are not usable until a multimodal training stage.
 
 **Excluded:** `MRiabov/IntersectionQA` is the owner's own same-area release, but
-its outcome is `[unknown]` (likely unfinished, like CAD-QA). It is not a
+its outcome is `[unknown]` (likely unfinished, like LongCAD-QA). It is not a
 training candidate unless it is later found to be clean and non-overlapping.
 
 ---
@@ -348,7 +348,7 @@ owns the mechanics (epochs, mixing implementation).
   (`expose_general_python_code`), adds a little text-to-CadQuery
   (`expose_cadquery_programs`), and carries a simple slice of our tasks (e.g.
   hop 1 and hop 2, the lowest tiers, `learn_the_cadqa_task`); then
-  **phase 2 (CAD-QA task + preserve)**: CAD is new, so
+  **phase 2 (LongCAD-QA task + preserve)**: CAD is new, so
   `mixed_dataset_full_cadqa_training` adds `learn_the_cadqa_task` + CAD at
   scale, with the general tasks (`preserve_general_math_and_code_reasoning`,
   `expose_*`) as the anchor. Shape and rationale: `system.md` §2; eval cadence:
@@ -400,10 +400,10 @@ training rows (overfit). The mechanism differs by training stage:
   **`rl_train` pool** (§5), not the SFT rows. Use an
   **RL-eligible pass rate, not a floor**: GRPO needs reward variance, so once a
   tier is ~80%+ correct most groups are fully correct and the gradient
-  collapses. CAD-QA's recorded GRPO hop-2 collapse is a version of this. Advance
-  when the tier is **saturated** (pass ≥ ~80% and no learning signal remains) or
-  sits in the RL-eligible pass rate (~0.25–0.75); never run RL on an all-correct
-  tier.
+  collapses. LongCAD-QA's recorded GRPO hop-2 collapse is a version of this.
+  Advance when the tier is **saturated** (pass ≥ ~80% and no learning signal
+  remains) or sits in the RL-eligible pass rate (~0.25–0.75); never run RL on an
+  all-correct tier.
 - **Why gates exist.** The tiers exist because pass rate, not epoch, is the real
   progress signal: a tier that never clears stalls the ladder and must be
   recorded, not skipped.
@@ -420,7 +420,7 @@ training rows (overfit). The mechanism differs by training stage:
 
 - **Registry.** Every dataset has id, revision hash, license, dataset role,
   size, and field mapping. A dataset without a pinned revision does not enter.
-- **Three-way data pools (SFT / RL / eval).** The eligible CAD-QA rows are
+- **Three-way data pools (SFT / RL / eval).** The eligible LongCAD-QA rows are
   partitioned into three group-disjoint pools, targeting approximately
   **70% `sft_train` / 15% `rl_train` / 15% `eval`**:
   - `sft_train` — the only rows that enter an SFT mix; teacher sampling
@@ -446,16 +446,16 @@ training rows (overfit). The mechanism differs by training stage:
     splits into ~750 validation + ~750 test; read the exact counts from the
     manifest). Freeze that re-exported revision before the teacher pass; the old
     54/205 split is stale.
-- **1-step slice (release).** The graph-first release includes the 1-step
-  tier. For the 2.6B LLM model's initial CadQuery/task-shape exposure and cheap
-  CAD-QA smoke runs, use that release slice; the old non-release 0/1 slice is
-  retired. 0-step is not used. The 1-step rows are group-disjoint and
+- **1-step slice (release).** The graph-first release includes the 1-step tier.
+  For the 2.6B LLM model's initial CadQuery/task-shape exposure and cheap
+  LongCAD-QA smoke runs, use that release slice; the old non-release 0/1 slice
+  is retired. 0-step is not used. The 1-step rows are group-disjoint and
   contamination-checked like the rest of the release, and their counts are
   recorded in the manifest.
 - **Contamination policy.** `sft_train`, `rl_train`, and `eval` must be disjoint
   at the group level; any eval row in `sft_train` or `rl_train` is a hard
-  failure, as is any `rl_train` row in the SFT mix. CAD-QA held-out rows and the
-  evaluation datasets are hard-excluded. The mechanics (quality gate,
+  failure, as is any `rl_train` row in the SFT mix. LongCAD-QA held-out rows and
+  the evaluation datasets are hard-excluded. The mechanics (quality gate,
   near-dedup, hash-exclusion, no-silent-loss) live in `system.md` §7.
 - **Licensing and provenance.** Two concerns, often conflated:
   - **AGPL-3.0** (the Fable agent training trace sets) is copyleft,
@@ -483,18 +483,18 @@ training rows (overfit). The mechanism differs by training stage:
 
 ---
 
-## 6. The CAD-QA task dataset
+## 6. The LongCAD-QA task dataset
 
-The CAD-QA task dataset (`learn_the_cadqa_task`) is the CAD-QA task itself: one
-row of an immutable CAD-QA dataset file → a prompt plus a typed `submit_*`
-answer, with hop reasoning. This doc fixes only the dataset:
+The LongCAD-QA task dataset (`learn_the_cadqa_task`) is the LongCAD-QA task
+itself: one row of an immutable LongCAD-QA dataset file → a prompt plus a typed
+`submit_*` answer, with hop reasoning. This doc fixes only the dataset:
 
-- **This is the comprehension corpus.** CAD-QA *is* the program → question
+- **This is the comprehension corpus.** LongCAD-QA *is* the program → question
   (comprehension) data; there is no large public equivalent, which is the
   dataset contribution. That is why the external `expose_cadquery_programs` sets
   are generation-only proxies, and this dataset — not they — carries the task
   signal.
-- **Producer.** The CAD-QA dataset rows come from the replacement generator
+- **Producer.** The LongCAD-QA dataset rows come from the replacement generator
   (`docs/dataset/requirements/PRD.md`); the agent training trace distillation
   from those rows is this directory's `pipeline/02-teacher-sampling.md`. The
   dataset is to be **regenerated** (the current release is superseded) — pin the
@@ -515,7 +515,7 @@ answer, with hop reasoning. This doc fixes only the dataset:
   `coverage_limited` under §3. The coverage gate is the dataset release report
   projected onto the sampling log and is **re-run after `sample + mix`**; its
   key grain is open (`pipeline/02-teacher-sampling.md` Q1).
-- **Contamination / dedup.** CAD-QA `eval` rows and `rl_train` rows are
+- **Contamination / dedup.** LongCAD-QA `eval` rows and `rl_train` rows are
   hard-excluded from the SFT mix; only `sft_train` enters (§5). Cross-dataset
   dedup stays **simple**: the mix blends **orthogonal** datasets (distinct
   distillation origins/teacher paths), so duplicates are unlikely —
@@ -532,7 +532,7 @@ answer, with hop reasoning. This doc fixes only the dataset:
 | `TrainingExample` record + Liquid `messages` set converter (owned by the system plan) | **P0** | the only custom data code we should need; cookbook-compatible |
 | Registry with pinned revisions, licenses, and dates | **P0** | reproducibility, the license audit, and the 2025+ freshness policy |
 | `mixed_dataset_general_and_easy_cadqa` data build (general tasks + low-hop `learn_the_cadqa_task`) | **P0** | feeds the first run |
-| Contamination + dedup pass against CAD-QA held-out and evaluation datasets | **P0** | held-out hygiene; a leak invalidates the thesis number |
+| Contamination + dedup pass against LongCAD-QA held-out and evaluation datasets | **P0** | held-out hygiene; a leak invalidates the thesis number |
 | General-task curation (code + math + CAD, 50–70%) | **P0** | anti-forgetting anchor (FT-D18) |
 | Adopt external-role verification environments (upstream Docker images / harnesses / shipped baseline LLM models; never a CAD kernel of ours) | **P1** | FT-D17 verification runs locally; adopt, do not build. High setup cost and a known time sink — **defer** past the cookbook + first mix, prefer verified-at-origin corpora, and stand up the minimum |
 | **`learn_the_cadqa_task` generation plan** | **P0, separate** | the thesis needs it; explicitly not in this doc |
@@ -545,7 +545,7 @@ answer, with hop reasoning. This doc fixes only the dataset:
 | `expose_cadquery_programs` text→CadQuery (`BenchCAD` code_gen, execution-verified) | **P1** | so the base is not 3D-blind; keep it out of the transfer eval |
 | `expose_cadquery_programs` image→CAD / point-cloud priming (`GenCAD-Code`, `SURPRISE3D`, PointLLM) | **P2** | not usable with a text-only base today |
 | Math/reasoning scale-up (`OpenMathReasoning`, `NuminaMath`) | **P2** | scale only if H2 holds |
-| ≥10k CAD-QA Dataset release tier | **P2** | already P2 in `../../development-plan.md` |
+| ≥10k LongCAD-QA Dataset release tier | **P2** | already P2 in `../../development-plan.md` |
 
 ---
 
@@ -569,9 +569,9 @@ answer, with hop reasoning. This doc fixes only the dataset:
 - **Order of training.** Decided by FT-D16: two SFT phases (elicit → preserve)
   with a phase-2-only fallback; the first-run mix remains the format gate
   (FT-D16 in `decisions.md`).
-- **CAD-QA task dataset ownership.** *(2026-10-10)* Dataset-row generation is
-  planned and owned in `docs/dataset/` (`../../dataset/`); agent training trace
-  distillation is this directory's `pipeline/02-teacher-sampling.md`. The
+- **LongCAD-QA task dataset ownership.** *(2026-10-10)* Dataset-row generation
+  is planned and owned in `docs/dataset/` (`../../dataset/`); agent training
+  trace distillation is this directory's `pipeline/02-teacher-sampling.md`. The
   dataset is to be **regenerated** — the current 1,445-row release is superseded
   — so pin the regenerated Dataset file revision, and make the regenerated set
   cover the previously-zero `json`/`number` Answer formats (or 02's coverage
@@ -582,7 +582,7 @@ answer, with hop reasoning. This doc fixes only the dataset:
 1. **Mix ratios.** The §3 numbers are a starting hypothesis, not a result.
 2. **Target `answer_format` coverage.** `json`/`number` teacher coverage was
    zero; the external `emit_our_tool_call_format` dataset may not contain the
-   CadQuery workplane tool. Decide whether the CAD-QA task dataset must
+   CadQuery workplane tool. Decide whether the LongCAD-QA task dataset must
    synthesize it.
 
 ---

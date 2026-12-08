@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	render_prompt_and_choices "github.com/MRiabov/CAD-QA/generator/internal/stages/04-render-prompt-and-choices"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	render_prompt_and_choices "github.com/MRiabov/LongCAD-QA/generator/internal/stages/04-render-prompt-and-choices"
 )
 
 // taskDefinitionResume reads the committed 03b parts into the row-level resume

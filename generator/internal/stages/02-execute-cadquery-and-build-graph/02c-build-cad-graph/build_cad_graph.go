@@ -15,8 +15,8 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // GraphRuleSetVersion names the completeness rule table this builder enforces.

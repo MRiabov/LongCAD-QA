@@ -66,18 +66,18 @@ cross-dataset transfer.
   a small gain under cross-dataset transfer — what [20] predicts.
 - **Contamination is a recognized problem.** A dedicated ICLR 2026 paper on
   contamination-free function-calling evaluation exists ([29]).
-- **For CAD-QA.** The task evaluation is internal and contamination-free; the
-  exposure is the external format canary, so a `tool_valid` slice drawn from
+- **For LongCAD-QA.** The task evaluation is internal and contamination-free;
+  the exposure is the external format canary, so a `tool_valid` slice drawn from
   `xLAM`/`ToolACE`/`Glaive` may be memorized — use disjoint or our own
   `submit_*` rows.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - Directly supports the plan's **SFT + LoRA default**
   (`../train-and-eval/fine-tuning/training.md`, H1) and its decision to
   **defer GRPO/RL to P2**: combining SFT and GRPO gives no consistent benefit
-  under a matched budget, which matches the recorded CAD-QA GRPO collapse and
-  refs [7]/[8].
+  under a matched budget, which matches the recorded LongCAD-QA GRPO collapse
+  and refs [7]/[8].
 - "Corpus choice matters as much as the method" validates treating the data
   pipeline as the main lever, and **mixing corpora** rather than betting on one
   format set (a Mixed training dataset).

@@ -53,14 +53,14 @@ that our deploy stack actually reproduces the public base model: compare the
 locally served base (`vLLM`/`llama.cpp`) with OpenRouter's hosted
 `liquid/lfm-2.5-2.6b:free` on a small **easy math** set — for example, 32 GSM8K
 items or a pinned basic-arithmetic slice — in `no_tools` mode, greedy decoding,
-with the identical system prompt. Do not use CAD-QA rows: this base model's
-CAD-QA accuracy is near chance, so CAD-QA has no discriminative power for a
-deploy check. The point is a **collapse check**: after serving, the model must
-still produce sane answers, not near-zero accuracy, empty output, or degenerate
-repetition. Report exact-match accuracy and the invalid/empty-output rate for
-both runtimes plus per-row agreement. Accept when local accuracy is within
-**5 percentage points** of the hosted reference and the local run shows no
-collapse (near-zero accuracy, mass invalid output, or a template/parser
+with the identical system prompt. Do not use LongCAD-QA rows: this base model's
+LongCAD-QA accuracy is near chance, so LongCAD-QA has no discriminative power
+for a deploy check. The point is a **collapse check**: after serving, the model
+must still produce sane answers, not near-zero accuracy, empty output, or
+degenerate repetition. Report exact-match accuracy and the invalid/empty-output
+rate for both runtimes plus per-row agreement. Accept when local accuracy is
+within **5 percentage points** of the hosted reference and the local run shows
+no collapse (near-zero accuracy, mass invalid output, or a template/parser
 failure). Exact token agreement is diagnostic only: the hosted provider may use
 a different runtime or quantization. Record the row IDs, dataset revision,
 endpoint, model slug, provider, and request settings in the run manifest. A
@@ -108,8 +108,8 @@ llama-server -m <merged>.gguf -c 4096 --port 8080
   `no_tools` mode, greedy; accept when local exact-match accuracy is within 5
   percentage points of the hosted reference and the local run shows no collapse
   (near-zero accuracy, mass invalid/empty output, or a template/parser failure).
-  CAD-QA rows are excluded because the base model is near chance there, which
-  would only measure noise. Token agreement is diagnostic. This is a base-deploy
-  check, not adapter parity (TA-C1 still covers vLLM vs Transformers) and not a
-  thesis number; it is local-only because it makes a network call to an external
-  provider.
+  LongCAD-QA rows are excluded because the base model is near chance there,
+  which would only measure noise. Token agreement is diagnostic. This is a
+  base-deploy check, not adapter parity (TA-C1 still covers vLLM vs
+  Transformers) and not a thesis number; it is local-only because it makes a
+  network call to an external provider.

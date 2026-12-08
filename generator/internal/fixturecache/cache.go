@@ -21,13 +21,13 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // EnvironmentVariable names the fixture cache root. "off" disables the cache,
 // a non-empty value overrides the root, and an unset variable uses the primary
 // checkout's runs/test-cache.
-const EnvironmentVariable = "CADQA_TEST_CACHE"
+const EnvironmentVariable = "LONGCADQA_TEST_CACHE"
 
 const (
 	entrySchema      = "cadqa-fixture-cache-v1"

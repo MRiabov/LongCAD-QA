@@ -1,7 +1,7 @@
 # Prompt content
 
 **Status:** draft, 2026-10-21. This document defines what the LLM model sees in
-a CAD-QA prompt. It does not define how the prompt is rendered.
+a LongCAD-QA prompt. It does not define how the prompt is rendered.
 
 This document owns the prompt surface. The task dimensions it renders are
 defined in [`task-structure.md`](task-structure.md); the graph values it words

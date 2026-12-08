@@ -17,7 +17,7 @@
 
 % Title page
 \begin{document}
-\title{\bf{CAD-QA: A Benchmark Verifying Geometry Reasoning over Complex Procedural CAD Programs}}%
+\title{\bf{LongCAD-QA: A Benchmark Verifying Geometry Reasoning over Complex Procedural CAD Programs}}%
 %%%%
 \author{Maksym Riabov \\ 25194372 \\ Research in Computing \\ National College of Ireland}%
 %%% PLEASE UNDERLINE your surname as it appears in Moodle
@@ -112,7 +112,7 @@ CADTestBench (Mallis et al., 2026) can be notably close to ours --- it verifies 
 
 As such, we survey the field and find that existing benchmarks evaluate models' reconstruction abilities, simple comprehension or question answering, but rarely dig deeper on the mathematical capabilities of models or deriving complex relationships between CAD parts in code. Nor they evaluate - or provide means to measure the shortest required reasoning for solving the problem. The problems are also relatively ``clean'' - one-step tasks that don't require discerning real-world noise or larger problems. These are three problems that we aim to improve on.
 
-Table~\ref{tab:related} compares CAD-QA with the closest prior work. The differentiators are reasoning depth (up to ten hops), a code-only setting, exact verifiable answers, and a hop-labelled curriculum.
+Table~\ref{tab:related} compares LongCAD-QA with the closest prior work. The differentiators are reasoning depth (up to ten hops), a code-only setting, exact verifiable answers, and a hop-labelled curriculum.
 
 \begin{table}[h]
 \centering
@@ -136,7 +136,7 @@ DesignQA (Doris et al., 2025) & engineering-doc VQA & document $\to$ short answe
 SiT-Bench (Guo et al., 2026) & spatial intelligence & scene text $\to$ answer & accuracy & --- & no \\
 Real-3DQA (Ma et al., 2026) & 3D spatial relations & scene text $\to$ answer & accuracy & --- & no \\
 BenchCAD (Zhang et al., 2026) & generation, edit, numeric QA & image / CadQuery code $\to$ program / number & IoU, ratio accuracy & 1--2 & no \\
-\textbf{CAD-QA (ours)} & code-only geometry reasoning & CadQuery code $\to$ structured answer & exact match & \textbf{1--10} & hop curriculum + critical path \\
+\textbf{LongCAD-QA (ours)} & code-only geometry reasoning & CadQuery code $\to$ structured answer & exact match & \textbf{1--10} & hop curriculum + critical path \\
 \hline
 \end{tabular}
 \end{table}

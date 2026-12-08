@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 func renderOneClue(t *testing.T, dataset iocontracts.PromptNamespace, category iocontracts.TargetCategory, clue iocontracts.TaskClue) string {

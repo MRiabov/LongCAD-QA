@@ -1,5 +1,5 @@
 {
-  "eyebrow": "CAD-QA \u00b7 task example",
+  "eyebrow": "LongCAD-QA \u00b7 task example",
   "question": "What is the length of the target edge?",
   "answer_label": "Answer",
   "answer": "12.57 mm",

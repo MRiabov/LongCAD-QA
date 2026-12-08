@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from cadqa_dataset_generator.canonicalization import round_double
+from longcadqa_dataset_generator.canonicalization import round_double
 
 # Kernel operation that produces the number: the area of each fused face is read
 # through this OCP call.

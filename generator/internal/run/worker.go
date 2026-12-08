@@ -4,11 +4,11 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // pythonWorker returns a worker configured for the repository layout. An
-// explicit CADQA_PYTHON wins; otherwise the project virtual environment is used
+// explicit LONGCADQA_PYTHON wins; otherwise the project virtual environment is used
 // when it exists, and the generator Python package is put on PYTHONPATH.
 func (e *environment) pythonWorker(pipelineStage string) *shared.PythonWorker {
 	worker := shared.NewPythonWorker(pipelineStage)
@@ -22,7 +22,7 @@ func (e *environment) pythonWorker(pipelineStage string) *shared.PythonWorker {
 	if os.Getenv("PYTHONPATH") == "" {
 		worker.Env = append(worker.Env, "PYTHONPATH="+filepath.Join(root, "generator", "python"))
 	}
-	if os.Getenv("CADQA_PYTHON") == "" {
+	if os.Getenv("LONGCADQA_PYTHON") == "" {
 		candidate := filepath.Join(root, ".venv", "bin", "python")
 		if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
 			worker.Python = candidate

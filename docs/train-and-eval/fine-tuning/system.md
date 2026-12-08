@@ -35,7 +35,7 @@ to say why:
     the supervised LLM model has already mastered, and only gains where the
     reward is reachable by sampling** (ref [20]). Degenerate rollout groups
     (all-correct or all-wrong) carry zero advantage, so the gradient is zero —
-    this is the CAD-QA collapse.
+    this is the LongCAD-QA collapse.
   - SFT→RL can fail completely when the expert traces are too hard for the small
     LLM model, or when the SFT initialization has exponentially sparse rewards
     (BREAD, ref [26]).
@@ -52,13 +52,13 @@ sandboxes**. The system below is the single-GPU analogue.
 **Scaling thesis (2025–2026).** Capability gains increasingly come from
 **environmental scaling** — RL against rich, verifiable interactive environments
 — rather than from more SFT data ([30][31]). The scaling asset is therefore the
-**CAD-QA task environment + scorer** (a task generator, the single exact-match
-reward, and the `run_code`/kernel tool interface), not the SFT corpus. SFT's job
-is narrow: get the small LLM model to emit our `submit_*` format and produce
-*some* successful rollouts — a **readiness check, not an accuracy target**
-([32]); over-doing SFT ossifies the policy and collapses the exploration RL
-needs. External general data is support (a tool-schema cold-start and
-general-task diversity), not the lever.
+**LongCAD-QA task environment + scorer** (a task generator, the single
+exact-match reward, and the `run_code`/kernel tool interface), not the SFT
+corpus. SFT's job is narrow: get the small LLM model to emit our `submit_*`
+format and produce *some* successful rollouts — a
+**readiness check, not an accuracy target** ([32]); over-doing SFT ossifies the
+policy and collapses the exploration RL needs. External general data is support
+(a tool-schema cold-start and general-task diversity), not the lever.
 
 ---
 
@@ -142,7 +142,7 @@ optional.
 (drop all-pass/all-fail groups, ref [23]), RL-eligible pass-rate scheduling
 (refs [21][22]), and a composite reward (§4). Run rollouts in a sandbox (§5).
 Never run RL on a tier with no partial signal. RL runs on the
-**single CAD-QA task environment**, on the **`rl_train` pool**, using the
+**single LongCAD-QA task environment**, on the **`rl_train` pool**, using the
 **same tool-call harness as evaluation** (`../evaluation/decisions.md` D-E9) —
 blending multiple datasets is an SFT concern (`data.md` §4); multi-task RL is
 P2.
@@ -179,8 +179,8 @@ training dataset (`data.md` §4):
    ⅓ text2CAD + edits) and carries a **simple slice of our own tasks** (e.g. hop
    1 and hop 2, the lowest tiers, `learn_the_cadqa_task`) as a safety
    net.
-2. **Phase 2 — the CAD-QA task (new domain) + preserve.** CAD is very likely new
-   to the base LLM model, and our CAD-QA dataset certainly is. Phase 2
+2. **Phase 2 — the LongCAD-QA task (new domain) + preserve.** CAD is very likely
+   new to the base LLM model, and our LongCAD-QA dataset certainly is. Phase 2
    fine-tunes on `learn_the_cadqa_task` at scale — the remaining release hops
    (`{3..10}`; 6–10 are added only after the 6–10 release gate and through the
    §4.1 advancement gate) — alongside the general mix, with
@@ -295,8 +295,8 @@ Q4).
 `messages` schema the cookbook and `liquid-finetune` validate (the architecture
 doc owns that contract). `messages` is a **schema, not a container** (Parquet
 preferred / JSONL fallback; `../training.md` §4). `TrainingExample` is the typed
-CAD-QA-side record; a small **converter** turns it into the cookbook format. Do
-not grow this schema or the converter beyond what the mix and the evaluation
+LongCAD-QA-side record; a small **converter** turns it into the cookbook format.
+Do not grow this schema or the converter beyond what the mix and the evaluation
 datasets need.
 
 | Field | Notes |

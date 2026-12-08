@@ -24,20 +24,20 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import yaml
 
-from cadqa_dataset_generator import s02b_execute_cadquery as stage
-from cadqa_dataset_generator.canonicalization import (
+from longcadqa_dataset_generator import s02b_execute_cadquery as stage
+from longcadqa_dataset_generator.canonicalization import (
     canonical_json,
     round_double,
     sha256_canonical,
 )
-from cadqa_dataset_generator.contracts import S02bExecuteCadqueryRequest
-from cadqa_dataset_generator.s02b_pair_distances import capture_pair_distances
-from cadqa_dataset_generator.s02b_point_probes import (
+from longcadqa_dataset_generator.contracts import S02bExecuteCadqueryRequest
+from longcadqa_dataset_generator.s02b_pair_distances import capture_pair_distances
+from longcadqa_dataset_generator.s02b_point_probes import (
     bindable_state_ids,
     capture_point_probes,
 )
-from cadqa_dataset_generator.s02b_regions import capture_region
-from cadqa_dataset_generator.schemas import RUNTIME_TABLES
+from longcadqa_dataset_generator.s02b_regions import capture_region
+from longcadqa_dataset_generator.schemas import RUNTIME_TABLES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCOPE_CONSTANTS_PATH = PROJECT_ROOT / "generator" / "config" / "scope-constants.yaml"

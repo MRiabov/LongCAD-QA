@@ -1,9 +1,9 @@
-# CAD-QA documentation
+# LongCAD-QA documentation
 
 **Status:** active, 2026-12-05. The 2026-10 restructure is complete; superseded
 docs live under `_archive/` and are not specifications.
 
-This directory is the canonical documentation for CAD-QA: a benchmark for
+This directory is the canonical documentation for LongCAD-QA: a benchmark for
 reasoning over procedural CAD programs (CadQuery). The dataset release is the
 current deliverable; LLM fine-tuning is deferred to a later phase.
 

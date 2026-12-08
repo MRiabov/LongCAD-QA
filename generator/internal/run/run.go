@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	build_cad_graph "github.com/MRiabov/CAD-QA/generator/internal/stages/02-execute-cadquery-and-build-graph/02c-build-cad-graph"
-	construct_task_definitions "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03b-construct-task-definitions"
-	render_prompt_and_choices "github.com/MRiabov/CAD-QA/generator/internal/stages/04-render-prompt-and-choices"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	build_cad_graph "github.com/MRiabov/LongCAD-QA/generator/internal/stages/02-execute-cadquery-and-build-graph/02c-build-cad-graph"
+	construct_task_definitions "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03b-construct-task-definitions"
+	render_prompt_and_choices "github.com/MRiabov/LongCAD-QA/generator/internal/stages/04-render-prompt-and-choices"
 )
 
 // ErrNotImplemented marks a pipeline stage whose thin body has not landed yet.
@@ -396,7 +396,7 @@ func sortStrings(values []string) {
 }
 
 func detectPythonVersion() string {
-	python := os.Getenv("CADQA_PYTHON")
+	python := os.Getenv("LONGCADQA_PYTHON")
 	if python == "" {
 		python = "python3"
 	}

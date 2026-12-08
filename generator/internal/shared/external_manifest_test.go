@@ -3,7 +3,7 @@ package shared
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // TestExternalDatasetManifestSHA256IgnoresCreatedAt pins

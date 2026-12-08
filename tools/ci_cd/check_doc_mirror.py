@@ -37,7 +37,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
-logger = logging.getLogger("cadqa.check_doc_mirror")
+logger = logging.getLogger("longcadqa.check_doc_mirror")
 
 REPO = Path(__file__).resolve().parents[2]
 PIPELINE = Path("docs/dataset/implementation/pipeline")

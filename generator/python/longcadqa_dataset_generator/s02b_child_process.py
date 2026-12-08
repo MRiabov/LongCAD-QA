@@ -22,12 +22,12 @@ from typing import Any
 
 import pyarrow.parquet as pq
 
-from cadqa_dataset_generator.contracts import (
+from longcadqa_dataset_generator.contracts import (
     S02bExecuteCadqueryRequest,
     S02bExecuteCadqueryResult,
 )
-from cadqa_dataset_generator.parquet_writer import replace_directory, sync_directory
-from cadqa_dataset_generator.schemas import RUNTIME_TABLES
+from longcadqa_dataset_generator.parquet_writer import replace_directory, sync_directory
+from longcadqa_dataset_generator.schemas import RUNTIME_TABLES
 
 # Fixed startup bound outside the execution budget: a forked child signals ready
 # in milliseconds unless the process is unhealthy.

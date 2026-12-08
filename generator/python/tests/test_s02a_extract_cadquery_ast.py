@@ -17,17 +17,17 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from cadqa_dataset_generator.canonicalization import (
+from longcadqa_dataset_generator.canonicalization import (
     canonical_json,
     sha256_canonical,
 )
-from cadqa_dataset_generator.contracts import S02aExtractCadqueryAstRequest
-from cadqa_dataset_generator.s02a_extract_cadquery_ast import (
+from longcadqa_dataset_generator.contracts import S02aExtractCadqueryAstRequest
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast import (
     AstRejection,
     Extractor,
     run,
 )
-from cadqa_dataset_generator.schemas import AST_TABLES, NORMALIZED_PROGRAM
+from longcadqa_dataset_generator.schemas import AST_TABLES, NORMALIZED_PROGRAM
 
 GOLDEN = (
     Path(__file__).parents[3]

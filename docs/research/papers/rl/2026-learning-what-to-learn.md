@@ -28,10 +28,10 @@ reasoning benchmarks.
   reasoning data for the next SFT Training stage ("Critique Fine-Tuning").
 - Consistently improves over representative SFT, distillation, and RL baselines.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Gives a concrete rule for the `0→1→2→3→5` curriculum: SFT on hops the LLM model
-cannot yet solve, RL on hops it partially solves. Also explains why CAD-QA's
+cannot yet solve, RL on hops it partially solves. Also explains why LongCAD-QA's
 GRPO collapsed at hop 2 if the policy had no partial signal there, and motivates
 persisting rejected/all-zero rows instead of discarding them.
 

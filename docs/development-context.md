@@ -20,7 +20,7 @@ dataset tree.
 
 ## Repo identity
 
-- Remote: `https://github.com/MRiabov/CAD-QA.git`.
+- Remote: `https://github.com/MRiabov/LongCAD-QA.git`.
 - As of 2026-10-07: primary checkout this repo, branch `main`, commit
   `512a514` (2026-08-09); local `main` was ahead of `origin/main` (`e89838d`,
   2026-08-08) with the Aug 8–9 fine-tuning work committed but not pushed. The
@@ -42,9 +42,9 @@ dataset tree.
 **Status:** first-hand, `[own, unbacked]`, recorded 2026-10-09. Motivation, not
 evidence.
 
-CAD-QA grew out of **EngineerBench** (`github.com/MRiabov/EngineerBench`), an
-earlier construction benchmark. While building it (roughly 2026-H1, 6–8 months
-before 2026-10), proprietary LLM models consistently failed to:
+LongCAD-QA grew out of **EngineerBench** (`github.com/MRiabov/EngineerBench`),
+an earlier construction benchmark. While building it (roughly 2026-H1, 6–8
+months before 2026-10), proprietary LLM models consistently failed to:
 
 - make proper shapes;
 - use anything beyond boxes;
@@ -60,8 +60,8 @@ from tracked artifacts, and they are **stale**: the frontier moved from about
 estimate does not describe today's LLM models. Use them as history, not as a
 result.
 
-**Why CAD-QA.** EngineerBench could not separate "the LLM model reasoned
-incorrectly" from "the LLM model failed to execute", so CAD-QA removes
+**Why LongCAD-QA.** EngineerBench could not separate "the LLM model reasoned
+incorrectly" from "the LLM model failed to execute", so LongCAD-QA removes
 construction from the loop: it is no-kernel and code-comprehension. The long-run
 aim is that training comprehension
 **improves generation and prevents invalid or overlapping geometry** — the
@@ -125,11 +125,11 @@ because this is a recurring failure mode, not a one-off.
   ([FT-D4](train-and-eval/fine-tuning/decisions.md#ft-d4--one-typed-submit-tool-per-answer-format)).
 - **`boolean` is declared but unrouted.** `boolean` is listed as an Answer
   format in `glossary.md` but has no entry in the typed tool contract, so a
-  boolean CAD-QA dataset row would fail at load or eval
+  boolean LongCAD-QA dataset row would fail at load or eval
   ([open question](train-and-eval/fine-tuning/pipeline/01-rows-loader.md#open-questions)).
 
 **Lesson.** The answer-submission format is a property of the base LLM model,
-not of CAD-QA. It must be re-derived for each base LLM model and cannot be
+not of LongCAD-QA. It must be re-derived for each base LLM model and cannot be
 assumed to transfer. For LFM2.5 the native tokens are `<|tool_call_start|>` /
 `<|tool_call_end|>` with **Pythonic** calls by default (JSON only when the
 system prompt asks), so the gemma `<|tool_call>` rendering does not carry over

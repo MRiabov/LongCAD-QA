@@ -235,8 +235,8 @@ the same derivation over a pool run. The pre-release derivation check skips when
 the run directory is absent, because run state is repository-external:
 
 ```bash
-CADQA_W3C_RUN_DIR=runs/manual_verification/p0-dev-pass-2026-11-30/runs/run0002 \
-CADQA_W3C_ABSENCE_OUT=runs/manual_verification/p0-w3c-absence/absence-w10 \
+LONGCADQA_W3C_RUN_DIR=runs/manual_verification/p0-dev-pass-2026-11-30/runs/run0002 \
+LONGCADQA_W3C_ABSENCE_OUT=runs/manual_verification/p0-w3c-absence/absence-w10 \
   (cd generator && go test -count=1 \
     ./internal/stages/05-validate-and-export-release/ \
     -run TestAbsenceLedgerOverPoolRun)
@@ -248,9 +248,9 @@ contract fixes: one program row per failure record, a reason on every program
 row, every declared must-extract cell realized, one blocker per `extractor_gap`
 row, and a blocked ledger exactly when an `extractor_gap` row exists. The
 failure distribution is not pinned because it belongs to the pool run, not to
-the code. With `CADQA_W3C_ABSENCE_OUT` set it writes `absence-ledger.parquet`,
-which is the file the dataset browser reads. The 2026-11-30 derivation produces
-284 program rows and 19 `extractor_gap` blockers.
+the code. With `LONGCADQA_W3C_ABSENCE_OUT` set it writes
+`absence-ledger.parquet`, which is the file the dataset browser reads. The
+2026-11-30 derivation produces 284 program rows and 19 `extractor_gap` blockers.
 
 The derivation's unit tests are `TestAbsenceLedgerRecordsEveryRejectedProgram`,
 `TestAbsenceLedgerBlocksAnExtractorGap`,
@@ -290,7 +290,7 @@ The production policy also runs over a real release without the `full` export
 gate, so the W6b checks are exercised before the review gate lands:
 
 ```bash
-CADQA_W6B_RUN_DIR=runs/manual_verification/p0-dev-pass-2026-11-30/runs/run0002 \
+LONGCADQA_W6B_RUN_DIR=runs/manual_verification/p0-dev-pass-2026-11-30/runs/run0002 \
   (cd generator && go test -count=1 \
     ./internal/stages/05-validate-and-export-release/ \
     -run TestReleaseChecksOverPoolRun -v)

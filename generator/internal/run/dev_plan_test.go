@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // devPlanFixture builds one environment with count dev entries, each recording

@@ -18,23 +18,23 @@ from typing import Any
 
 import pyarrow.parquet as pq
 
-from cadqa_dataset_generator.canonicalization import (
+from longcadqa_dataset_generator.canonicalization import (
     canonical_json,
     sha256_bytes,
     sha256_text,
     shard_for,
 )
-from cadqa_dataset_generator.contracts import (
+from longcadqa_dataset_generator.contracts import (
     S01dNormalizeProgramsRequest,
     S01dNormalizeProgramsResult,
 )
-from cadqa_dataset_generator.flush import FlushTracker
-from cadqa_dataset_generator.parquet_writer import (
+from longcadqa_dataset_generator.flush import FlushTracker
+from longcadqa_dataset_generator.parquet_writer import (
     PartWriter,
     table_from_rows,
     write_parquet_atomic,
 )
-from cadqa_dataset_generator.schemas import FAILURE_RECORD, NORMALIZED_PROGRAM
+from longcadqa_dataset_generator.schemas import FAILURE_RECORD, NORMALIZED_PROGRAM
 
 PIPELINE_STAGE = "01d_normalize_programs"
 NORMALIZATION_VERSION = "cadqa-normalize-v1"

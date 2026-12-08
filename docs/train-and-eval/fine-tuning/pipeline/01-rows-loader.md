@@ -2,18 +2,18 @@
 
 ## Purpose
 
-Turn the **CAD-QA dataset file** (`rows.parquet`) into
-**decoded CAD-QA dataset rows** consumed by teacher sampling, preparation, and
-evaluation.
+Turn the **LongCAD-QA dataset file** (`rows.parquet`) into
+**decoded LongCAD-QA dataset rows** consumed by teacher sampling, preparation,
+and evaluation.
 
 ## Inputs / outputs
 
-- **In:** the **CAD-QA dataset file** — `rows.parquet` from `dataset_generation`
-  (the immutable benchmark rows; see
+- **In:** the **LongCAD-QA dataset file** — `rows.parquet` from
+  `dataset_generation` (the immutable benchmark rows; see
   [00-overview.md](00-overview.md#datasets-in-play)). The External datasets and
   the Mixed training dataset enter later, at 03.
-- **Out:** decoded CAD-QA dataset rows — `row_id`, `prompt`, `answer_format`,
-  `gold_answer` (decoded), `reasoning_hop_count` (the
+- **Out:** decoded LongCAD-QA dataset rows — `row_id`, `prompt`,
+  `answer_format`, `gold_answer` (decoded), `reasoning_hop_count` (the
   `DatasetRow.logical_hop_count` column, under the glossary term),
   `geometry_hop_count`, `difficulty_bucket`, `relation_families`,
   `measurement_scopes`, `split`, and `pool` (`sft_train` / `rl_train` / `eval`,

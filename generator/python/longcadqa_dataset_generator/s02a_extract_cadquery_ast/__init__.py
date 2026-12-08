@@ -8,7 +8,7 @@ extractor lives in :mod:`extract` and the closed allowlist table in
 
 from __future__ import annotations
 
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.extract import (
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.extract import (
     AST_SCHEMA_VERSION,
     PIPELINE_STAGE,
     AstRejection,
@@ -16,8 +16,8 @@ from cadqa_dataset_generator.s02a_extract_cadquery_ast.extract import (
     ProgramAst,
     failure_record,
 )
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.shard import run
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.signatures import (
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.shard import run
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.signatures import (
     Binding,
     BindingKind,
     Signature,

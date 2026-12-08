@@ -64,10 +64,10 @@ The witness tiers are `TestSupportTableOverCoverageFixtures` and
 graph at the tier's scope and compare the derivation with the table. The tier
 still derives and compares on every run; it restores the derivation from the
 fixture cache only when the derivation key is unchanged, and
-`CADQA_TEST_CACHE=off` forces the cold derivation the CI control job runs. The
-P1 tier is opt-in because deriving ten steps over the P1 fixture set is slower
-than the default Go test timeout: set `CADQA_P1_SUPPORT_TIER=1` to run it.
-Regenerate the P1 table with `CADQA_SUPPORT_TABLE_P1_OUT`.
+`LONGCADQA_TEST_CACHE=off` forces the cold derivation the CI control job runs.
+The P1 tier is opt-in because deriving ten steps over the P1 fixture set is
+slower than the default Go test timeout: set `LONGCADQA_P1_SUPPORT_TIER=1` to
+run it. Regenerate the P1 table with `LONGCADQA_SUPPORT_TABLE_P1_OUT`.
 
 The P1 fixture set includes witnesses for the cells current P1 rollouts actually
 produce, not only the five extraction-capability fixtures. It covers

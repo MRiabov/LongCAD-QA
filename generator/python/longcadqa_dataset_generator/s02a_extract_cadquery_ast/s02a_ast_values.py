@@ -12,7 +12,7 @@ import ast
 from collections.abc import Callable
 from typing import Any, NoReturn
 
-from cadqa_dataset_generator.s02a_extract_cadquery_ast.signatures import (
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast.signatures import (
     MODULE_ALIAS,
     Signature,
 )

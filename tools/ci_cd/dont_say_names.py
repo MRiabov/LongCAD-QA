@@ -24,7 +24,7 @@ from typing import override
 
 from pydantic import BaseModel, ConfigDict, Field
 
-logger = logging.getLogger("cadqa.dont_say_names")
+logger = logging.getLogger("longcadqa.dont_say_names")
 
 REPO = Path(__file__).resolve().parents[2]
 GO_HELPER = REPO / "tools" / "dont-say-go"
@@ -33,8 +33,8 @@ GO_HELPER = REPO / "tools" / "dont-say-go"
 # kebab-case, and CONSTANT_CASE all become their lowercase segments.
 IDENTIFIER_SEGMENT = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
 
-# JSON Schema keys whose values are names CAD-QA owns. Every other key is
-# schema vocabulary, not a CAD-QA name.
+# JSON Schema keys whose values are names LongCAD-QA owns. Every other key is
+# schema vocabulary, not a LongCAD-QA name.
 JSON_NAME_MAPS = (
     "$defs",
     "definitions",
@@ -302,8 +302,8 @@ def comment_text(value: str) -> str:
 def json_declarations(path: Path, text: str) -> list[Declaration]:
     """The names a JSON document declares: property, definition, enum, const.
 
-    Schema vocabulary is not a CAD-QA name, so only the values of the keys that
-    name something CAD-QA owns are checked.
+    Schema vocabulary is not a LongCAD-QA name, so only the values of the keys that
+    name something LongCAD-QA owns are checked.
     """
 
     try:

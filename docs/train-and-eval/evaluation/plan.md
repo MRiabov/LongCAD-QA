@@ -45,12 +45,12 @@ Difficulty tiers. Each is run at four points in the training pipeline:
 and **final** (after the last phase, the complete immutable thesis number). All
 are hard-excluded from training (§6).
 
-Run an LLM model over CAD-QA dataset rows and score **exact structured answers**
-under a switchable compute mode; the primary mode gives no access to CadQuery.
-The evaluation harness is the whole chain: LLM model → chat template → tool
-declarations → generation loop → tool execution → tool-call parser → scorer.
-Training and evaluation differ only in what they do with the output: training
-adds a gradient update; evaluation does not.
+Run an LLM model over LongCAD-QA dataset rows and score
+**exact structured answers** under a switchable compute mode; the primary mode
+gives no access to CadQuery. The evaluation harness is the whole chain: LLM
+model → chat template → tool declarations → generation loop → tool execution →
+tool-call parser → scorer. Training and evaluation differ only in what they do
+with the output: training adds a gradient update; evaluation does not.
 
 **Tools are shared with training.** The `submit_*` tools, the `run_code` compute
 tool, the `[answer contract]` suffix, and the Answer format → tool mapping are
@@ -62,7 +62,7 @@ agent training trace and trains by imitation; RL would score as a reward).
 **Two execution environments (D-E2).** The local harness speaks the native
 tool-call protocol and grades with `tool_calls.py::tool_call_matches`; Harbor
 runs an external coding agent that writes `/app/answer.json|txt` and grades with
-`grading/grade.py::grade_public_private`. They share the CAD-QA dataset row
+`grading/grade.py::grade_public_private`. They share the LongCAD-QA dataset row
 contract and the exact-answer principle but
 **do not share a grader implementation** — a recorded defect (see §4).
 **Harbor is deferred to P2** (D-E9): training and evaluation share the local
@@ -200,10 +200,10 @@ are the end):
 |---|---|---|---|
 | Base | none | floor; pretraining-contamination proxy | P0 (inference) |
 | Format-only | `emit_our_tool_call_format` + the general tasks | H1 format compliance; H2 bundle control | P1 |
-| Answer-only | `answer_sft_rows` export (CAD-QA answers, no reasoning) + the same general mix | H2a control | P0 |
-| CAD-QA reasoning | release-hop tiers of `learn_the_cadqa_task` + the same general mix | H2a treatment | P0 |
+| Answer-only | `answer_sft_rows` export (LongCAD-QA answers, no reasoning) + the same general mix | H2a control | P0 |
+| LongCAD-QA reasoning | release-hop tiers of `learn_the_cadqa_task` + the same general mix | H2a treatment | P0 |
 | Full primary (optional) | the full Mixed training dataset | external reasoning support / H2b bundle | P3 |
-| General-only (H4 counter-arm) | the full general mix **without** `learn_the_cadqa_task` | isolates CAD-QA supervision from general capability (H4) | P1 |
+| General-only (H4 counter-arm) | the full general mix **without** `learn_the_cadqa_task` | isolates LongCAD-QA supervision from general capability (H4) | P1 |
 
 H2a holds the general mix, task prompt set, and loss-bearing token budget fixed;
 only the target content changes. H2b (external reasoning) and the full factorial
@@ -218,11 +218,11 @@ for the thesis.
   `[to measure]`, and admitted traces; freeze the tier before confirmation. A
   fresh, family-disjoint **confirmation batch** supplies the thesis number.
   These values are filled after the pilot, not before.
-- **Primary result (P0, H2a).** CAD-QA reasoning > **Answer-only** on the chosen
-  CAD-QA hard tier, reported with a paired CI. Also report the differences vs
-  Base and vs Format-only (the latter is a **bundle**, not a reasoning
-  isolation). This is the instrument result; it is not conditioned on external
-  transfer.
+- **Primary result (P0, H2a).** LongCAD-QA reasoning > **Answer-only** on the
+  chosen LongCAD-QA hard tier, reported with a paired CI. Also report the
+  differences vs Base and vs Format-only (the latter is a **bundle**, not a
+  reasoning isolation). This is the instrument result; it is not conditioned on
+  external transfer.
 - **Transfer result (P1, H3).** The same tuned arm improves on BenchCAD
   `qa_code` (official split) relative to **Answer-only**, reported in percentage
   points with a paired CI; Base and Format-only (bundle) are secondary;
@@ -232,21 +232,21 @@ for the thesis.
   tuned model surpasses its teacher (`deepseek-v4.1-flash`; name any additional
   teacher models explicitly). Exploratory, with a CI — not a pre-registered
   gate.
-- **H4 (means → end).** Test whether the CAD-QA pass rate tracks external
+- **H4 (means → end).** Test whether the LongCAD-QA pass rate tracks external
   transfer: a dose-response swept over `learn_the_cadqa_task` volume (0.5k→10k)
-  or over checkpoints, measuring the CAD-QA pass rate and the external score at
-  each point. Controls: fixed recipe and **matched compute**; the
+  or over checkpoints, measuring the LongCAD-QA pass rate and the external score
+  at each point. Controls: fixed recipe and **matched compute**; the
   `preserve_general_math_and_code_reasoning` evaluation dataset as a covariate
-  (transfer is claimed only if the external score tracks the CAD-QA pass rate
-  *at equal general capability*); and a **general-only counter-arm** (the same
-  mix without `learn_the_cadqa_task`). RL, where used, is the means to extend
-  the sweep to harder tiers (`../fine-tuning/system.md` §3).
+  (transfer is claimed only if the external score tracks the LongCAD-QA pass
+  rate *at equal general capability*); and a **general-only counter-arm** (the
+  same mix without `learn_the_cadqa_task`). RL, where used, is the means to
+  extend the sweep to harder tiers (`../fine-tuning/system.md` §3).
 - **Preconditions (pre-registered):** reachability pilot per target (the base
   LLM model must be low-but-nonzero; a zero floor yields no signal, a high floor
   means saturated); format-adaptation control (BenchCAD wants a JSON array of
   numbers — report invalid-output rate); contamination audit (exclude every
-  external benchmark's families from every training arm; dedup CAD-QA programs
-  against them).
+  external benchmark's families from every training arm; dedup LongCAD-QA
+  programs against them).
 - **Peer-review stake (P1 transfer).** Without a measured gain on a credible
   external benchmark the dataset-usefulness claim rests on an internal split and
   does not withstand review. A null transfer is reported as a finding
@@ -260,8 +260,8 @@ that freeze. The frozen block names: endpoint, arms, dataset/split revision
 hashes, tier, `n`, seeds, computed MDE, alpha/multiplicity, stopping rule, and
 the code/config commit.
 
-- **Primary H2a (P0).** CAD-QA reasoning vs **Answer-only** on the
-  pre-registered CAD-QA tier, paired by row, holding the general mix, task
+- **Primary H2a (P0).** LongCAD-QA reasoning vs **Answer-only** on the
+  pre-registered LongCAD-QA tier, paired by row, holding the general mix, task
   prompt set, and loss-bearing token budget fixed. At freeze, choose the largest
   release tier with `n >= 500`; if the hard tier is smaller, pool the top two
   tiers and name that pooled tier in the pre-registration. No best-slice or
@@ -277,13 +277,13 @@ the code/config commit.
   generate more `eval` rows **before** the freeze or pre-register the pooled
   tier and the recomputed MDE. Never move `sft_train`/`rl_train` rows into
   `eval` after seeing results.
-- **Secondary H2.** CAD-QA reasoning vs Base and vs **Format-only** (the task +
-  format + reasoning **bundle**, not a reasoning isolation), same tier. Holm
-  within the three H2 comparisons (`alpha = 0.05` two-sided family-wise).
+- **Secondary H2.** LongCAD-QA reasoning vs Base and vs **Format-only** (the
+  task + format + reasoning **bundle**, not a reasoning isolation), same tier.
+  Holm within the three H2 comparisons (`alpha = 0.05` two-sided family-wise).
 - **H2b (P3, optional).** Reasoning + external reasoning vs Reasoning, same task
   rows and token budget; run only if H2a holds and budget remains. Not required
   for the thesis and not part of the confirmatory family.
-- **Primary H3 (P1).** CAD-QA reasoning vs **Answer-only** on BenchCAD
+- **Primary H3 (P1).** LongCAD-QA reasoning vs **Answer-only** on BenchCAD
   `qa_code`, official split, paired by `qa_id`; metric is the official symmetric
   ratio accuracy. Report the mean paired difference in percentage points with a
   95% paired CI.
@@ -297,12 +297,12 @@ the code/config commit.
 
 **Tests and estimation.**
 
-- Binary CAD-QA outcomes: **McNemar exact** two-sided test on discordant rows,
-  plus a paired bootstrap (10,000 resamples over rows) 95% CI for the risk
+- Binary LongCAD-QA outcomes: **McNemar exact** two-sided test on discordant
+  rows, plus a paired bootstrap (10,000 resamples over rows) 95% CI for the risk
   difference.
 - BenchCAD ratio accuracy: paired bootstrap over `qa_id` for the mean
   difference; report a paired permutation p-value as a robustness check.
-- Chance-corrected CAD-QA rate: cluster bootstrap over rows; report raw and
+- Chance-corrected LongCAD-QA rate: cluster bootstrap over rows; report raw and
   corrected rates, never only the corrected one.
 - Invalid output is a **failure**, not an exclusion; report the invalid-output
   rate per arm.
@@ -318,8 +318,8 @@ sign in at least 2 of 3 seeds. Do not hide a sign flip behind an average.
 
 | n | unpaired MDE | paired MDE, 20% discordance | paired MDE, 30% discordance |
 |---|---|---|---|
-| 708 (CAD-QA test) | 7.5 pp | 4.7 pp | 5.8 pp |
-| 1,159 (CAD-QA validation) | 5.8 pp | 3.7 pp | 4.5 pp |
+| 708 (LongCAD-QA test) | 7.5 pp | 4.7 pp | 5.8 pp |
+| 1,159 (LongCAD-QA validation) | 5.8 pp | 3.7 pp | 4.5 pp |
 | 2,400 (BenchCAD QA) | 4.0 pp | 2.6 pp | 3.1 pp |
 
 The 708/1,159 rows are an illustrative older candidate, **not** the 70/15/15
@@ -398,14 +398,14 @@ re-exported revision before the primary run; the old 54/205 split is stale.
 
 | Evaluation dataset | Training role mirrored | Serves |
 |---|---|---|
-| CAD-QA held-out (`eval` pool) | `learn_the_cadqa_task` | H2; the thesis number |
+| LongCAD-QA held-out (`eval` pool) | `learn_the_cadqa_task` | H2; the thesis number |
 | Tool-format held-out | `emit_our_tool_call_format` | H1 format compliance |
 | General math + code | `preserve_general_math_and_code_reasoning` | specialization-tradeoff monitor; H4 covariate |
 | External transfer | — (external) | H3, H4 |
 
 Regression monitor: if the `preserve_general_math_and_code_reasoning` accuracy
 drops by more than a pre-registered review threshold (suggest ≤2 points) while
-the CAD-QA held-out accuracy rises, report the run as a
+the LongCAD-QA held-out accuracy rises, report the run as a
 **specialization tradeoff** (with the paired CI) — it is a monitoring signal,
 not a failed run or a non-inferiority gate. Instruction-following forgetting, if
 measured, is a separate general-task diagnostic.
@@ -462,7 +462,7 @@ consumes their results rather than repeating the plan.
 | Public/private leak audit | **P0** | a leak invalidates the benchmark |
 | External transfer harness on BenchCAD `qa_code` (primary) and `edit_code` (secondary) | **P1** | the evidence that the dataset is useful beyond its own split; transfer gate for H3 |
 | Reachability pilot + family-disjoint BenchCAD subset | **P0** | a target the base LLM model cannot attempt yields no transfer signal |
-| H4 dose-response: CAD-QA pass rate vs external score | **P1** | proves the dataset is a lever, not a tutorial |
+| H4 dose-response: LongCAD-QA pass rate vs external score | **P1** | proves the dataset is a lever, not a tutorial |
 | Re-run shortcut baselines on the current schema | **P1** | current baselines are `stale` |
 | Harbor: external-agent baselines + untrusted-code sandbox | **P2** | deferred (D-E9). It was to show the tuned LLM model working in a general agent setting (`opencode`-style), but that is unwise before the base setup works and adds sampling cost; even in P2 it may not earn its keep. External baselines can run through the **same local tool-call harness**, so Harbor is only needed for genuinely untrusted agent code, and its practical cost is container RAM (Daytona can replace local Docker). |
 | Few-shot baseline | **P2** | extra comparison |

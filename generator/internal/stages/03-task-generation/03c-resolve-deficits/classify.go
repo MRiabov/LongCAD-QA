@@ -3,7 +3,7 @@ package resolve_deficits
 import (
 	"fmt"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // Classify returns the closed class of one live target row. 03b records a class

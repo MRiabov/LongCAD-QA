@@ -177,9 +177,9 @@ recoverable.
   `train_and_eval/` is stack-specific — the teacher client, rejection sampling,
   agent training trace normalization, SFT, GRPO, evaluation, and serving
   conversion — and is expected to be deleted rather than ported. Only the pieces
-  that encode CAD-QA semantics independently of any trainer are worth carrying
-  forward.
-- **Decision:** Retain the **decoded CAD-QA dataset row loader**
+  that encode LongCAD-QA semantics independently of any trainer are worth
+  carrying forward.
+- **Decision:** Retain the **decoded LongCAD-QA dataset row loader**
   (`train_and_eval/rows_loader.py`, including the `[answer contract]` suffix)
   and the **typed tool and answer contract** (`train_and_eval/tool_calls.py`:
   `FORMAT_TO_TOOL`, the Pydantic argument models, `tool_call_matches`, and the
@@ -245,7 +245,7 @@ recoverable.
 ## FT-D14 — The scorer is the reward, and is audited before RL
 
 - **Status:** proposed (2026-10-08).
-- **Context:** in RLVR the scorer is the objective, not a metric. CAD-QA has
+- **Context:** in RLVR the scorer is the objective, not a metric. LongCAD-QA has
   **three** divergent scoring implementations (TA-A3), and scorer audits find
   self-agreement as low as 53.8% and two configurations of the same library
   disagreeing on 49.9% of pairs ([24]).
@@ -268,7 +268,7 @@ recoverable.
   signal when tasks are too easy or too hard, and SFT is a
   **warm-start readiness check** whose over-use ossifies the policy and
   collapses exploration.
-- **Decision:** invest first in the **CAD-QA task environment + scorer** — a
+- **Decision:** invest first in the **LongCAD-QA task environment + scorer** — a
   task generator over the immutable dataset rows (prompt + scalar gold,
   configurable hop/difficulty), the single verified exact-match scorer, and the
   `run_code`/kernel tool interface — and treat the external SFT mix
@@ -280,7 +280,7 @@ recoverable.
 - **Consequences:** effort shifts from corpus collection to
   **environment/scorer engineering**; the RL-readiness gate (FT-D13) is the
   switch from SFT to RL; external data stays bounded and selectively sourced
-  (subset pulls); the CAD-QA task dataset becomes an environment (tasks +
+  (subset pulls); the LongCAD-QA task dataset becomes an environment (tasks +
   reward) as well as a dataset. Detail: `system.md` §0, §3; `../../prior-art.md`
   refs [30]–[32].
 
@@ -293,7 +293,7 @@ recoverable.
 - **Decision:** SFT runs as **phase 1 (refocus on coding)** — the base already
   trains on code, so coding/Python is not new, only unfocused; phase 1 also
   carries a simple slice of our tasks (e.g. hop 0) and a little text-to-CadQuery
-  — then **phase 2 (CAD-QA task + preserve)** introducing CAD and
+  — then **phase 2 (LongCAD-QA task + preserve)** introducing CAD and
   `learn_the_cadqa_task` at scale, shifting from eliciting reasoning to
   preserving it. A **phase-2-only fallback** applies if phase 1 shows no
   measured phase-end gain.
@@ -454,12 +454,12 @@ recoverable.
   used for SFT, so `pass@1` measured memorization rather than reachability; the
   final evaluation also needs a pool disjoint from both. A two-pool split is not
   enough.
-- **Decision:** partition eligible CAD-QA rows into group-disjoint `sft_train`
-  (~70%), `rl_train` (~15%), and `eval` (~15%). SFT and teacher sampling use
-  `sft_train`; the RL-readiness gate and RL/RFT use `rl_train`; `eval` is
-  validation+test and is never trained or used for the gate. SFT↔RL splits by
-  **source program / counterfactual group** (keeping task families in both);
-  `eval` splits by the full DD-12 protected groups. External **training**
+- **Decision:** partition eligible LongCAD-QA rows into group-disjoint
+  `sft_train` (~70%), `rl_train` (~15%), and `eval` (~15%). SFT and teacher
+  sampling use `sft_train`; the RL-readiness gate and RL/RFT use `rl_train`;
+  `eval` is validation+test and is never trained or used for the gate. SFT↔RL
+  splits by **source program / counterfactual group** (keeping task families in
+  both); `eval` splits by the full DD-12 protected groups. External **training**
   datasets are SFT-only (`pool=sft_train`). If the gate needs more RL rows,
   generate additional group-disjoint rows ad hoc into `rl_train`; never reassign
   `sft_train` or `eval` rows.

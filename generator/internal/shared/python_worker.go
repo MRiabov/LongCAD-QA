@@ -17,7 +17,7 @@ import (
 const (
 	// WorkerProtocolVersion is the wire version of the JSON request and response
 	// documents. It must match WORKER_PROTOCOL_VERSION in
-	// generator/python/cadqa_dataset_generator/contracts.py; the contract test checks both sides.
+	// generator/python/longcadqa_dataset_generator/contracts.py; the contract test checks both sides.
 	WorkerProtocolVersion = 1
 	// DefaultWorkerRequestLimit bounds how many requests one worker serves
 	// before it is replaced. A pipeline stage can override it from its
@@ -34,10 +34,10 @@ const (
 // paths; only the small control request and response cross standard input and
 // standard output as JSON.
 type PythonWorker struct {
-	// Python is the interpreter executable. It defaults to CADQA_PYTHON or
+	// Python is the interpreter executable. It defaults to LONGCADQA_PYTHON or
 	// python3.
 	Python string
-	// Module is the worker module. It defaults to cadqa_dataset_generator.worker.
+	// Module is the worker module. It defaults to longcadqa_dataset_generator.worker.
 	Module string
 	// PipelineStage names which pipeline stage this worker serves. It is fixed
 	// for the worker's lifetime.
@@ -69,13 +69,13 @@ type PythonWorker struct {
 // NewPythonWorker returns a worker for one pipeline stage, configured from the
 // environment.
 func NewPythonWorker(pipelineStage string) *PythonWorker {
-	python := os.Getenv("CADQA_PYTHON")
+	python := os.Getenv("LONGCADQA_PYTHON")
 	if python == "" {
 		python = "python3"
 	}
 	return &PythonWorker{
 		Python:        python,
-		Module:        "cadqa_dataset_generator.worker",
+		Module:        "longcadqa_dataset_generator.worker",
 		PipelineStage: pipelineStage,
 		RequestLimit:  DefaultWorkerRequestLimit,
 	}
@@ -370,7 +370,7 @@ func (w *PythonWorker) python() string {
 
 func (w *PythonWorker) module() string {
 	if w.Module == "" {
-		return "cadqa_dataset_generator.worker"
+		return "longcadqa_dataset_generator.worker"
 	}
 	return w.Module
 }
