@@ -969,3 +969,34 @@ meaning.
   `clue_operations` still validates as a release artifact of its own version,
   but it cannot feed the predicate gate; the browser shows the operation as
   `unknown` for such an input.
+
+## DS-ADR-31 — The publication export is UUID-as-text and reader-first
+
+- **Status:** accepted (2026-12-08).
+- **Context:** a release is uploaded to the Hugging Face Hub for readers to
+  browse and download. The Hub's dataset viewer infers `datasets` features from
+  the Arrow schema of every Parquet file, and it has no dtype for
+  `extension<arrow.uuid>`, so a release table written under `DS-ADR-05` cannot
+  be previewed at all. The viewer also renders columns in schema order, and the
+  release order is a pipeline order: five identifiers and hashes precede the
+  prompt. The Hub exposes no column-order setting. The 2026-12-08 partial P1
+  release was published by converting the tables ad hoc, which works once and
+  guarantees the next upload is assembled by hand again.
+- **Decision:** `05` writes a second export, `<release>/publication/`. It holds
+  one Parquet file per release table with every UUID column rendered as its
+  canonical text at any nesting depth, the columns in a declared reader-first
+  order, a byte copy of `manifest.json`, and a `README.md` composed from the
+  dataset card plus the frontmatter the Hub reads. Nothing else changes: same
+  rows, same order, every other value equal. The typed release keeps the `UUID`
+  logical type, so `DS-ADR-05` stands; the bundle is a derived presentation, not
+  a second release, and it has no `release_id` input, no manifest field, and no
+  hash. The column order is a contract, listed per table in
+  `pipeline/05-validate-and-export-release/publication-export.md`; an export
+  whose table and declared order disagree in either direction refuses.
+- **Consequences:** the bundle is the whole upload payload, so publishing is an
+  upload of one directory. A merged release publishes through the same export,
+  so a merged bundle and a single-run bundle are the same shape. A column added
+  to a release table is added to the order list in the same change, and a
+  missing entry fails the export rather than dropping the column. The card's
+  frontmatter lives on the published `README.md`, not on `dataset-card.md`,
+  which stays the release's own document.

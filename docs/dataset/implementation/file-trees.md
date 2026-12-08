@@ -565,6 +565,7 @@ tools/manual-verification/
   verify_task_oracles.py                   exists; checks, records, and accepts task-construction oracles
   run_report.py                            removed; the timing table moved to 02b and the yield report is yield_report.py
   residual_sample.py                       planned; draws the min(pool_size, 300) pool sample at bound_p = 0.01 and writes the dataset release geometry residual ledger
+  publication_export.py                    exists; writes the Hub publication bundle, the release tables with UUID columns as text and columns reader-first
   yield_report.py                          planned; measures accepted definitions per program, per family, and per step on a 50-100-program draw
 tools/contracts/
   export_worker_schemas.py                 exists; exports the worker JSON Schema from Pydantic

@@ -9,6 +9,8 @@ Consumer contract:
 Artifact ownership: [`../artifacts.md`](../artifacts.md).
 Coverage and balance checks:
 [`05-validate-and-export-release/release-checks.md`](05-validate-and-export-release/release-checks.md).
+Publication export:
+[`05-validate-and-export-release/publication-export.md`](05-validate-and-export-release/publication-export.md).
 
 ## Inputs
 
@@ -242,6 +244,12 @@ document.
   release as internal control documents.
 - Write `release.parquet`, `failures.parquet`, `manifest.json`,
   `dataset-card.md`, and `family-split-registry.parquet`.
+- Write the publication export into `publication/` next to those files: the same
+  tables with every UUID column as canonical text and the columns in the
+  reader-first order, plus the Hub `README.md` and a byte copy of
+  `manifest.json`. It is what a Hub upload takes, and it is a derived
+  presentation of the release with no identity of its own. The format is
+  [`05-validate-and-export-release/publication-export.md`](05-validate-and-export-release/publication-export.md).
 - Under the `full` validation mode, require the support table's schema version
   and SHA-256 to equal the ones recorded in the `TaskQuotaPlan`, and record both
   in the manifest. A mismatch is an input error and blocks the export. Do not
@@ -505,15 +513,17 @@ Parquet parts, pipeline stage completion markers, resume, and atomic directory
 replacement — is [`../run-contract.md`](../run-contract.md). `05` writes the
 release into `release/.tmp-<release_id>/` and renames it to
 `release/<release_id>/`; `release/current` is replaced by an atomic symlink
-rename. `release_id` names the release inputs, not the selected rows, so a plan
-revision that selects a different set re-exports under the same id: the
-committed directory is replaced atomically when its bytes differ and left
-untouched when they agree. The release table is filtered to the `03d`
-selected task ids, and 04's rendered rows are reconciled against that selection
-instead of the whole candidate pool. The orchestrator writes the `05` pipeline
-stage completion marker after the release directory is durable. A failed export
-leaves the previous `current` and no visible `release.parquet` in a new release
-directory.
+rename. The publication export is written inside that temporary directory, so it
+appears and is replaced with the release it describes and a reader never sees a
+bundle from an earlier export next to new tables. `release_id` names the release
+inputs, not the selected rows, so a plan revision that selects a different set
+re-exports under the same id: the committed directory is replaced atomically
+when its bytes differ and left untouched when they agree. The release table is
+filtered to the `03d` selected task ids, and 04's rendered rows are reconciled
+against that selection instead of the whole candidate pool. The orchestrator
+writes the `05` pipeline stage completion marker after the release directory is
+durable. A failed export leaves the previous `current` and no visible
+`release.parquet` in a new release directory.
 
 ## Not here
 

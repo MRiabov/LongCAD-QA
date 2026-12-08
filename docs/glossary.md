@@ -1441,6 +1441,19 @@ file. `In code:` `PromptOnlyRow`.
 
 ---
 
+### Publication export
+
+The directory a release is published from: the release tables with every UUID
+column rendered as canonical text and the columns in a declared reader-first
+order, plus a byte copy of `manifest.json` and the `README.md` the Hub renders.
+A derived presentation of the release, not a second release: same rows, same
+order, every other value equal, and no identity of its own. Its format is
+[`pipeline/05-validate-and-export-release/publication-export.md`](dataset/implementation/pipeline/05-validate-and-export-release/publication-export.md).
+Not to be confused with the release artifacts themselves, which keep the `UUID`
+logical type.
+
+---
+
 ### Grader
 
 The deterministic program that parses a submitted answer under its

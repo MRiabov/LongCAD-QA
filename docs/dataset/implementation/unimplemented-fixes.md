@@ -400,6 +400,27 @@ drift is not caught.
 **Verification.** Every record's `answer.tolerance` equals
 `HalfUnitDecimalText(answer.value_text, 4)`, and the test asserts the equality.
 
+### UF-25 — `05` does not write the publication export
+
+**Owner docs:**
+[`pipeline/05-validate-and-export-release/publication-export.md`](pipeline/05-validate-and-export-release/publication-export.md),
+whose section 2 puts `<release>/publication/` in the release directory.
+**Status:** open.
+
+`05` writes `release.parquet` and the other release artifacts and nothing under
+`publication/`. The bundle is written today by
+`tools/manual-verification/publication_export.py`
+([`devtools/publication-export.md`](devtools/publication-export.md)), which is a
+stopgap: a tool whose output is the published dataset is load-bearing, and a
+bundle assembled outside `05` can lag the release it names or miss a table the
+release adds.
+
+**Verification.** A `05` export writes `<release>/publication/`, inside the
+temporary release directory so it is renamed with the release, and a Go test in
+`internal/stages/05-validate-and-export-release` asserts the declared column
+order, the absence of any UUID column, unchanged rows and values, and the
+`README.md` frontmatter.
+
 ## Withdrawn
 
 ### UF-7 — Operation value answers are never supported
