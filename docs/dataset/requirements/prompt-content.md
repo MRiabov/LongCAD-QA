@@ -291,12 +291,14 @@ the program frame, so a box in a rotated frame is a different object; the
 qualifier is what fixes the reading.
 
 A rank answer names the ranked set and the declared order in the question:
-"Of the faces that remain before the last clue, what is the rank of the target
-face when they are ordered by area from largest to smallest?" The set is the
-penultimate answer candidate set, the set the last target-identifying clue
-found; the ordering measurement and the direction are stated, and the ordinal
-is the answer (`task-structure.md` section 2.2). A rank answer never orders the
-whole final state; the question names the remaining set instead.
+"Of the faces that satisfy every clue except the last, what is the rank of the
+target face when they are ordered by area from largest to smallest?" The set is
+the penultimate answer candidate set, the faces true of every clue before the
+last target-identifying clue; the ordering measurement and the direction are
+stated, and the ordinal is the answer (`task-structure.md` section 2.2). The
+question states the set as the conditions it satisfies, not as a remainder, so
+its referent is the set the clues left; a rank answer never orders the whole
+final state.
 
 A `CadQuery workplane state` question names all three frame components: origin,
 local x direction, and normal. The conventions block defines what the x
@@ -393,8 +395,8 @@ wording for each clue type; it does not redefine them.
 | Relation, named | "The task target is <relation> <other entity>." |
 | Relation, angle | "The angle between the task target and <reference> is <comparison> <value> degrees." |
 | Comparison | "The <measurement> of the task target is <comparison> the <measurement> of <reference>." A centroid names its measure: "area centroid", "length centroid", "position", or "center of mass". |
-| Aggregation, extreme | "Among the remaining <categories>, choose the one with the <extreme> <measurement>." |
-| Aggregation, rank | "Among the remaining <categories>, choose the one with the <ordinal> <direction> <measurement>." |
+| Aggregation, extreme | "Among the <categories> that satisfy all earlier clues, choose the one with the <extreme> <measurement>." |
+| Aggregation, rank | "Among the <categories> that satisfy all earlier clues, choose the one with the <ordinal> <direction> <measurement>." |
 | Provenance | "The task target was created by <operation>." or "The task target uses <CadQuery profile>." |
 
 A relation clue is a named relation or a measured angle. The measured-angle form

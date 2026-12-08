@@ -50,7 +50,7 @@ A minimal file looks like this:
 
 ```yaml
 schema_version: 15
-version: cadqa_prompt_v42
+version: cadqa_prompt_v43
 
 namespaces:
   dataset:
@@ -378,10 +378,10 @@ templates, the `dataset.reference.aggregated.extreme` and
 `dataset.question.rank` and `dataset.question.feature_volume` questions, and the
 `dataset.clue.relation.selected_by` relation template, so the P1 aggregation,
 rank, feature-volume, and selector vocabulary can render. The prompt version
-became `cadqa_prompt_v32`. The rank question names the penultimate set ("the
+became `cadqa_prompt_v32`. The rank question named the penultimate set ("the
 <category plural> that remain before the last clue") rather than the whole final
 state, because a rank answer orders the penultimate answer candidate set
-(`task-structure.md` section 2.2); that is a wording variant, not a schema
+(`task-structure.md` section 2.2); that was a wording variant, not a schema
 change. Version 32 adds the `dataset.reference.aggregated.named_set.extreme` and
 `.rank` reference templates, which name a named set's label instead of a clue
 number (`reference-forms.md`); that is additive and not a schema change. Schema
@@ -436,7 +436,14 @@ answer-equivalent target convention adds
 definition's answer-equivalent set holds more than one entry, so the target
 phrase names one representative and the answer is not a total over every
 matching candidate (`prompt-content.md` §1.1). It is a template addition and
-wording change, not a schema change, and ships as `cadqa_prompt_v42`.
+wording change, not a schema change, and ships as `cadqa_prompt_v42`. The rank
+question and the aggregation clue name their set by the conditions it
+satisfies: `of the <category plural> that satisfy every clue except the
+last` and `among the <category plural> that satisfy all earlier clues`. The
+earlier copy (`that remain before the last clue`, `among the remaining
+<categories>`) is a remainder phrase that a reader can take as the whole final
+solid, which the 2026-12-08 step-10 canary exposed. It is a wording change, not
+a schema change, and ships as `cadqa_prompt_v43`.
 
 ## 6. Templates and selection
 

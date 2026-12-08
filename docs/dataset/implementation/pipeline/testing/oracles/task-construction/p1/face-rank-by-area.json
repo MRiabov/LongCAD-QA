@@ -27,7 +27,7 @@
   },
   "task": {
     "target_category": "face",
-    "question": "Of the faces that remain before the last clue, what is the rank of the target face when they are ordered by area from largest to smallest?",
+    "question": "Of the faces that satisfy every clue except the last, what is the rank of the target face when they are ordered by area from largest to smallest?",
     "state_scope": "final",
     "possible_answer_count": 8,
     "task_reasoning_step_count": 2,

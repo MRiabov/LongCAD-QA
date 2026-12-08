@@ -43,7 +43,7 @@
       "order": 1,
       "clue_type": "aggregation",
       "clue_reduction_form": null,
-      "statement": "Among the remaining features, choose the one that removed the most material.",
+      "statement": "Among the features that satisfy all earlier clues, choose the one that removed the most material.",
       "check": {
         "predicate_kind": "aggregation",
         "scope": "remaining",

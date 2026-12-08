@@ -56,8 +56,8 @@ edge whose length is greater than 10`.
 
 | Clue type | Clue | String | Example |
 |---|---|---|---|
-| Aggregation | Extreme | `Among the remaining <categories>, choose the one with the <extreme> <metric>.` | Among the remaining faces, choose the one with the largest area. |
-| Aggregation | Rank | `Among the remaining <categories>, choose the one with the <ordinal> <direction> <metric>.` | Among the remaining faces, choose the one with the second largest area. |
+| Aggregation | Extreme | `Among the <categories> that satisfy all earlier clues, choose the one with the <extreme> <metric>.` | Among the faces that satisfy all earlier clues, choose the one with the largest area. |
+| Aggregation | Rank | `Among the <categories> that satisfy all earlier clues, choose the one with the <ordinal> <direction> <metric>.` | Among the faces that satisfy all earlier clues, choose the one with the second largest area. |
 | Provenance | Operation | `The <target> was created by <operation>.` | The target feature was created by the cutBlind operation. |
 | Provenance | CadQuery profile | `The <target> uses <CadQuery profile>.` | The target feature uses a circular CadQuery profile. |
 

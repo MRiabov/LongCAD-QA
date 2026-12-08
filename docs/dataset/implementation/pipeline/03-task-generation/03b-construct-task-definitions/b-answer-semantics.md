@@ -287,8 +287,8 @@ the answer is the target's 1-based position in the **penultimate answer
 candidate set**: the set the last target-identifying clue found. `03b` ranks
 that set by the declared measurement and direction, so the answer lies between 1
 and the set size and the ranked set holds 2–10 entities. The question names the
-set ("of the faces that remain before the last clue") and the order, so every
-input is stated. The answer is never a rank of the whole final state: with
+set ("of the faces that satisfy every clue except the last") and the order, so
+every input is stated. The answer is never a rank of the whole final state: with
 several clues that set is larger than the ranked set, and ranking it asks for
 work the clues did not require (`task-structure.md` section 2.2). The last clue
 is not an aggregation on the answer's own ordering measurement: that clue would
