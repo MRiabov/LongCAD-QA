@@ -19,7 +19,7 @@
 # `version`. A structural change bumps `schema_version` and `version`.
 
 schema_version: 15
-version: cadqa_prompt_v42
+version: cadqa_prompt_v43
 
 namespaces:
   dataset:
@@ -411,8 +411,8 @@ namespaces:
 
       dataset.question.rank:
         variants:
-          - "Of the {{category_label_plural}} that remain before the last clue, what is the rank of {{target_phrase}} when they are ordered by {{measurement_label}} from {{order_label}}?"
-          - "When the {{category_label_plural}} that remain before the last clue are ordered by {{measurement_label}} from {{order_label}}, what is the rank of {{target_phrase}}?"
+          - "Of the {{category_label_plural}} that satisfy every clue except the last, what is the rank of {{target_phrase}} when they are ordered by {{measurement_label}} from {{order_label}}?"
+          - "When the {{category_label_plural}} that satisfy every clue except the last are ordered by {{measurement_label}} from {{order_label}}, what is the rank of {{target_phrase}}?"
         placeholders:
           target_phrase: text
           category_label_plural: label.category_plural
@@ -538,8 +538,8 @@ namespaces:
 
       dataset.clue.aggregation.extreme:
         variants:
-          - "Among the remaining {{category_label_plural}}, choose the one with the {{extreme_label}} {{measurement_label}}."
-          - "Of the remaining {{category_label_plural}}, choose the one with the {{extreme_label}} {{measurement_label}}."
+          - "Among the {{category_label_plural}} that satisfy all earlier clues, choose the one with the {{extreme_label}} {{measurement_label}}."
+          - "Of the {{category_label_plural}} that satisfy all earlier clues, choose the one with the {{extreme_label}} {{measurement_label}}."
         placeholders:
           category_label_plural: label.category_plural
           extreme_label: label.rank_extreme
@@ -547,8 +547,8 @@ namespaces:
 
       dataset.clue.aggregation.rank:
         variants:
-          - "Among the remaining {{category_label_plural}}, choose the one with the {{ordinal_label}} {{direction_label}} {{measurement_label}}."
-          - "Of the remaining {{category_label_plural}}, choose the one with the {{ordinal_label}} {{direction_label}} {{measurement_label}}."
+          - "Among the {{category_label_plural}} that satisfy all earlier clues, choose the one with the {{ordinal_label}} {{direction_label}} {{measurement_label}}."
+          - "Of the {{category_label_plural}} that satisfy all earlier clues, choose the one with the {{ordinal_label}} {{direction_label}} {{measurement_label}}."
         placeholders:
           category_label_plural: label.category_plural
           ordinal_label: label.rank_ordinal

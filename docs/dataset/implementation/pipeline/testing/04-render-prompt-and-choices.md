@@ -75,6 +75,14 @@ clue-render tests pin the closed connector vocabulary of `DS-ADR-26`: a change
 to `facing`, the touching form, `whose`, or the earlier-clue plural is a
 renderer change and shows up there, not in a `prompts.yaml` template.
 
+`test_04_rank_set_phrase` — a rank question names the ranked set as the
+`category_plural` entries that satisfy every clue except the last, and an
+aggregation clue names its set the same way ("among the faces that satisfy all
+earlier clues"). Neither uses a remainder phrase ("the faces that remain before
+the last clue", "among the remaining faces"), because a reader can take a
+remainder as the final solid. `TestRankQuestionNamesTheOrder` and
+`TestClueRendersAnAggregation` implement the check.
+
 `test_04_reference_set_chains` — a definition with one named reference set
 renders the preamble after the question in the same paragraph, then one clue
 chain per subject. The set header is `Face R1:`; its chain opens with the

@@ -243,11 +243,13 @@ the answer is the target's 1-based position in the **penultimate answer
 candidate set**, the set before the last target-identifying clue. The last clue
 identifies the target; the rank is read in the set that clue found, so the
 answer is between 1 and that set's size. The question names the set ("of the
-<category plural> that remain before the last clue") and the declared order. A
-rank answer never orders the whole final state: with several clues that set is
-larger than the ranked set, and ranking it asks for work the clues did not
-require. The last clue is not an aggregation on the rank answer's own ordering
-measurement: that clue would select the target by the scalar the answer orders,
+<category plural> that satisfy every clue except the last") and the declared
+order; it states the set by the conditions it satisfies, so the phrase cannot
+be read as the faces of the final solid. A rank answer never orders the whole
+final state: with several clues that set is larger than the ranked set, and
+ranking it asks for work the clues did not require. The last clue is not an
+aggregation on the rank answer's own ordering measurement: that clue would
+select the target by the scalar the answer orders,
 so its ordinal and the penultimate set's size would state the answer position
 without reading the shape. An aggregation on another measurement may identify
 the target, because the answer's ordering measurement is still unstated.

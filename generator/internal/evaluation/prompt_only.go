@@ -33,7 +33,7 @@ func PromptOnlyView(table iocontracts.ReleaseTable) ([]PromptOnlyRow, error) {
 // WritePromptOnlyView reads a release table, projects it, and writes
 // prompt-only.parquet atomically.
 func WritePromptOnlyView(input PromptOnlyInput) (PromptOnlyOutput, error) {
-	table, err := shared.ReadParquet[iocontracts.ReleaseRow](input.ReleasePath)
+	table, err := readReleaseTable(input.ReleasePath)
 	if err != nil {
 		return PromptOnlyOutput{}, err
 	}

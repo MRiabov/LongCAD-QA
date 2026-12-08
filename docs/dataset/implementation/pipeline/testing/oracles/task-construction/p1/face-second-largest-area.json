@@ -63,7 +63,7 @@
       "order": 2,
       "clue_type": "aggregation",
       "clue_reduction_form": null,
-      "statement": "Among the remaining faces, choose the one with the second largest area.",
+      "statement": "Among the faces that satisfy all earlier clues, choose the one with the second largest area.",
       "check": {
         "predicate_kind": "aggregation",
         "scope": "remaining",
