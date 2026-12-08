@@ -154,6 +154,11 @@ The projection is the precision the release states, so the grader and `03b`
 construction use one relation, `same_answer` (`DS-REQ-15`). A task cannot pass
 construction answer uniqueness and fail scoring.
 
+The grader reads the release table in either Parquet list layout the repository
+meets: the generator's repeated-group `choices` layout and the standard
+three-level `choices.list.element` layout that PyArrow writes. A sampled release
+subset produced by a Python tool therefore needs no rewrite before grading.
+
 ## 6. Grader output
 
 `generator eval grade` writes `grades.parquet` and prints a summary:
