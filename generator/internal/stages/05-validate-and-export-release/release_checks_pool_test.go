@@ -6,25 +6,25 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // TestReleaseChecksOverPoolRun evaluates the production check policy over a real
 // release and logs every row. It is the P0-W6b pool verification: run state is
-// repository-external, so it skips without CADQA_W6B_RUN_DIR. The assertion is
+// repository-external, so it skips without LONGCADQA_W6B_RUN_DIR. The assertion is
 // structural (every listed check produces a row, rows are sorted); whether a
 // row passes is data, and an enforced miss is named in the log for the owner's
 // known-miss decision.
 //
-//	CADQA_W6B_RUN_DIR=/path/to/run0007 \
+//	LONGCADQA_W6B_RUN_DIR=/path/to/run0007 \
 //	  (cd generator && go test -count=1 \
 //	    ./internal/stages/05-validate-and-export-release/ \
 //	    -run TestReleaseChecksOverPoolRun -v)
 func TestReleaseChecksOverPoolRun(t *testing.T) {
-	runDir := os.Getenv("CADQA_W6B_RUN_DIR")
+	runDir := os.Getenv("LONGCADQA_W6B_RUN_DIR")
 	if runDir == "" {
-		t.Skip("CADQA_W6B_RUN_DIR is not set; skipping the release check pass")
+		t.Skip("LONGCADQA_W6B_RUN_DIR is not set; skipping the release check pass")
 	}
 	releaseDir, err := filepath.EvalSymlinks(filepath.Join(runDir, "release", "current"))
 	if err != nil {

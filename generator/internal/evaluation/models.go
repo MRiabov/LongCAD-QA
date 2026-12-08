@@ -10,7 +10,7 @@
 // The contract is docs/dataset/implementation/evaluation.md.
 package evaluation
 
-import "github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+import "github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 
 const (
 	// PromptOnlySchemaVersion versions the prompt-only Parquet row.

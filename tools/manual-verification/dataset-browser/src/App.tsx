@@ -238,6 +238,7 @@ export default function App() {
   const review =
     loadedReview !== null && loadedReview.taskId === activeId ? loadedReview.value : null;
   const tracesEnabled = facets?.eval_traces_enabled ?? false;
+  const reviewerMode = facets?.reviewer_mode ?? false;
   const rightPaneView: RightPane = paneChosen ? rightPane : tracesEnabled ? "traces" : "task";
   const tracePage =
     loadedTraces !== null && loadedTraces.taskId === activeId ? loadedTraces.value : null;
@@ -273,6 +274,24 @@ export default function App() {
     setQueueDefaulted(true);
     setActiveId(null);
   }, [facets, queueDefaulted]);
+
+  useEffect(() => {
+    if (!reviewerMode) return;
+    if (
+      view === "coverage" ||
+      view === "support" ||
+      view === "absence" ||
+      view === "residual" ||
+      view === "targets" ||
+      view === "selection"
+    ) {
+      setView("tasks");
+    }
+  }, [reviewerMode, view]);
+
+  useEffect(() => {
+    if (reviewerMode) setQueueMode(false);
+  }, [reviewerMode]);
 
   useEffect(() => {
     let cancelled = false;
@@ -674,14 +693,14 @@ export default function App() {
   };
 
   const gold = facets?.input_kind === "gold";
-  const title = gold ? "CAD-QA gold oracle review" : "CAD-QA dataset browser";
+  const title = gold ? "LongCAD-QA gold oracle review" : "LongCAD-QA dataset browser";
   const countLabel =
     facets === null
       ? "loading…"
       : gold
         ? `${facets.task_count} gold ${facets.task_count === 1 ? "record" : "records"}`
         : `${facets.task_count} ${facets.task_count === 1 ? "task" : "tasks"}`;
-  const progress = gold ? (facets?.gold_progress ?? null) : null;
+  const progress = gold && !facets?.reviewer_mode ? (facets?.gold_progress ?? null) : null;
   const progressLabel =
     progress === null
       ? null
@@ -713,29 +732,35 @@ export default function App() {
           >
             Distribution
           </button>
-          <button
-            type="button"
-            className={view === "coverage" ? "active" : ""}
-            onClick={() => chooseView("coverage")}
-          >
-            Review coverage
-          </button>
-          <button
-            type="button"
-            className={view === "support" ? "active" : ""}
-            onClick={() => chooseView("support")}
-          >
-            Support table
-          </button>
-          <select value={ledgerView} onChange={(event) => chooseView(event.target.value as View)}>
-            <option value="" disabled>
-              Other…
-            </option>
-            <option value="absence">Absence ledger</option>
-            <option value="residual">Residual ledger</option>
-            <option value="targets">Target ledger</option>
-            <option value="selection">Release selection</option>
-          </select>
+          {reviewerMode ? null : (
+            <button
+              type="button"
+              className={view === "coverage" ? "active" : ""}
+              onClick={() => chooseView("coverage")}
+            >
+              Review coverage
+            </button>
+          )}
+          {reviewerMode ? null : (
+            <button
+              type="button"
+              className={view === "support" ? "active" : ""}
+              onClick={() => chooseView("support")}
+            >
+              Support table
+            </button>
+          )}
+          {reviewerMode ? null : (
+            <select value={ledgerView} onChange={(event) => chooseView(event.target.value as View)}>
+              <option value="" disabled>
+                Other…
+              </option>
+              <option value="absence">Absence ledger</option>
+              <option value="residual">Residual ledger</option>
+              <option value="targets">Target ledger</option>
+              <option value="selection">Release selection</option>
+            </select>
+          )}
         </nav>
       </header>
       {error === null ? null : <div className="error-banner">{error}</div>}
@@ -801,6 +826,7 @@ export default function App() {
                   facets={facets}
                   reviewEnabled={facets?.review_enabled ?? false}
                   reviewReason={facets?.review_reason ?? null}
+                  reviewerMode={reviewerMode}
                   onReview={handleReview}
                   onGoldVerdict={handleGoldVerdict}
                 />

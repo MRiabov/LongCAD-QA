@@ -157,7 +157,7 @@ uv run python tools/manual-verification/dataset_browser.py \
 Open `http://127.0.0.1:8765`. `--host`, `--port`, `--cache-dir`, and
 `--web-dist` override the defaults. `--review-ledger` moves the ledger path
 (default `<run_dir>/05-validate-and-export-release/review-ledger.parquet`),
-`--reviewer` names the reviewer and defaults to the local user, and
+`--reviewer-name` names the reviewer and defaults to the local user, and
 `--definitions` supplies the `TaskDefinition` set the ledger keys on. For
 `--run`, or a release inside a run, the API reads
 `<run_dir>/03b-construct-task-definitions/parts` and the default ledger path; a
@@ -176,10 +176,25 @@ control records and default to the run's `03a` and `03d` directories.
 and defaults to `generator/config/<implementation_scope>/balance.yaml`, or
 `p1` when the input has no run manifest.
 
+`--reviewer` is the read-only reviewer mode. It hides the review queue, review
+coverage, support table, ledger views, the review-state filter and status
+badges, the task detail's `Other` group (diagnostics and usage), and the gold
+accept/reject controls. A gold record keeps only its `Full prompt` and `Answer`
+panels; the question, clue chain, reference sets, verification, and gold query
+are hidden with the review controls. Reviewer mode leaves Tasks, Distribution,
+and any configured evaluation traces. It applies to a release and to the
+`--oracles` gold records. The direct browser defaults it off so the owner keeps
+the full view.
+`reproduce.py review` defaults it on because that command is the reviewer path;
+pass `--no-reviewer` for the owner's full view. `--reviewer-name` names the
+reviewer recorded in the task review ledger and is only used when reviewer mode
+is off.
+
 A run or release produced by the [reproduction CLI](reproduction.md#review) has
 a defaulted launcher: `reproduce.py review` derives the graph, the support
 table, the ledgers, and the reproduction's evaluation runs, and builds the app
-when the build is missing.
+when the build is missing. In reviewer mode it still derives the graph for clue
+colours and the evaluation runs; the browser hides the owner panes.
 
 ## Inputs
 
@@ -221,8 +236,8 @@ reference comes from the reference rows the definition recorded, and the
 comparison that picks its closest member reads the graph's
 `measurements.parquet`, which sits beside `nodes.parquet` in each `02c` part.
 
-The Program and Full prompt panels render a line number gutter for the program.
-A provenance clue never cites a program line, so the gutter carries no
+The Full prompt panel renders a line number gutter for the program. A
+provenance clue never cites a program line, so the gutter carries no
 provenance highlight; it exists only to read the program. A gold record keeps
 its own clue chain because the record carries the statements; a release row has
 no statement field, so it never invents one.
@@ -582,7 +597,7 @@ The tool writes no release file. It writes the
 [dataset release task review ledger](../../requirements/release-dataset-contract.md#dataset-release-task-review-ledger)
 for a release row the reviewer records a verdict on, at
 `<run_dir>/05-validate-and-export-release/review-ledger.parquet`, the default
-path `05` reads; `--review-ledger` overrides it and `--reviewer` names the
+path `05` reads; `--review-ledger` overrides it and `--reviewer-name` names the
 reviewer. `05` copies the ledger into the release and never renders. The same
 write against a `--run` row is how a fresh full-mode run gets its first verdicts
 before `05` writes `release.parquet`. A gold verdict rewrites the one record
@@ -764,7 +779,7 @@ open now. A queue entry adds its primary predicate or answer gap and its reason
 under the card rather than repeating the badge. The detail panel groups its
 content into `Task`,
 `Solution`, and `Other`, in that order. `Task` holds the `Full prompt`, the
-question, the program, and, for a gold record, the clue chain; `Solution` holds
+question, and, for a gold record, the clue chain; `Solution` holds
 the choices for a multiple-choice row, then the answer, the verification, and
 the gold query; `Other` holds the metadata panels behind disclosures. The
 choices sit above the answer, so the reviewer reads every labeled option before
@@ -772,8 +787,9 @@ the gold one, and the correct option's row is highlighted and marked `correct`;
 a non-multiple-choice row has no choices section. The answer sits after the clue
 chain, so the reviewer reads what narrows the target before seeing the answer.
 Panel open state lives in the detail pane, so a panel the reviewer opened stays
-open when they switch tasks. The `Full prompt` panel is the release prompt for a
-release row; a gold record has no `04` render, so it assembles the record as one
+open when they switch tasks. The `Full prompt` panel is the only program view;
+the separate `Program` panel was removed. For a release row it is the release
+prompt; a gold record has no `04` render, so it assembles the record as one
 Markdown block: the conventions block, the program in a Python fence, the
 question, and the clue statements. The conventions block is the fixed frame and
 state sentences, the added and removed material definition when the record names
@@ -783,7 +799,7 @@ record's answer-equivalent set holds more than one entry. The note is record
 data and the answer-equivalent condition is record data, so the pane never
 derives a prompt sentence from the category. The panel shows that
 block as monospace text: Markdown markers are coloured, and the program inside
-the fence uses the same `python` grammar and theme the `Program` panel uses. It
+the fence uses the same `python` grammar and theme the other code panels use. It
 does not render the Markdown, so the fence and list markers stay visible. A
 release row's detail pane carries the approval control: `pass`, `pending`, and
 `defect`, a note required on `defect`, and the task's latest verdict. A gold
@@ -887,12 +903,12 @@ the record's JSON atomically. It writes no release file and appends no review
 ledger row; the record's own `verification` is the durable verdict, so the CLI
 and the browser never disagree about what a record's state is.
 
-An **accept** records `status: verified`, `verified_by` from `--reviewer`, and
-`verified_at` (today), and clears any earlier rejection. It first applies the
-same blocker the CLI applies: the gold query must be `passed`, its stdout must
-equal `expected_stdout`, and the recorded environment must equal the current
-one; an accept that would fail a blocker is rejected with a 400 and writes
-nothing.
+An **accept** records `status: verified`, `verified_by` from `--reviewer-name`,
+and `verified_at` (today), and clears any earlier rejection. It first applies
+the same blocker the CLI applies: the gold query must be `passed`, its stdout
+must equal `expected_stdout`, and the recorded environment must equal the
+current one; an accept that would fail a blocker is rejected with a 400 and
+writes nothing.
 
 A **reject** records why the record is not acceptable and keeps it `proposed`,
 so it still cannot gate a release. `verification.rejection` is
@@ -921,7 +937,7 @@ reviewer checks the target entity and the clue chain but not the lettered
 options.
 The detail panel then shows these groups when the row is a gold record:
 
-- `Task`: the `Full prompt`, the question, the program, the `Clue chain`,
+- `Task`: the `Full prompt`, the question, the `Clue chain`,
   each clue's order, clue type, reduction form, statement, and narrowing counts,
   and a `Reference sets` panel when the record declares a named reference set
   (each declaration's label, category, state scope, condition, declared count,
@@ -935,9 +951,10 @@ The detail panel then shows these groups when the row is a gold record:
   `Excluded` (each expected absence and its reason), `Notes`, and `Environment`.
 
 Every panel is a disclosure. The question starts closed because the selected
-task's question is already visible in the task list. `Verification` is the one
-panel open on first render; the rest open when the reviewer opens them and stay
-that way across task switches.
+task's question is already visible in the task list. In the owner's full view
+`Verification` is the one panel open on first render; in reviewer mode
+`Full prompt` opens first and `Verification` starts closed. The rest open when
+the reviewer opens them and stay that way across task switches.
 
 The 3D view renders the record's program and colours the entities the record
 names. A record stores no CAD graph entity ID, so the browser resolves the

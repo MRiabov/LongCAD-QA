@@ -124,12 +124,12 @@ func (c Cache) MaybePrune() (Report, error) {
 // default: a bad environment variable must not disable pruning.
 func PolicyFromEnvironment() Policy {
 	policy := Policy{MaxAge: DefaultMaxAge, MaxBytes: DefaultMaxBytes}
-	if value, ok := os.LookupEnv("CADQA_TEST_CACHE_MAX_AGE_DAYS"); ok {
+	if value, ok := os.LookupEnv("LONGCADQA_TEST_CACHE_MAX_AGE_DAYS"); ok {
 		if days, err := strconv.Atoi(strings.TrimSpace(value)); err == nil && days >= 0 {
 			policy.MaxAge = time.Duration(days) * 24 * time.Hour
 		}
 	}
-	if value, ok := os.LookupEnv("CADQA_TEST_CACHE_MAX_BYTES"); ok {
+	if value, ok := os.LookupEnv("LONGCADQA_TEST_CACHE_MAX_BYTES"); ok {
 		if bytes, err := strconv.ParseInt(strings.TrimSpace(value), 10, 64); err == nil && bytes >= 0 {
 			policy.MaxBytes = bytes
 		}

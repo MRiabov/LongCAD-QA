@@ -1,4 +1,4 @@
-"""File-length gate for CAD-QA files.
+"""File-length gate for LongCAD-QA files.
 
 Run it as ``tools/ci_cd/file-length`` (or
 ``uv run python tools/ci_cd/check_file_length.py``). The rule lives in
@@ -25,7 +25,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
-logger = logging.getLogger("cadqa.check_file_length")
+logger = logging.getLogger("longcadqa.check_file_length")
 
 REPO = Path(__file__).resolve().parents[2]
 WARN_LINES = 800

@@ -1,6 +1,6 @@
 # Paper figures
 
-## Example CAD-QA task
+## Example LongCAD-QA task
 
 `task-example.png` is the report's worked example: the full question on the
 left, the final solid state on the right, and the target plus the entity each

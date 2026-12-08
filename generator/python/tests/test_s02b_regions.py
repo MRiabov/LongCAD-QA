@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from cadqa_dataset_generator import s02b_regions as regions
+from longcadqa_dataset_generator import s02b_regions as regions
 
 
 @dataclass

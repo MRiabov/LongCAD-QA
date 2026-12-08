@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 var labelSequence = []string{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J"}

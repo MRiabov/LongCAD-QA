@@ -1,6 +1,6 @@
-# CAD-QA Paper Specification
+# LongCAD-QA Paper Specification
 
-This document captures the research narrative for making CAD-QA the
+This document captures the research narrative for making LongCAD-QA the
 BrowseComp-style benchmark for CAD program reasoning. The implementation specs
 must align with this frame: one typed CAD ontology graph, one deterministic
 query/verifier path, and public rows grouped by hop count and relation/metric
@@ -8,9 +8,9 @@ families.
 
 ## 1. Core Claim
 
-CAD-QA is the BrowseComp of CAD. BrowseComp tests whether browsing agents can
+LongCAD-QA is the BrowseComp of CAD. BrowseComp tests whether browsing agents can
 persist through entangled, hard-to-find evidence and return a short verifiable
-answer. CAD-QA tests whether CAD agents can persist through entangled CadQuery
+answer. LongCAD-QA tests whether CAD agents can persist through entangled CadQuery
 program evidence and return a short verifier-backed answer without running a
 CAD kernel at evaluation time.
 
@@ -29,7 +29,7 @@ hop-count and difficulty slices of the same system:
 
 ## 2. Paper Positioning
 
-The paper must include a related-work comparison table placing CAD-QA against prior CAD and
+The paper must include a related-work comparison table placing LongCAD-QA against prior CAD and
 geometry benchmarks across task, input/output, grading, reasoning depth (max hops), and
 curriculum / critical path. The table is the reader's evidence that the multi-hop,
 code-only niche is unoccupied.
@@ -51,7 +51,7 @@ code fluency. The benchmark measures whether models understand:
 | Feature provenance | Explanations and edits need operation-to-geometry attribution. |
 | Validity and failure modes | Useful agents must anticipate invalid operations. |
 
-The strongest eventual claim is that trace-derived CAD-QA training improves CAD
+The strongest eventual claim is that trace-derived LongCAD-QA training improves CAD
 editing, debugging, and planning because it supervises the reasoning path from
 source code to geometric effect.
 

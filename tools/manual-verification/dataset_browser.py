@@ -117,13 +117,13 @@ from task_support import (
     load_support_table,
 )
 
-LOGGER = logging.getLogger("cadqa.dataset_browser")
+LOGGER = logging.getLogger("longcadqa.dataset_browser")
 MAX_PAGE_SIZE = 200
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 FALLBACK_HTML = """<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>CAD-QA dataset browser</title></head>
+<head><meta charset="utf-8"><title>LongCAD-QA dataset browser</title></head>
 <body style="font-family:system-ui;padding:2rem;max-width:46rem">
 <h1>Dataset browser is not built</h1>
 <p>The API is running, but <code>dataset-browser/dist</code> does not exist.</p>
@@ -162,6 +162,7 @@ class TaskIndex:
         balance: BalancePolicy | None = None,
         balance_path: str | None = None,
         run_mode: str = "release",
+        reviewer_mode: bool = False,
     ) -> None:
         self.rows = rows
         self.cache_dir = cache_dir
@@ -178,6 +179,7 @@ class TaskIndex:
         self.balance = balance
         self.balance_path = balance_path
         self.run_mode = run_mode
+        self.reviewer_mode = reviewer_mode
         for row in self.rows:
             definition = self.definitions.get(row.task_id)
             if definition is not None:
@@ -237,28 +239,41 @@ class TaskIndex:
                 {row.state_scope for row in self.rows if row.state_scope}
             ),
             review_enabled=(
-                review_store.enabled
-                if review_store is not None
-                else gold_store is not None
-            ),
-            review_reason=(
-                review_store.reason
-                if review_store is not None
+                False
+                if reviewer_mode
                 else (
-                    None
-                    if gold_store is not None
-                    else "review is unavailable for this input"
+                    review_store.enabled
+                    if review_store is not None
+                    else gold_store is not None
                 )
             ),
-            review_queue_enabled=review_queue is not None,
+            review_reason=(
+                "reviewer mode"
+                if reviewer_mode
+                else (
+                    review_store.reason
+                    if review_store is not None
+                    else (
+                        None
+                        if gold_store is not None
+                        else "review is unavailable for this input"
+                    )
+                )
+            ),
+            review_queue_enabled=False if reviewer_mode else review_queue is not None,
             review_queue_reason=(
-                (queue_reason or "review queue unavailable")
-                if review_queue is None
-                else None
+                "reviewer mode"
+                if reviewer_mode
+                else (
+                    (queue_reason or "review queue unavailable")
+                    if review_queue is None
+                    else None
+                )
             ),
             eval_traces_enabled=eval_traces is not None and eval_traces.available,
             eval_runs=run_facets(eval_traces, (row.task_id for row in self.rows)),
             gold_progress=(gold_progress(self.rows) if input_kind == "gold" else None),
+            reviewer_mode=reviewer_mode,
         )
 
     def filtered(self, filters: TaskFilter) -> list[TaskRow]:
@@ -558,7 +573,7 @@ class TaskIndex:
 class DatasetBrowserHandler(BaseHTTPRequestHandler):
     """The JSON API and the static app."""
 
-    server_version = "CADQADatasetBrowser/1"
+    server_version = "LongCADQADatasetBrowser/1"
     index: TaskIndex
     ledger_store: LedgerStore
     web_dist: Path

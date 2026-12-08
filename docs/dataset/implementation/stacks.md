@@ -50,9 +50,9 @@ a second copy of the checker.
 ## Go
 
 **Toolchain:** Go 1.27.4, the latest stable release at 2026-11-20, and module
-`github.com/MRiabov/CAD-QA/generator`. `go.mod` lives at `generator/go.mod`. The
-`go` command owns builds and tests; formatting and linting are in the table. A
-host `go` older than the `go` directive downloads the declared toolchain, so
+`github.com/MRiabov/LongCAD-QA/generator`. `go.mod` lives at `generator/go.mod`.
+The `go` command owns builds and tests; formatting and linting are in the table.
+A host `go` older than the `go` directive downloads the declared toolchain, so
 `GOTOOLCHAIN=local` requires 1.27.4 to be installed.
 
 | Need | Choice | Status |
@@ -118,8 +118,8 @@ formatted with `rumdl`; pre-commit runs the checks.
 |---|---|---|
 | Parquet read and write | `pyarrow` (`>=25.0`) | in use |
 | Columnar analysis | `polars` (`>=2.1.0`) | in use, never on the graph path (`DS-ADR-05`) |
-| Typed models | `pydantic` (`>=2.14`) | in use in `cadqa_dataset_generator` and `tools` |
-| JSON | `orjson` with `OPT_SORT_KEYS` | in use in `generator/python/cadqa_dataset_generator/worker.py` |
+| Typed models | `pydantic` (`>=2.14`) | in use in `longcadqa_dataset_generator` and `tools` |
+| JSON | `orjson` with `OPT_SORT_KEYS` | in use in `generator/python/longcadqa_dataset_generator/worker.py` |
 | YAML | `PyYAML` (`>=6.0`) | in use |
 | CAD execution | `cadquery` (`>=2.8.0`), `OCP` | `02b` only |
 | Program AST and tokens | `ast`, `tokenize` | `01d` and `02a` only |
@@ -224,7 +224,7 @@ is the `vite-plus` skill.
   `main` accepted with the first Go package, so this decision does not restate
   it. The owner prefers the strictest linters that are fast and can rewrite
   files, as `ruff` and `rumdl` do for Python and Markdown.
-- **Decision:** The Go module is `github.com/MRiabov/CAD-QA/generator` on Go
+- **Decision:** The Go module is `github.com/MRiabov/LongCAD-QA/generator` on Go
   1.27.4, the latest stable release. The CLI uses the standard `flag` package
   with one `flag.FlagSet` per pipeline stage and no third-party CLI framework.
   Formatting is `gofumpt` and `goimports`; linting and static analysis are
@@ -291,7 +291,7 @@ None. The Go toolchain, CLI, YAML decoder, and lint stack are decided in
 
 - **Q1.** Which Go version and module path does the generator declare in
   `go.mod`? Resolved 2026-11-20: Go 1.27.4, the latest stable release, and
-  module `github.com/MRiabov/CAD-QA/generator`.
+  module `github.com/MRiabov/LongCAD-QA/generator`.
 - **Q2.** Which CLI library does the Go entry point use? Resolved 2026-11-20:
   the standard `flag` package with one `flag.FlagSet` per pipeline stage. No
   third-party CLI framework.

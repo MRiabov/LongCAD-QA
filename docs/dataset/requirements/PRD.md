@@ -1,11 +1,11 @@
-# PRD — CAD-QA dataset
+# PRD — LongCAD-QA dataset
 
 **Status:** draft for owner review, 2026-10-21.
 
 **What this document is.** This is the product requirements document for the
-CAD-QA dataset. It describes what a user gets from training and evaluating on
-the dataset. It does not describe how the dataset is produced; that belongs in
-the technical specification.
+LongCAD-QA dataset. It describes what a user gets from training and evaluating
+on the dataset. It does not describe how the dataset is produced; that belongs
+in the technical specification.
 
 **Relation to the project PRD.** [`../../PRD.md`](../../PRD.md) remains the
 authority for the research questions, hypotheses, and evaluation goals. This

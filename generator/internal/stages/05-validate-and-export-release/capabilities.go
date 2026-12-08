@@ -1,6 +1,6 @@
 package validate_and_export_release
 
-import "github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+import "github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 
 // CapabilityCellKind is the must-extract cell kind.
 type CapabilityCellKind string

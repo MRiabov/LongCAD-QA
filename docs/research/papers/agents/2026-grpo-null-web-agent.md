@@ -32,9 +32,9 @@ weight groups.
   that would need to change, while sharpening choices the supervised LLM model
   could already make.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
-- This is the clearest statement of why the recorded CAD-QA
+- This is the clearest statement of why the recorded LongCAD-QA
   **GRPO hop-2 collapse** happened: on a tier the SFT policy already clears (or
   can never clear), a group-relative advantage has no signal. It is not bad
   luck.

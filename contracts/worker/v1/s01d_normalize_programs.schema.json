@@ -102,7 +102,7 @@
       "type": "object"
     }
   },
-  "$id": "https://github.com/MRiabov/CAD-QA/contracts/worker/v1/s01d_normalize_programs.schema.json",
+  "$id": "https://github.com/MRiabov/LongCAD-QA/contracts/worker/v1/s01d_normalize_programs.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "The 01d request and result pair, exported as one JSON Schema document.",
   "properties": {

@@ -29,7 +29,7 @@ calling), same training recipe, compared against the teacher.
   footprint; LFM2-350M/LFM2-1.2B for maximum tuning gain; Qwen3-0.6B or
   Llama-3.2-1B under 2B.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 This is the study that first put the Liquid LFM2 family at the top of
 *tunability* among small LLM models, and it repeats the 12-LLM-model finding

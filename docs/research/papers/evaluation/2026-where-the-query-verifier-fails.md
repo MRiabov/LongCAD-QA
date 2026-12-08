@@ -31,15 +31,15 @@ adjudication.
   magnitude (0% below 10^4, 100% at or above) because its relative tolerance is
   scale-invariant.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - This is the clearest justification for making the
   **one-scorer reconciliation (TA-A3) a P0 check before RL**, not cleanup: in
   RLVR the scorer *is* the objective.
-- CAD-QA's `number` and `coordinate` Answer formats are exactly the
+- LongCAD-QA's `number` and `coordinate` Answer formats are exactly the
   scale-sensitive numeric case the paper flags; the `1e-3` relative float rule
   needs an explicit metamorphic test.
-- The three divergent CAD-QA scorers are this risk already materialized; the
+- The three divergent LongCAD-QA scorers are this risk already materialized; the
   audit method (equivalent-answer variants) is the fixture TA-A2 should build.
 
 ## Related

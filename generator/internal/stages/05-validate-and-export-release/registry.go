@@ -3,7 +3,7 @@ package validate_and_export_release
 import (
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // FamilySplitRegistrySchemaVersion versions family-split-registry.parquet.

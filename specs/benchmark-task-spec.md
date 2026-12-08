@@ -1,8 +1,8 @@
-# CAD-QA Task Specification
+# LongCAD-QA Task Specification
 
 ## Definition
 
-A CAD-QA task row is an internal construction record: a public rendering plus
+A LongCAD-QA task row is an internal construction record: a public rendering plus
 the private verifier artifacts from a hidden `QueryProgram` over an
 `OntologyGraph`. Release exports split this into answer-free public model-input
 rows and private grading/audit rows.
@@ -50,7 +50,7 @@ defines:
 
 ## Geometry-First Benchmark Policy
 
-CAD-QA's benchmark and fine-tuning value comes from geometry-derived reasoning,
+LongCAD-QA's benchmark and fine-tuning value comes from geometry-derived reasoning,
 not from syntactic lookup. Rows whose answer is inferable from assignment names,
 operation order, literal arguments, or simple source-code pattern matching are
 allowed only as low-hop calibration and parser checks.

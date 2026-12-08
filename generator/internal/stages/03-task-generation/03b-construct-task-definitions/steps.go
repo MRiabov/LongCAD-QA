@@ -1,6 +1,6 @@
 package construct_task_definitions
 
-import "github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+import "github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 
 // referenceConditionSteps is the number of task reasoning steps one inline clue
 // reference contributes. A condition a clue states is one step; a reference to

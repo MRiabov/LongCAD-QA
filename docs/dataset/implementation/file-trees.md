@@ -14,7 +14,8 @@ terms every code name spells out.
 This document covers the dataset generator, the evaluation material and grader
 it ships, and the tools a person runs against its output. It does not cover the
 external model-invocation harness, the training stack
-([`../../train-and-eval/`](../../train-and-eval/)), or repository CI tools
+([`../../_archive/train-and-eval/`](../../_archive/train-and-eval/)), or
+repository CI tools
 ([`../../general-architecture/ci-cd.md`](../../general-architecture/ci-cd.md)).
 The evaluation contract is [`evaluation.md`](evaluation.md); the harness is
 external by `DS-ADR-20`.
@@ -118,7 +119,7 @@ has 11 tracked children, within its 15 limit.
 
 ## Go module
 
-Module path `github.com/MRiabov/CAD-QA/generator`. The module root is
+Module path `github.com/MRiabov/LongCAD-QA/generator`. The module root is
 `generator/`; the repository root is not a Go module. There is one binary, so
 `main.go` sits at the module root rather than under `cmd/`. The Python worker
 lives under `generator/python/`; `go test ./...` ignores it because it contains
@@ -319,9 +320,11 @@ generator/
         failures.go                        failure partition merge and reconciliation
         review_gate.go                     dataset release task review and geometry residual ledgers
         manifest.go                        release manifest and `release_id`
+        publication.go                     the UUID-as-text, reader-first upload bundle
         validate_and_export_release_test.go
+        publication_test.go                the publication export contract
   python/                                  Python worker package
-    cadqa_dataset_generator/
+    longcadqa_dataset_generator/
       __init__.py
       contracts.py                         JSON worker protocol contracts
       schemas.py                           explicit Parquet schemas
@@ -385,15 +388,15 @@ directory layout and the part, flush, and resume rules are in
 
 ## Python worker
 
-Package `generator/python/cadqa_dataset_generator/` under the Go module root,
-imported with `pythonpath = ["generator/python"]` and listed in
+Package `generator/python/longcadqa_dataset_generator/` under the Go module
+root, imported with `pythonpath = ["generator/python"]` and listed in
 `[tool.hatch.build.targets.wheel] packages`. It is a worker, not an
 orchestrator: the Go entry point starts it as a child process and passes typed
 Parquet paths and a small JSON request. Python owns `01d`, `02a`, and `02b`
 only; it does not write a release artifact or load `prompts.yaml`.
 
 ```text
-generator/python/cadqa_dataset_generator/
+generator/python/longcadqa_dataset_generator/
   __init__.py
   contracts.py                             JSON worker protocol contracts
   schemas.py                               explicit Parquet schemas shared by the worker stages
@@ -565,6 +568,7 @@ tools/manual-verification/
   verify_task_oracles.py                   exists; checks, records, and accepts task-construction oracles
   run_report.py                            removed; the timing table moved to 02b and the yield report is yield_report.py
   residual_sample.py                       planned; draws the min(pool_size, 300) pool sample at bound_p = 0.01 and writes the dataset release geometry residual ledger
+  publication_export.py                    exists; writes the Hub publication bundle, the release tables with UUID columns as text and columns reader-first
   yield_report.py                          planned; measures accepted definitions per program, per family, and per step on a 50-100-program draw
 tools/contracts/
   export_worker_schemas.py                 exists; exports the worker JSON Schema from Pydantic
@@ -680,7 +684,7 @@ The removal is not a decision to scrap the training and evaluation stack. It
 records the working state on that date; whether the stack is rewritten,
 replaced, or retired, and when, is the owner's later decision as a developer.
 The evaluation contract stays with
-[`../../train-and-eval/evaluation/`](../../train-and-eval/evaluation/README.md),
+[`../../_archive/train-and-eval/evaluation/`](../../_archive/train-and-eval/evaluation/README.md),
 not with this tree.
 
 The tests and tools that only served them were deleted with them:
@@ -690,10 +694,10 @@ The tests and tools that only served them were deleted with them:
 `tools/verify_cadevolve_parquet_parity.py`, `tools/dataset_explorer.py`, and
 `tools/bench_graph_columnar.py`.
 
-`docs/train-and-eval/` is kept as design input for the owner's later rewrite or
-replacement of the training and evaluation stack. It describes the stack as it
-was before the removal and does not describe code that exists; it is not a
-record of a scrapped design.
+`docs/_archive/train-and-eval/` is archived as design input for the owner's
+later rewrite or replacement of the training and evaluation stack. It describes
+the stack as it was before the removal and does not describe code that exists;
+it is not a record of a scrapped design.
 
 New generator code never imports the deleted modules, because they no longer
 exist; a change that needs a helper from them reimplements it against the
@@ -704,7 +708,8 @@ current contract instead.
 - External model-invocation harness and evaluation prompts: `DS-ADR-20` leaves
   them outside the repository. The shipped prompt-only view and grader are
   [`evaluation.md`](evaluation.md).
-- Training code: [`../../train-and-eval/`](../../train-and-eval/).
+- Training code:
+  [`../../_archive/train-and-eval/`](../../_archive/train-and-eval/).
 - Repository CI and pre-commit tools:
   [`../../general-architecture/ci-cd.md`](../../general-architecture/ci-cd.md).
 - Pipeline stage behaviour: [`pipeline/`](pipeline/00-end-to-end.md).

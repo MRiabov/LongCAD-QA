@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/fixturecache"
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	build_cad_graph "github.com/MRiabov/CAD-QA/generator/internal/stages/02-execute-cadquery-and-build-graph/02c-build-cad-graph"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/fixturecache"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	build_cad_graph "github.com/MRiabov/LongCAD-QA/generator/internal/stages/02-execute-cadquery-and-build-graph/02c-build-cad-graph"
 )
 
 // graphFixtureCache memoizes one graph per distinct program text and input
@@ -445,7 +445,7 @@ func writePartResult[T any](path string, rows []T, pipelineStage iocontracts.Pip
 // test never hardcodes a Python or Ruff version.
 func normalizationVersion(root string) (string, error) {
 	command := exec.Command(pythonExecutable(root), "-c",
-		"from cadqa_dataset_generator.s01d_normalize_programs import normalization_version; print(normalization_version())")
+		"from longcadqa_dataset_generator.s01d_normalize_programs import normalization_version; print(normalization_version())")
 	command.Dir = root
 	command.Env = append(os.Environ(), "PYTHONPATH="+filepath.Join(root, "generator", "python"))
 	output, err := command.Output()
@@ -465,7 +465,7 @@ func normalizationVersion(root string) (string, error) {
 }
 
 func pythonExecutable(root string) string {
-	if fromEnv := os.Getenv("CADQA_PYTHON"); fromEnv != "" {
+	if fromEnv := os.Getenv("LONGCADQA_PYTHON"); fromEnv != "" {
 		return fromEnv
 	}
 	candidate := filepath.Join(root, ".venv", "bin", "python")

@@ -52,7 +52,7 @@ finishing point mostly isn't."
 - Consider **Liquid** — LFM2.5-350M posted the highest tuned scores at that
   size.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Fine-tuning moves accuracy far more than family choice, and eligibility is a
 hard prerequisite: Gemma 3 (our current family line) is excluded from tool

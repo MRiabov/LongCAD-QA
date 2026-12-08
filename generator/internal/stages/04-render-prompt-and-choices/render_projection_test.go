@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 const testProgramText = "import cadquery as cq\n\nresult = cq.Workplane(\"XY\").box(10, 20, 5)\n"

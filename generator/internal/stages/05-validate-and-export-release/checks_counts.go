@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strconv"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // counts returns the observed counts of one dimension at one scope and its

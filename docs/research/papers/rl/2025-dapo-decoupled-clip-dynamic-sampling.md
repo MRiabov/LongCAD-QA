@@ -29,7 +29,7 @@ The four DAPO techniques, as commonly summarized:
 - **Overlong reward shaping** — penalize runaway-length completions instead of
   letting them poison the signal.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - Gives the concrete mechanism for the system plan's Training stage 3: run GRPO
   *with dynamic sampling*, not vanilla GRPO, or degenerate groups (the recorded

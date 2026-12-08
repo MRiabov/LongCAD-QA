@@ -17,14 +17,14 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from cadqa_dataset_generator import s02b_execute_cadquery as stage
-from cadqa_dataset_generator import s02b_point_probes as probes
-from cadqa_dataset_generator.contracts import (
+from longcadqa_dataset_generator import s02b_execute_cadquery as stage
+from longcadqa_dataset_generator import s02b_point_probes as probes
+from longcadqa_dataset_generator.contracts import (
     S02aExtractCadqueryAstRequest,
     S02bExecuteCadqueryRequest,
 )
-from cadqa_dataset_generator.s02a_extract_cadquery_ast import run as run_02a
-from cadqa_dataset_generator.schemas import NORMALIZED_PROGRAM
+from longcadqa_dataset_generator.s02a_extract_cadquery_ast import run as run_02a
+from longcadqa_dataset_generator.schemas import NORMALIZED_PROGRAM
 
 
 @dataclass

@@ -3,8 +3,8 @@ package construct_task_definitions
 import (
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // supplyIdentityInput is the canonical payload a settled ruling is scoped to.

@@ -1,6 +1,6 @@
-# High-Hop CAD-QA Task Specification
+# High-Hop LongCAD-QA Task Specification
 
-High-hop CAD-QA is the BrowseComp slice of the same graph-first benchmark, not
+High-hop LongCAD-QA is the BrowseComp slice of the same graph-first benchmark, not
 a separate pipeline.
 
 Rows use 3+ logical hops and should combine broad clues over profiles,

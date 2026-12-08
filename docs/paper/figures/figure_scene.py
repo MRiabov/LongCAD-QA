@@ -547,7 +547,7 @@ def build_figure(oracle: TaskOracle) -> FigureSpec:
     )
 
     panel = PanelSpec(
-        eyebrow="CAD-QA · task example",
+        eyebrow="LongCAD-QA · task example",
         question=oracle.task.question,
         clues=[
             PanelClue(

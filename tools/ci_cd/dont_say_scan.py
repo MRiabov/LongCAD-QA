@@ -36,7 +36,7 @@ from tools.ci_cd.dont_say_rules import (
     name_match,
 )
 
-logger = logging.getLogger("cadqa.dont_say_scan")
+logger = logging.getLogger("longcadqa.dont_say_scan")
 
 SCAN_ROOTS = (
     "contracts",
@@ -599,7 +599,7 @@ def iter_folders(roots: list[str]) -> list[Path]:
 def collect_hits(
     roots: list[str], rules: list[Rule], *, names: bool = True
 ) -> list[Hit]:
-    """Scan every file's prose, and every name CAD-QA declares."""
+    """Scan every file's prose, and every name LongCAD-QA declares."""
 
     files = iter_files(roots)
     go: dict[Path, list[Declaration]] = {}

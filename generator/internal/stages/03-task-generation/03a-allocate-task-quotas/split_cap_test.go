@@ -3,7 +3,7 @@ package allocate_task_quotas
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // splitCapSupport is the 2026-12-01b dev sample's support projection: seven task

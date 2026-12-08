@@ -1056,7 +1056,7 @@ W6b replay still reaches the release-check gate after the column patch.
 dataset-generator code; this item is listed here only because the first `P0`
 release depends on it. Implement it in the train-and-eval tree, and keep its
 contract in
-[`docs/train-and-eval/evaluation/`](../../../docs/train-and-eval/evaluation/README.md).
+[`docs/_archive/train-and-eval/evaluation/`](../../../docs/_archive/train-and-eval/evaluation/README.md).
 It is not a dataset work item and does not belong under `generator/` or
 `docs/dataset/implementation/`.
 

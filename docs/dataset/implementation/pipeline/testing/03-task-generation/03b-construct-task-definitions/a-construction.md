@@ -81,6 +81,14 @@ margin and beyond is decided false. A threshold clue whose threshold is inside
 the margin of a candidate value fails the same check, and a membership answer
 reads the margin the probe recorded rather than recomputing it.
 
+The test also pins the comparison and measured-angle boundaries. A strict
+comparison whose deciding reference member is a distinct entity at the same
+reading is undecided and fails `predicate_margin`, and so is a measured angle
+equal to its threshold on the failing side. A reference member that does not
+decide the candidate's membership, and a candidate compared with itself, do not
+reject an otherwise decided clue. The test constructs these rows directly, so
+the same-category tie does not need a kernel program.
+
 The threshold margin is 1% relative (`DS-REQ-53`), not the kernel margin, so
 the test also pins the cut itself: `cutThreshold(1874.5883, 1911.3450)` emits no
 cut, because the canonical midpoint `1893` sits `0.97%` from the lower value,
@@ -185,7 +193,7 @@ programs partitions into two independent views, each with its own graph identity
 and final state, and the pass groups its input by part directory while keeping
 each program's input index. `TestPipelineEndToEnd` compares the release bytes at
 `--jobs 2` with the serial run, which pins the schedule-independent merge. The
-benchmark `BenchmarkShardGraphViews` (skipped unless `CADQA_GRAPH_SHARD_DIR`
+benchmark `BenchmarkShardGraphViews` (skipped unless `LONGCADQA_GRAPH_SHARD_DIR`
 names a `02c` part) reports the part's decode cost and allocation, so a
 per-program re-decode regression is visible.
 

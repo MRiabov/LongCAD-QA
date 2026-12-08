@@ -1,4 +1,4 @@
-"""CAD-QA evaluation runner.
+"""LongCAD-QA evaluation runner.
 
 The runner is a consumer tool: it reads the prompt-only view and the release
 table, invokes an LLM model, and writes responses for ``generator eval grade``.

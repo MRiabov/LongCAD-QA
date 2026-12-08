@@ -1,6 +1,6 @@
-# CAD-QA
+# LongCAD-QA
 
-CAD-QA is a benchmark of questions about CadQuery programs. Each task shows a
+LongCAD-QA is a benchmark of questions about CadQuery programs. Each task shows a
 CadQuery program, a target, a set of task clues, and one answer. In the P0
 setting the LLM model answers without access to CadQuery, OpenCascade, or any
 other CAD kernel: the program text is the evidence, and the answer is checked
@@ -21,7 +21,7 @@ uv run python tools/manual-verification/reproduce.py review
 ```
 
 The quickstart command runs the whole dataset pipeline on three committed
-CAD-QA programs and the scripted LLM evaluation, with no network and no API
+LongCAD-QA programs and the scripted LLM evaluation, with no network and no API
 key. It is a real three-program run, not an oracle and not a release.
 `review` serves the newest run in the dataset browser, which reads the tasks,
 the scenes, the review queue, and the evaluation traces. The step-by-step
@@ -46,7 +46,7 @@ The replacement is implemented:
 | `docs/dataset/implementation/pipeline/streamlined/` | One executable "what to do" doc per pipeline stage. |
 | `docs/dataset/implementation/pipeline/testing/` | One integration test contract per pipeline stage, plus fixtures and golden records. |
 | `generator/` | Go module: CLI, run-contract flags and exit codes, shared Parquet/policy/worker code. |
-| `generator/python/cadqa_dataset_generator/` | Python worker package: JSON worker protocol and one module per Python pipeline stage. |
+| `generator/python/longcadqa_dataset_generator/` | Python worker package: JSON worker protocol and one module per Python pipeline stage. |
 
 The Go module, the Python worker package, and every pipeline stage build and
 test. `generator run` executes the pipeline end to end, and
@@ -57,18 +57,18 @@ work list and current blockers are in
 and the intended tree is in
 [`docs/dataset/implementation/file-trees.md`](docs/dataset/implementation/file-trees.md).
 
-`docs/train-and-eval/` still describes the deleted training stack. It is kept
-for the rewrite and does not describe code that exists.
+`docs/_archive/train-and-eval/` still describes the deleted training stack. It
+is archived for the rewrite and does not describe code that exists.
 
 ## Repository layout
 
 ```text
 generator/            Go module: CLI, orchestrator, shared code, pipeline stage packages
 generator/config/     Generator inputs: balance, checks, tolerance, and prompt copy
-generator/python/cadqa_dataset_generator/   Python worker package and the 01d, 02a, and 02b pipeline stages
+generator/python/longcadqa_dataset_generator/   Python worker package and the 01d, 02a, and 02b pipeline stages
 docs/general-architecture/  Cross-cutting engineering contracts (CI/CD)
 docs/dataset/         The dataset design: requirements, implementation, decisions
-docs/train-and-eval/  Training and evaluation design (superseded, kept for the rewrite)
+docs/_archive/train-and-eval/  Archived training and evaluation design
 tests/                Repository tooling tests: CI gates and devtools
 tools/                Repository checks
 ```

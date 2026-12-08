@@ -10,7 +10,7 @@
 package releasecheck
 
 import (
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // MinimumCount converts a lower-bound share to an integer count. A lower bound

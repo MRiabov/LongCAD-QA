@@ -37,7 +37,7 @@ teacher that generated the synthetic data.
 - A fine-tuned Qwen3-4B matches or exceeds its GPT-OSS-120B teacher on 7 of 8
   tasks; on SQuAD 2.0 it beats the teacher by 19 points.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Three different winners for three questions (best base, best tuned, most
 tunable) from one experiment. Base rank does not predict fine-tuned rank, so a

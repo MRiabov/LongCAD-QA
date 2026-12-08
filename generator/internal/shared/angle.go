@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // DerivedAngleRuleVersion names the exact rule that evaluates a derived angle.

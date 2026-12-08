@@ -1,7 +1,7 @@
 package shared
 
 import (
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // ExternalDatasetManifestSHA256 hashes the canonical JSON of an external

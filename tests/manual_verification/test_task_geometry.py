@@ -13,8 +13,8 @@ sys.path.insert(0, str(TOOLS))
 
 from task_geometry import edge_fingerprint, face_fingerprint
 
-from cadqa_dataset_generator.canonicalization import fingerprint_sha256
-from cadqa_dataset_generator.s02b_execute_cadquery import (
+from longcadqa_dataset_generator.canonicalization import fingerprint_sha256
+from longcadqa_dataset_generator.s02b_execute_cadquery import (
     _edge_fingerprint_fields,
     _face_fingerprint_fields,
 )

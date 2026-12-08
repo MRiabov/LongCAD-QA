@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import hashlib
+import http.server
 import json
 import os
 import sys
+import threading
+import urllib.parse
 from pathlib import Path
+from typing import override
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -16,6 +21,7 @@ TOOLS = Path(__file__).resolve().parents[2] / "tools" / "manual-verification"
 sys.path.insert(0, str(TOOLS))
 
 import reproduce
+import reproduce_fetch
 import reproduce_pool
 import reproduce_review
 
@@ -178,6 +184,260 @@ def test_dev_sample_defaults_to_the_host_logical_cpu_count(
     assert args.jobs == (os.cpu_count() or 1)
 
 
+def test_fetch_parser_defaults(tmp_path: Path) -> None:
+    args = reproduce.parser().parse_args(["fetch", "--out", str(tmp_path / "fetch")])
+
+    assert args.command == "fetch"
+    assert args.repo == reproduce_fetch.DEFAULT_REPO
+    assert args.revision == reproduce_fetch.DEFAULT_REVISION
+    assert args.prefix == ""
+    assert args.with_traces is False
+    assert args.traces_prefix == reproduce_fetch.DEFAULT_TRACES_PREFIX
+    assert args.force is False
+    assert args.out == tmp_path / "fetch"
+
+
+def test_fetch_plan_uses_the_release_prefix(tmp_path: Path) -> None:
+    request = reproduce_fetch.FetchRequest(
+        repo="owner/repo",
+        revision="revision",
+        prefix="dev-sample",
+        output=tmp_path,
+    )
+    plan = {target.name: target for target in reproduce_fetch.fetch_plan(request)}
+
+    assert plan["release.parquet"].remote_path == "dev-sample/release.parquet"
+    assert plan["release.parquet"].local_path == tmp_path / "release.parquet"
+    assert plan["release.parquet"].required is True
+    assert plan["prompt-only.parquet"].required is False
+
+
+def test_release_hash_from_manifest_prefers_the_release_field() -> None:
+    first = "a" * 64
+    second = "b" * 64
+
+    assert (
+        reproduce_fetch.release_hash_from_manifest(
+            {"release_table_sha256": first, "release_table_file_sha256": second}
+        )
+        == first
+    )
+    assert (
+        reproduce_fetch.release_hash_from_manifest(
+            {"release_table_file_sha256": f"sha256:{second}"}
+        )
+        == second
+    )
+    assert reproduce_fetch.release_hash_from_manifest({}) is None
+
+
+def test_verify_release_hash_accepts_and_rejects(tmp_path: Path) -> None:
+    release = tmp_path / "release.parquet"
+    release.write_bytes(b"release payload")
+    digest = hashlib.sha256(b"release payload").hexdigest()
+    manifest = {"release_table_sha256": digest}
+
+    assert reproduce_fetch.verify_release_hash(release, manifest) == digest
+
+    release.write_bytes(b"changed")
+    with pytest.raises(SystemExit):
+        reproduce_fetch.verify_release_hash(release, manifest)
+
+
+def test_local_path_for_refuses_an_escape(tmp_path: Path) -> None:
+    output = tmp_path / "fetch"
+    output.mkdir()
+
+    assert (
+        reproduce_fetch.local_path_for(output, "eval-traces/a.jsonl")
+        == output / "eval-traces" / "a.jsonl"
+    )
+    with pytest.raises(SystemExit):
+        reproduce_fetch.local_path_for(output, "../escape.jsonl")
+
+
+def test_remote_file_url_quotes_revision_and_path() -> None:
+    url = reproduce_fetch.remote_file_url(
+        "owner/repo", "refs/heads/main", "eval-traces/a b.jsonl"
+    )
+
+    assert url == (
+        "https://huggingface.co/datasets/owner/repo/resolve/"
+        "refs%2Fheads%2Fmain/eval-traces/a%20b.jsonl"
+    )
+
+
+def published_handler(
+    directory: Path,
+) -> type[http.server.BaseHTTPRequestHandler]:
+    """Serve the subset of the Hugging Face dataset API the fetch reads."""
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            parsed = urllib.parse.urlparse(self.path)
+            parts = parsed.path.split("/")
+            if parts[:2] == ["", "datasets"]:
+                relative = "/".join(parts[6:])
+                file_path = directory / relative
+                if file_path.is_file():
+                    body = file_path.read_bytes()
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                else:
+                    self.send_error(404)
+                return
+            if parts[:3] == ["", "api", "datasets"]:
+                prefix = "/".join(parts[7:]).strip("/")
+                entries = [
+                    {"type": "file", "path": path.relative_to(directory).as_posix()}
+                    for path in sorted(directory.rglob("*"))
+                    if path.is_file()
+                    and (
+                        not prefix
+                        or path.relative_to(directory)
+                        .as_posix()
+                        .startswith(f"{prefix}/")
+                    )
+                ]
+                body = json.dumps(entries).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            self.send_error(404)
+
+        @override
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    return Handler
+
+
+def test_fetch_downloads_a_published_bundle(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    published = tmp_path / "published"
+    published.mkdir()
+    release_bytes = b"published release"
+    (published / "release.parquet").write_bytes(release_bytes)
+    digest = hashlib.sha256(release_bytes).hexdigest()
+    (published / "manifest.json").write_text(
+        json.dumps({"release_table_sha256": digest}), encoding="utf-8"
+    )
+    (published / "prompt-only.parquet").write_bytes(b"prompt")
+    (published / "dataset-card.md").write_text("# card\n", encoding="utf-8")
+    evaluation_trace = published / "eval-traces" / "task" / "000.jsonl"
+    evaluation_trace.parent.mkdir(parents=True)
+    evaluation_trace.write_text("{}\n", encoding="utf-8")
+    server = http.server.ThreadingHTTPServer(
+        ("127.0.0.1", 0), published_handler(published)
+    )
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
+    monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+        monkeypatch.setattr(reproduce_fetch, "HF_DATASET", f"{base}/datasets")
+        monkeypatch.setattr(reproduce_fetch, "HF_API", f"{base}/api/datasets")
+        output = tmp_path / "fetch"
+        args = reproduce.parser().parse_args(
+            [
+                "fetch",
+                "--repo",
+                "owner/repo",
+                "--revision",
+                "rev",
+                "--out",
+                str(output),
+                "--with-traces",
+            ]
+        )
+
+        assert reproduce_fetch.command_fetch(args) == 0
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+    summary = json.loads(capsys.readouterr().out)
+    assert (output / "release.parquet").read_bytes() == release_bytes
+    assert summary["release_table_sha256"] == digest
+    assert summary["prompt_only"] == str(output / "prompt-only.parquet")
+    assert summary["dataset_card"] == str(output / "dataset-card.md")
+    assert summary["traces"] == str(output / "eval-traces")
+    assert summary["evaluation_trace_file_count"] == 1
+    assert (output / "eval-traces" / "task" / "000.jsonl").is_file()
+
+
+def test_fetch_summary_reads_a_prepared_bundle(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    output = tmp_path / "fetch"
+    output.mkdir()
+    release = output / "release.parquet"
+    release.write_bytes(b"release")
+    digest = hashlib.sha256(b"release").hexdigest()
+    (output / "manifest.json").write_text(
+        json.dumps({"release_table_sha256": digest}), encoding="utf-8"
+    )
+    prompt_only = output / "prompt-only.parquet"
+    prompt_only.write_bytes(b"prompt")
+
+    def present(url: str, destination: Path, *, force: bool) -> bool:
+        return destination.exists()
+
+    monkeypatch.setattr(reproduce_fetch, "download_file", present)
+    args = reproduce.parser().parse_args(["fetch", "--out", str(output)])
+
+    assert reproduce_fetch.command_fetch(args) == 0
+
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["release"] == str(release)
+    assert summary["release_table_sha256"] == digest
+    assert summary["prompt_only"] == str(prompt_only)
+    assert summary["traces"] is None
+    assert "--release" in summary["review_command"]
+
+
+def test_fetch_summary_counts_the_traces(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    output = tmp_path / "fetch"
+    output.mkdir()
+    release = output / "release.parquet"
+    release.write_bytes(b"release")
+    digest = hashlib.sha256(b"release").hexdigest()
+    (output / "manifest.json").write_text(
+        json.dumps({"release_table_sha256": digest}), encoding="utf-8"
+    )
+    evaluation_trace = output / "eval-traces" / "task" / "000.jsonl"
+    evaluation_trace.parent.mkdir(parents=True)
+    evaluation_trace.write_text("{}\n", encoding="utf-8")
+
+    def present(url: str, destination: Path, *, force: bool) -> bool:
+        return destination.exists()
+
+    def traces(repo: str, revision: str, prefix: str) -> list[str]:
+        return ["eval-traces/task/000.jsonl"]
+
+    monkeypatch.setattr(reproduce_fetch, "download_file", present)
+    monkeypatch.setattr(reproduce_fetch, "list_remote_files", traces)
+    args = reproduce.parser().parse_args(
+        ["fetch", "--out", str(output), "--with-traces"]
+    )
+
+    assert reproduce_fetch.command_fetch(args) == 0
+
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["traces"] == str(output / "eval-traces")
+    assert summary["evaluation_trace_file_count"] == 1
+
+
 def test_evaluation_request_uses_the_built_generator(tmp_path: Path) -> None:
     args = reproduce.parser().parse_args(
         [
@@ -289,7 +549,7 @@ def test_browser_argv_derives_the_graph_and_eval_runs(tmp_path: Path) -> None:
         web_dist=tmp_path / "dist",
         cache_dir=tmp_path / "cache",
         port=8767,
-        reviewer="reviewer",
+        reviewer_name="reviewer",
     )
     argv = reproduce_review.browser_argv(request)
 
@@ -298,7 +558,21 @@ def test_browser_argv_derives_the_graph_and_eval_runs(tmp_path: Path) -> None:
     assert argv[argv.index("--graph") + 1] == str(graph)
     assert argv[argv.index("--eval-run") + 1] == str(eval_run)
     assert argv[argv.index("--port") + 1] == "8767"
-    assert argv[argv.index("--reviewer") + 1] == "reviewer"
+    assert "--reviewer" in argv
+    assert argv[argv.index("--reviewer-name") + 1] == "reviewer"
+
+
+def test_review_command_line_marks_the_mode(tmp_path: Path) -> None:
+    release = tmp_path / "release.parquet"
+
+    owner = reproduce_review.review_command_line("--release", release)
+    reviewer = reproduce_review.review_command_line(
+        "--release", release, reviewer_mode=True
+    )
+
+    assert "--no-reviewer" in owner
+    assert "--reviewer" in reviewer
+    assert "--reviewer" not in owner.split()
 
 
 def test_review_parser_has_the_browser_defaults(tmp_path: Path) -> None:
@@ -311,8 +585,16 @@ def test_review_parser_has_the_browser_defaults(tmp_path: Path) -> None:
     assert args.eval_run == []
     assert args.host == "127.0.0.1"
     assert args.port == 8765
+    assert args.reviewer is True
+    assert args.reviewer_name == reproduce_review.DEFAULT_REVIEWER
     assert args.web_dist == reproduce_review.BROWSER_DIST
     assert args.cache_dir == reproduce_review.BROWSER_CACHE
+
+
+def test_review_can_disable_reviewer_mode() -> None:
+    args = reproduce.parser().parse_args(["review", "--no-reviewer"])
+
+    assert args.reviewer is False
 
 
 def test_review_refuses_a_gold_oracle_input() -> None:

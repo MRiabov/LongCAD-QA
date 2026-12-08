@@ -1,7 +1,7 @@
 # CADEditQA Task Specification Draft
 
-This is a draft seed specification for edit-oriented CAD-QA task families. The
-first implemented slices should be conservative and should reuse CAD-QA source
+This is a draft seed specification for edit-oriented LongCAD-QA task families. The
+first implemented slices should be conservative and should reuse LongCAD-QA source
 records, traces, label policies, split groups, and verifier infrastructure.
 
 ## Purpose
@@ -24,7 +24,7 @@ constrained answer formats, target metadata, and verifier-oriented structured
 answers so edit success, magnitude error, and side effects can be scored
 consistently.
 
-## Relationship to CAD-QA
+## Relationship to LongCAD-QA
 
 Edit rows must reuse the same source programs, operation graphs, isolated
 execution traces, raw labels, provenance records, split grouping, and verifier

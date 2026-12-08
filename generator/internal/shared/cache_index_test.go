@@ -6,7 +6,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 func writeCacheTestPart(t *testing.T, path string) {

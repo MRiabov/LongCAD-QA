@@ -36,7 +36,7 @@ for best after fine-tuning; the LLM model with the best base score finished
 behind. The two authors' reading: base leaderboards are a poor guide to which
 base LLM model to fine-tune.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Repeats the small-LLM-model result at the mid-size MoE tier (the ordering nearly
 inverts), so it is further evidence that our "effort without gain" is more

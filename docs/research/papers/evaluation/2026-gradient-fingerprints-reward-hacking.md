@@ -30,12 +30,12 @@ pipeline that uses the detector to guide rejection fine-tuning.
 - Hacking behaviors **emerge gradually before dominating** late in a training
   run — early detection enables intervention.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - Gives the concrete detection method the system plan's reward-hacking audit
   should aspire to, and a counterfactual ground-truth label
   (correct-under-both-hints = non-hacking).
-- For CAD-QA a plausible loophole is the `run_code`/kernel tool or a prompt
+- For LongCAD-QA a plausible loophole is the `run_code`/kernel tool or a prompt
   artifact leaking the answer; the counterfactual test (inject a wrong hint;
   does the answer follow the hint?) is cheap and should be run before trusting
   any RL gain.

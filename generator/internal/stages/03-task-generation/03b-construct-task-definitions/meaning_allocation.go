@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // meaningAllocation is one meaning and the count the batch reserves for it.

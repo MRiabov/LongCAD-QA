@@ -1,6 +1,6 @@
-# CAD-QA paper (CA2 report)
+# LongCAD-QA paper (CA2 report)
 
-The written manuscript for CAD-QA: *CAD-QA: A Benchmark Verifying Geometry
+The written manuscript for LongCAD-QA: *LongCAD-QA: A Benchmark Verifying Geometry
 Reasoning over Complex Procedural CAD Programs* (Maksym Riabov, Research in
 Computing, National College of Ireland; Continuous Assessment 2). It is the
 proposal that the code, dataset, and fine-tuning work implement.
@@ -13,7 +13,7 @@ proposal that the code, dataset, and fine-tuning work implement.
   (same prose, same Harvard reference list; only section-number prefixes and
   quote glyphs differ). Edit the `.tex` first, then bring the `.md` back into
   parity, or regenerate the `.md` with pandoc.
-- `CAD-QA_report.md` — working scaffold for the MSc Research Project Report,
+- `LongCAD-QA_report.md` — working scaffold for the MSc Research Project Report,
   following the NCI report template's section order (title page, abstract,
   introduction, related work, methodology, design, implementation, evaluation,
   conclusion, references). Sections are bullet-point outline notes inside HTML

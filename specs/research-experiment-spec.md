@@ -1,4 +1,4 @@
-# CAD-QA Research Experiment Specification
+# LongCAD-QA Research Experiment Specification
 
 Experiments should evaluate one graph-first benchmark, grouped by hop count,
 relation family, and measurement scope.
@@ -44,7 +44,7 @@ but they must not dominate headline fine-tuning or benchmark numbers.
 
 Report closed-book zero-shot, few-shot, answer-only SFT, and candidate-trace
 reasoning SFT when artifacts exist and pass geometry-first quality gates. The
-central hypothesis is that graph-derived CAD-QA supervision improves CAD
+central hypothesis is that graph-derived LongCAD-QA supervision improves CAD
 editing and debugging by teaching models to resolve entities, traverse
 relations, compare metrics, and reject ambiguous answers.
 

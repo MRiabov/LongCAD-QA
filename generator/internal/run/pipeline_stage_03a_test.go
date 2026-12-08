@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	allocate_task_quotas "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03a-allocate-task-quotas"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	allocate_task_quotas "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03a-allocate-task-quotas"
 )
 
 // TestPreviousFamilyAssignmentReadsTheCommittedPlan pins where a 03a

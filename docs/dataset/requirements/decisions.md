@@ -2,7 +2,7 @@
 
 **Status:** active, 2026-11-21.
 
-Requirements-level decisions for the CAD-QA dataset, in ADR format
+Requirements-level decisions for the LongCAD-QA dataset, in ADR format
 ([`../../docs-conventions.md`](../../docs-conventions.md)). A decision here
 states a property of the dataset or of the task unit, without reference to which
 pipeline stage computes it. Implementation decisions that span pipeline stages
@@ -739,8 +739,8 @@ numbers are the citation keys and never change meaning.
 - **Status:** accepted (2026-11-20).
 - **Context:** The prompt could be delivered as a system prompt. Many training
   stacks strip or special-case the system role, and a dataset that ships its
-  task as a system prompt trains an LLM model to treat a CAD-QA question as a
-  standing instruction rather than a request. The dataset also should not own
+  task as a system prompt trains an LLM model to treat a LongCAD-QA question as
+  a standing instruction rather than a request. The dataset also should not own
   harness policy: retry rules, tool access, answer extraction, and the answer
   instruction and submission format belong to whoever runs the LLM model.
 - **Decision:** The release `prompt` column is the user message. The dataset

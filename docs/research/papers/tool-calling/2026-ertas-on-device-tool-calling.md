@@ -34,7 +34,7 @@ cards, not first-party measurements.
   E4B produces ~15–20% fewer output tokens per tool call because of its native
   tokens.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Another instance of post-fine-tune parity: the choice between these bases is
 dominated by latency, license, and reasoning quality rather than raw base

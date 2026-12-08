@@ -1,4 +1,4 @@
-"""Render the paper's example CAD-QA task as a reproducible figure.
+"""Render the paper's example LongCAD-QA task as a reproducible figure.
 
 The geometry comes from :mod:`figure_scene`; Blender renders the scene
 offscreen; Pillow lays the question beside the render and draws the clue

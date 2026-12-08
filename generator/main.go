@@ -1,4 +1,4 @@
-// Command generator is the CAD-QA dataset generator.
+// Command generator is the LongCAD-QA dataset generator.
 //
 // There is one binary. It owns the run directory, the run lock, pipeline stage
 // selection, the shared cache, and the exit codes. Python pipeline stage workers are
@@ -9,7 +9,7 @@ import (
 	"context"
 	"os"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/run"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/run"
 )
 
 func main() {

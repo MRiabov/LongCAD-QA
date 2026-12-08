@@ -27,7 +27,7 @@ self-distillation, on new-task generalization and prior-capability retention.
   a sampling-based SFT step can capture much of the benefit at lower cost and
   lower hacking risk.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - It is the strongest argument that **Training stage 2 (RL-readiness gate +
   rejection-sampling fine-tuning) may be the whole answer for a single-GPU

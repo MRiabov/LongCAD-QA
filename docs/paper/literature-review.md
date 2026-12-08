@@ -203,7 +203,7 @@ measuring rather than assuming.
 | CAD-Editor (2025) | editing | instruction + program → edited program | success / validity | — | no |
 | HistCAD (2026) | editing benchmark | history + instruction → edited history | edit success | — | no |
 | BenchCAD Code QA (2026) | comprehension | program + numeric question → number | ratio accuracy | 1–2 | no |
-| **CAD-QA (this project)** | comprehension | program + question → structured answer | exact match | **1–10** | step curriculum + critical path |
+| **LongCAD-QA (this project)** | comprehension | program + question → structured answer | exact match | **1–10** | step curriculum + critical path |
 
 ## Scope note
 

@@ -28,7 +28,7 @@ configurations and SFT them on diverse tasks.
 - The proxy metrics reduce the relative performance-prediction error rate by
   over 50%.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Another academic warning against picking a base LLM model by a pre-training
 metric or leaderboard. It also offers a concrete cheap-selection method (proxy

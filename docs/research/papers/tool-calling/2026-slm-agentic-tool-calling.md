@@ -29,7 +29,7 @@ structured data interpretation.
   training of small LLM models can replace much larger general-purpose LLM
   models on narrow tasks at much lower cost.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 The strongest small-case point that targeted fine-tuning can dominate base size
 on a narrow tool-calling task. It is a single-epoch, single-task result, so it

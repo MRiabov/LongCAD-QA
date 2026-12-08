@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // goldProjection is the release-precision projection of one exact gold number
@@ -451,7 +451,7 @@ func ReadResponses(path string) ([]ResponseRow, error) {
 // GradeFile reads a release table and a responses file, grades every task, and
 // writes grades.parquet atomically.
 func GradeFile(input GradeInput) (GradeOutput, error) {
-	table, err := shared.ReadParquet[iocontracts.ReleaseRow](input.ReleasePath)
+	table, err := readReleaseTable(input.ReleasePath)
 	if err != nil {
 		return GradeOutput{}, err
 	}

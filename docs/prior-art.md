@@ -20,7 +20,7 @@ not the fastest way to a number.
 For each candidate below: read the code, record what it does, what we would
 adopt, and what we deliberately reject. The base-pipeline choice becomes a
 recorded decision (restructure plan D11); the current proposal is FT-D11 in
-`train-and-eval/fine-tuning/decisions.md`. Focus on:
+`_archive/train-and-eval/fine-tuning/decisions.md`. Focus on:
 
 - how reasoning data is generated (teacher vs on-policy vs rejection sampling);
 - how format is enforced (constrained decoding vs imitation);
@@ -65,8 +65,8 @@ retriever variants. There is no LFM2.6 generation — "2.6B" is a size.
 on one GPU. LFM2.5-2.6B and LFM2.5-8B-A1B sit in that range. Liquid positions
 the family for agentic tasks, tool calls, and data extraction, and recommends
 fine-tuning the small LLM models on narrow use cases — the same shape as
-CAD-QA's agent training trace and submit tools. Small LLM models are cheap to
-benchmark and fine-tune, so a canary is cheap.
+LongCAD-QA's agent training trace and submit tools. Small LLM models are cheap
+to benchmark and fine-tune, so a canary is cheap.
 
 **"Batteries-included" fine-tuning.** Interpreted: Liquid ships first-party
 fine-tuning tooling rather than leaving the loop to third parties.
@@ -89,12 +89,12 @@ tool-calling dataset shapes that `liquid-finetune` validates. This makes the
 "batteries" claim concrete: the tool/format contract is inherited, not
 hand-rolled — the exact axis where the Aug-2026 gemma work burned effort
 (`development-context.md`, "Tool-call and answer-submission format churn"). It
-also sharpens the lock-in caution below: the CAD-QA `submit_*` answer tools must
-be re-authored for these tokens and are not portable. (The docs briefly showed
-the repo as `leap-finetune`; Liquid renamed it to `Liquid4All/liquid-finetune`
-on 2026-10-08.) LFM2/LFM2.5 checkpoints ship in `bfloat16`; 4-bit GGUF
-(including the QAD Q4_0 checkpoints, ~97% of BF16) are separate deployment
-artifacts, so training is done on the bf16 base LLM model.
+also sharpens the lock-in caution below: the LongCAD-QA `submit_*` answer tools
+must be re-authored for these tokens and are not portable. (The docs briefly
+showed the repo as `leap-finetune`; Liquid renamed it to
+`Liquid4All/liquid-finetune` on 2026-10-08.) LFM2/LFM2.5 checkpoints ship in
+`bfloat16`; 4-bit GGUF (including the QAD Q4_0 checkpoints, ~97% of BF16) are
+separate deployment artifacts, so training is done on the bf16 base LLM model.
 
 **Adoption interest.** Candidate base pipeline for Phase 3; could replace or
 complement the current unsloth/trl gemma-4-E2B stack (FT-D1).
@@ -106,7 +106,8 @@ complement the current unsloth/trl gemma-4-E2B stack (FT-D1).
   well.
 - `liquid-finetune` is young (56 commits, 219 stars at survey time) and depends
   on vLLM for GRPO rollouts; our own vLLM parity is already unverified (FT-D10).
-- Any accuracy advantage on CAD-QA's multi-hop CAD reasoning is `[unverified]`.
+- Any accuracy advantage on LongCAD-QA's multi-hop CAD reasoning is
+  `[unverified]`.
 
 **Verification.** None yet. First check: a canary SFT on the 1-hop slice with
 LFM2.5-1.2B or LFM2.5-2.6B via `liquid-finetune`, evaluated on the `numpy` LLM
@@ -115,8 +116,8 @@ harness.
 ### External evidence on fine-tuning small LLM models (2025–2026)
 
 **Status:** recorded 2026-10-08 from a literature and benchmark pass, not from
-our runs. Motivated by the first CAD-QA passes with gemma-4-E2B and small Qwen
-LLM models looking like "lots of effort, little gain".
+our runs. Motivated by the first LongCAD-QA passes with gemma-4-E2B and small
+Qwen LLM models looking like "lots of effort, little gain".
 
 **Base rank does not predict fine-tuned rank.** Academic work finds that
 selecting a base LLM model by size, zero-shot score, or small-subset tuned
@@ -164,7 +165,7 @@ ahead of sub-1B [18].
 **Reasoning preservation (SFT vs RL).** "RL Squeezes, SFT Expands" (ICLR 2026)
 [7] finds SFT expands the reasoning graph while RL squeezes it into hub-like
 structures, and that the two-step SFT→RL ordering is best practice — directly
-relevant to CAD-QA's recorded GRPO collapse, which is a squeeze symptom.
+relevant to LongCAD-QA's recorded GRPO collapse, which is a squeeze symptom.
 "Learning What to Learn" (2026) [8] argues SFT should acquire not-yet-mastered
 skills and RL should consolidate skills already partly accessible, so difficulty
 must be aligned to the Training stage. Privileged on-policy distillation can
@@ -177,7 +178,7 @@ Program-to-Geometry problems) found even frontier LLM models below 50% at the
 highest abstraction level, with chain-of-thought not helping [10]; QueryCAD's
 CAD question-answering benchmark had GPT-4o answer 44 of 111 [11]; and NoReGeo
 reports that fine-tuning alone does not confer native geometric understanding
-[12]. For CAD-QA's hard (3+ hop) slice, a small base LLM model faces a
+[12]. For LongCAD-QA's hard (3+ hop) slice, a small base LLM model faces a
 capability ceiling, so "little gain" may be the task rather than the tuning.
 
 **Method and corpus choice for tool calling (2026).** A controlled study across
@@ -195,7 +196,7 @@ and a dedicated contamination-free function-calling evaluation now exists [29] �
 so the in-distribution magnitudes are upper bounds and this study is
 corroborating, not load-bearing.
 
-**Implication for CAD-QA.** The external evidence says a base-LLM-model swap
+**Implication for LongCAD-QA.** The external evidence says a base-LLM-model swap
 should not be expected to fix a recipe/data wall. Fix the recipe first
 (prompt-masked SFT, bounded epochs, SFT→RL ordering, difficulty-aligned data, a
 teacher that clears the task) and then, if still worth it, canary base LLM
@@ -213,16 +214,16 @@ recipe variable.
 **Status:** recorded 2026-10-08 from a targeted pass on RL post-training for
 small tool-calling LLM models. Motivated by the question "will a raw
 SFT-then-GRPO run work here". The answer is **no as-is**, and the fix is a
-system (`train-and-eval/fine-tuning/system.md`).
+system (`_archive/train-and-eval/fine-tuning/system.md`).
 
 **GRPO needs something left to learn.** A controlled web-agent study [20]
 establishes a *null*: GRPO adds no credible gain on tasks the supervised LLM
 model has already mastered, and 22 points where the reward is reachable by
 sampling; the failure is learning-rate-gated at the weights. This is the
-mechanism behind CAD-QA's recorded GRPO hop-2 collapse — a group whose rollouts
-all pass or all fail has zero advantage, so the gradient is zero. Two results
-turn this into a rule: keep only informative prompt groups (DAPO's dynamic
-sampling, [23]) and aim the training distribution at the
+mechanism behind LongCAD-QA's recorded GRPO hop-2 collapse — a group whose
+rollouts all pass or all fail has zero advantage, so the gradient is zero. Two
+results turn this into a rule: keep only informative prompt groups (DAPO's
+dynamic sampling, [23]) and aim the training distribution at the
 **RL-eligible pass rate around 0.5** (the ~0.25–0.75 intermediate-difficulty
 range maximizes reward variance, which lower-bounds the reverse KL and thus
 learnability, [21]; 50% pass rate maximizes reward entropy and group-filter
@@ -232,16 +233,16 @@ survival, and a 1/8 or 7/8 group carries about half the per-rollout information,
 **SFT+RL can fail outright, not just underperform.** BREAD [26] shows the SFT+RL
 recipe fails completely when the expert's training traces are too difficult for
 the small LLM model to express, or when the initialization has exponentially
-sparse rewards — both live risks on CAD-QA's hard hops. The mitigations are a
-Bridge that rewrites hard teacher training traces into learnable supervision [8]
-and a RL-readiness gate that refuses to run RL on an unreachable tier.
+sparse rewards — both live risks on LongCAD-QA's hard hops. The mitigations are
+a Bridge that rewrites hard teacher training traces into learnable supervision
+[8] and a RL-readiness gate that refuses to run RL on an unreachable tier.
 
 **The reward scorer is the objective, so audit it.** `Where the Verifier Fails`
 [24] audits the scorer rather than the LLM model over 307,420 verdicts:
 self-agreement on identical inputs ranges from 53.8% to 95.2%, and two
 configurations of the *same* library disagree on 49.9% of pairs; a numeric
 cascade accepts off-by-one answers as a scale-dependent step function. This
-makes CAD-QA's three divergent scorers (TA-A3) a P0 check before RL, and the
+makes LongCAD-QA's three divergent scorers (TA-A3) a P0 check before RL, and the
 equivalent-answer metamorphic fixture the right TA-A2 test. Reward hacking is
 the companion risk: hacking is often implicit and emerges gradually before
 dominating [28], and a dense heuristic reward layered on a sparse verifiable one
@@ -267,21 +268,21 @@ yields **vanishing learning signal** when problems are too easy or too hard. In
 the same line, RL on synthesized tasks transfers to a held-out benchmark only
 when the small LLM model is first SFT'd into the scaffold — a
 **warm-start that is a readiness check, not an accuracy target**, and over-doing
-it ossifies the policy [32]. For CAD-QA this moves the center of gravity from
-the SFT mix to the **task environment
+it ossifies the policy [32]. For LongCAD-QA this moves the center of gravity
+from the SFT mix to the **task environment
 
-- scorer** (a CAD-QA task generator with verifiable answers and the
+- scorer** (a LongCAD-QA task generator with verifiable answers and the
   `run_code`/kernel tool interface); SFT becomes a thin cold-start and the
   general external data becomes support/canary.
 
-**Implication for CAD-QA.** Do not run a raw SFT→GRPO. Run **Training stage 0**
-one-scorer + off-oracle audit, **Training stage 1** difficulty-aligned SFT with
-a Bridge for hard traces, **Training stage 2** a pass@k RL-readiness gate that
-also produces rejection-sampling SFT data, and **Training stage 3** GRPO with
-dynamic sampling only on learnable tiers, in a sandbox, with rollout logging.
-`liquid-finetune` already ships SFT, GRPO (TRL v1 `GRPOTrainer`), a `rewards/`
-callable registry, and an optional OpenEnv multiturn block, so the whole loop
-stays in one stack on Modal.
+**Implication for LongCAD-QA.** Do not run a raw SFT→GRPO. Run
+**Training stage 0** one-scorer + off-oracle audit, **Training stage 1**
+difficulty-aligned SFT with a Bridge for hard traces, **Training stage 2** a
+pass@k RL-readiness gate that also produces rejection-sampling SFT data, and
+**Training stage 3** GRPO with dynamic sampling only on learnable tiers, in a
+sandbox, with rollout logging. `liquid-finetune` already ships SFT, GRPO (TRL v1
+`GRPOTrainer`), a `rewards/` callable registry, and an optional OpenEnv
+multiturn block, so the whole loop stays in one stack on Modal.
 
 ### BenchCAD and the CAD benchmark saturation (2026)
 
@@ -292,25 +293,27 @@ BenchCAD (Zhang et al., 2026) has two lines on 17,900 execution-verified
 CadQuery programs, graded deterministically with no LLM judge: **1.0** (four
 tasks, including the **Code QA** comprehension task) and **2.0** (six
 reconstruction-only tasks — parts, assemblies, PCB wiring). The repo's research
-note holds a full three-way comparison table. Four findings matter for CAD-QA:
+note holds a full three-way comparison table. Four findings matter for
+LongCAD-QA:
 
 - **It now does comprehension, not only generation.** Besides Vision2Code and
   Code Edit, it has Vision QA and **Code QA** (CadQuery program + numeric
   question → number; 2,400 questions over 200 parts; symmetric-ratio grading).
-  Code QA is the CAD-QA base task shape, so the paper's "no open dataset" claim
-  no longer holds.
+  Code QA is the LongCAD-QA base task shape, so the paper's "no open dataset"
+  claim no longer holds.
 - **Generation tasks are saturating; comprehension is not.** Re-graded
   Vision2Code voxel IoU is ~0.27, but provider-reported IoU with no access to
   CadQuery is now ~0.49–0.75 and agentic ~0.87–0.96 (a different metric and
   split, not re-graded). Code QA total is 0.80–0.84, with a Spatial Reasoning
   axis of 0.537–0.731 against a 0.42 blind baseline.
-- **CAD-QA is differentiated by depth, not task shape.** Code QA is single-pass
-  numeric lookup; CAD-QA is multi-hop, distractor-rich reasoning beyond numeric
-  answers, over the CAD ontology, with automated graph-derived synthesis and a
-  Reasoning hop curriculum / critical path. Use BenchCAD `qa_code` as an
-  independent transfer benchmark (text-in, unsaturated), keep its programs out
-  of training (contamination), and run frontier LLM models on the immutable
-  CAD-QA hard slice to establish whether the multi-hop gap is still live.
+- **LongCAD-QA is differentiated by depth, not task shape.** Code QA is
+  single-pass numeric lookup; LongCAD-QA is multi-hop, distractor-rich reasoning
+  beyond numeric answers, over the CAD ontology, with automated graph-derived
+  synthesis and a Reasoning hop curriculum / critical path. Use BenchCAD
+  `qa_code` as an independent transfer benchmark (text-in, unsaturated), keep
+  its programs out of training (contamination), and run frontier LLM models on
+  the immutable LongCAD-QA hard slice to establish whether the multi-hop gap is
+  still live.
 - **2.0 is a different construct.** BenchCAD 2.0 is reconstruction-only
   (assemblies, PCB wiring) and adds no comprehension or multi-hop task, so it
   does not deepen the overlap.

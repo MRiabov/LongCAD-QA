@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared/releasecheck"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared/releasecheck"
 )
 
 func (e *checkEvaluator) shareRangeRows(check resolvedCheck) ([]iocontracts.CheckReportRow, error) {

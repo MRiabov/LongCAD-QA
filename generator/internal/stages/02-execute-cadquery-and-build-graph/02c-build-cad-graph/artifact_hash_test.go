@@ -10,8 +10,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 var uuidReflectType = reflect.TypeOf(uuid.UUID{})
@@ -169,14 +169,14 @@ func TestArtifactSHA256RoundTripsThroughParquet(t *testing.T) {
 }
 
 // TestArtifactSHA256ReproducesPersistedParts implements the O7d pool check.
-// CADQA_GRAPH_POOL_DIR names a 02c parts directory (a slice or the full pool);
+// LONGCADQA_GRAPH_POOL_DIR names a 02c parts directory (a slice or the full pool);
 // the test groups each part's rows by program, re-sorts them into the hash
 // order, and compares the recomputed hash and scheme with the completeness
 // report each part stores.
 func TestArtifactSHA256ReproducesPersistedParts(t *testing.T) {
-	root := os.Getenv("CADQA_GRAPH_POOL_DIR")
+	root := os.Getenv("LONGCADQA_GRAPH_POOL_DIR")
 	if root == "" {
-		t.Skip("CADQA_GRAPH_POOL_DIR is not set")
+		t.Skip("LONGCADQA_GRAPH_POOL_DIR is not set")
 	}
 	var partDirectories []string
 	if err := filepath.WalkDir(root, func(path string, entry fs.DirEntry, walkErr error) error {

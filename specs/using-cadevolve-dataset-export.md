@@ -1,6 +1,6 @@
 # Using CADEvolve Dataset Exports
 
-CADEvolve exports provide the primary source programs for CAD-QA.
+CADEvolve exports provide the primary source programs for LongCAD-QA.
 
 The graph-first loader expects a JSONL file with at least:
 

@@ -4,8 +4,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // TestResidualLedgerFromToolReadsInGo reads a ledger the Python tool wrote. The
@@ -17,11 +17,11 @@ import (
 //	  -run TestResidualLedgerFromToolReadsInGo \
 //	  -args ...
 //
-// with CADQA_W3C_RESIDUAL_LEDGER naming the ledger.
+// with LONGCADQA_W3C_RESIDUAL_LEDGER naming the ledger.
 func TestResidualLedgerFromToolReadsInGo(t *testing.T) {
-	path := os.Getenv("CADQA_W3C_RESIDUAL_LEDGER")
+	path := os.Getenv("LONGCADQA_W3C_RESIDUAL_LEDGER")
 	if path == "" {
-		t.Skip("CADQA_W3C_RESIDUAL_LEDGER is not set; skipping the residual ledger")
+		t.Skip("LONGCADQA_W3C_RESIDUAL_LEDGER is not set; skipping the residual ledger")
 	}
 	rows, err := shared.ReadParquet[iocontracts.ResidualLedgerRow](path)
 	if err != nil {

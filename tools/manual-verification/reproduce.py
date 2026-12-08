@@ -1,4 +1,4 @@
-"""Reproduce the CAD-QA dataset pipeline and LLM model evaluation.
+"""Reproduce the LongCAD-QA dataset pipeline and LLM model evaluation.
 
 The tool is written for a person, not for CI: every subcommand has a default
 for every input, so the whole run is one short command. It writes under
@@ -20,10 +20,18 @@ Subcommands:
     programs are downloaded. A local pool or a small uploaded pool can be used
     instead.
 
+``fetch``  Download and verify a published release for a read-only review.
+
 ``eval``
     Run the Python evaluation runner against a release. The scripted provider is
     the default; a real OpenAI-compatible endpoint is opt-in and reads its key
     from the environment variable named on the command line.
+
+``eval-study``
+    Run the three LLM harness modes over the same task selection, then build the
+    cross-mode report. It defaults to a real OpenAI-compatible endpoint over 20
+    tasks and three trials and fails before the first run when the API key named
+    by the model configuration is not set.
 
 ``review``
     Serve a run or an exported release in the dataset browser and print its URL.
@@ -50,17 +58,29 @@ import argparse
 import json
 import os
 import shutil
-import subprocess
 import sys
 from collections import Counter
 from collections.abc import Sequence
-from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 import pyarrow.parquet as pq
-import yaml
 from pydantic import BaseModel, ConfigDict, Field
+from reproduce_eval import (
+    EvaluationRequest,
+    HarnessMode,
+    Provider,
+    add_evaluation_flags,
+    add_study_flags,
+    build_generator,
+    choose_split,
+    command_eval,
+    command_eval_study,
+    evaluation_request_from_args,
+    prompt_only,
+    run_evaluation,
+)
+from reproduce_fetch import add_fetch_command
 from reproduce_pool import (
     CAD_EVOLVE_FILE,
     COVERAGE_FIXTURES,
@@ -86,20 +106,13 @@ from reproduce_review import (
     review_command_line,
 )
 
-
-class Provider(StrEnum):
-    """The LLM model response provider."""
-
-    SCRIPTED = "scripted"
-    OPENAI = "openai"
-
-
-class HarnessMode(StrEnum):
-    """The LLM harness mode: the tool set and the environment."""
-
-    NO_TOOLS = "no_tools"
-    NUMPY = "numpy"
-    CADQUERY = "cadquery"
+__all__ = [
+    "EvaluationRequest",
+    "HarnessMode",
+    "Provider",
+    "choose_split",
+    "evaluation_request_from_args",
+]
 
 
 class ReleaseSummary(BaseModel):
@@ -121,59 +134,6 @@ class ReleaseSummary(BaseModel):
     run_manifest: str | None = None
 
 
-class EvaluationRequest(BaseModel):
-    """One LLM model evaluation invocation."""
-
-    model_config = ConfigDict(arbitrary_types_allowed=True)
-
-    release: Path
-    prompt_only: Path
-    output: Path
-    generator: Path
-    provider: Provider
-    mode: HarnessMode
-    mode_env: Path | None = None
-    split: str | None = None
-    trials: int = Field(ge=1)
-    limit: int | None = Field(default=None, ge=1)
-    max_cost_usd: float = Field(default=40.0, ge=0.0)
-    model_config_path: Path | None = None
-    base_url: str | None = None
-    llm_model_name: str | None = None
-    api_key_env: str = Field(default="OPENAI_API_KEY", min_length=1)
-    reasoning_effort: str | None = None
-    service_tier: str | None = None
-    temperature: float = Field(default=1.0, ge=0.0, le=2.0)
-    seed: int | None = Field(default=7, ge=0)
-    max_tokens: int = Field(default=128_000, ge=1)
-    request_timeout_s: float = Field(default=660.0, gt=0.0)
-    llm_concurrency: int = Field(default=100, ge=1)
-    shell_concurrency: int = Field(default=8, ge=1)
-
-
-def build_generator(root: Path, output: Path) -> Path:
-    """Build the generator binary into ``output`` and return its path."""
-
-    output.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        completed = subprocess.run(
-            ["go", "build", "-o", str(output), "."],
-            cwd=root / "generator",
-            check=False,
-            text=True,
-            capture_output=True,
-        )
-    except FileNotFoundError as error:
-        raise SystemExit(
-            "cannot find the Go toolchain; install Go or pass --generator"
-        ) from error
-    if completed.returncode != 0:
-        raise SystemExit(
-            "cannot build the generator:\n" + completed.stdout + completed.stderr
-        )
-    return output
-
-
 def find_run_directory(runs_root: Path) -> Path:
     """Return the lowest numbered run directory under ``runs_root``."""
 
@@ -189,7 +149,7 @@ def generator_environment(python: Path) -> dict[str, str]:
     """Return the environment the generator uses for its Python worker."""
 
     environment = dict(os.environ)
-    environment.setdefault("CADQA_PYTHON", str(python))
+    environment.setdefault("LONGCADQA_PYTHON", str(python))
     return environment
 
 
@@ -253,127 +213,6 @@ def generator_run_command(
     if checks is not None:
         command.extend(["--checks", str(checks)])
     return command
-
-
-def prompt_only(generator: Path, release: Path, output: Path, root: Path) -> Path:
-    """Write the answer-free prompt-only view of a release."""
-
-    output.parent.mkdir(parents=True, exist_ok=True)
-    run_checked(
-        [
-            str(generator),
-            "eval",
-            "prompt-only",
-            "--release",
-            str(release),
-            "--out",
-            str(output),
-        ],
-        root,
-        dict(os.environ),
-    )
-    return output
-
-
-def choose_split(prompt_only_path: Path, requested: str | None) -> str:
-    """Return the requested split, or the split with the most rows."""
-
-    if requested is not None:
-        return requested
-    table = pq.read_table(prompt_only_path, columns=["split"])
-    counts = Counter(table.column("split").to_pylist())
-    if not counts:
-        raise SystemExit(f"prompt-only view {prompt_only_path} has no rows")
-    if "test" in counts:
-        return "test"
-    return counts.most_common(1)[0][0]
-
-
-def write_model_config(path: Path, request: EvaluationRequest) -> Path:
-    """Write a model configuration for an OpenAI-compatible endpoint."""
-
-    document: dict[str, Any] = {
-        "base_url": request.base_url,
-        "model": request.llm_model_name,
-        "api_key_env": request.api_key_env,
-        "temperature": request.temperature,
-        "seed": request.seed,
-        "max_tokens": request.max_tokens,
-        "request_timeout_s": request.request_timeout_s,
-    }
-    if request.reasoning_effort is not None:
-        document["reasoning_effort"] = request.reasoning_effort
-    if request.service_tier is not None:
-        document["service_tier"] = request.service_tier
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(yaml.safe_dump(document, sort_keys=True), encoding="utf-8")
-    return path
-
-
-def run_evaluation(request: EvaluationRequest, root: Path) -> Path:
-    """Run the Python evaluation runner and return its report path."""
-
-    split = choose_split(request.prompt_only, request.split)
-    command = [
-        sys.executable,
-        "-m",
-        "eval",
-        "run",
-        "--prompt-only",
-        str(request.prompt_only),
-        "--release",
-        str(request.release),
-        "--split",
-        split,
-        "--mode",
-        request.mode,
-        "--trials",
-        str(request.trials),
-        "--generator",
-        str(request.generator),
-        "--out",
-        str(request.output),
-        "--max-cost-usd",
-        str(request.max_cost_usd),
-    ]
-    if request.limit is not None:
-        command.extend(["--limit", str(request.limit)])
-    if request.mode != "no_tools":
-        if request.mode_env is None:
-            raise SystemExit(f"--mode {request.mode} needs --mode-env")
-        command.extend(["--mode-env", str(request.mode_env)])
-    if request.provider == "scripted":
-        command.extend(["--provider", "scripted"])
-    else:
-        if request.model_config_path is not None:
-            model_config = request.model_config_path
-        else:
-            if not request.base_url or not request.llm_model_name:
-                raise SystemExit(
-                    "--provider openai needs --base-url and --model-name, "
-                    "or --model-config"
-                )
-            if request.api_key_env not in os.environ:
-                raise SystemExit(
-                    f"set {request.api_key_env}, or pass --model-config with an "
-                    "endpoint that names its own key variable"
-                )
-            model_config = write_model_config(request.output / "model.toml", request)
-        command.extend(
-            [
-                "--provider",
-                "openai",
-                "--model",
-                str(model_config),
-                "--llm-concurrency",
-                str(request.llm_concurrency),
-                "--shell-concurrency",
-                str(request.shell_concurrency),
-            ]
-        )
-    print(f"evaluating split {split} with the {request.provider} provider", flush=True)
-    run_checked(command, root, dict(os.environ))
-    return request.output / "report.json"
 
 
 def summarize_release(
@@ -447,38 +286,6 @@ def print_summary(summary: ReleaseSummary, extra: dict[str, Any] | None = None) 
     if extra:
         document.update(extra)
     print(json.dumps(document, indent=2, sort_keys=True))
-
-
-def evaluation_request_from_args(
-    args: argparse.Namespace, generator: Path
-) -> EvaluationRequest:
-    """Build the typed request from the evaluation flags."""
-
-    return EvaluationRequest(
-        release=args.release,
-        prompt_only=args.prompt_only or Path(),
-        output=args.out.resolve() / "eval",
-        generator=generator,
-        provider=Provider(args.provider),
-        mode=HarnessMode(args.mode),
-        mode_env=args.mode_env,
-        split=args.split,
-        trials=args.trials,
-        limit=args.limit,
-        max_cost_usd=args.max_cost_usd,
-        model_config_path=args.model_config,
-        base_url=args.base_url,
-        llm_model_name=args.model_name,
-        api_key_env=args.api_key_env,
-        reasoning_effort=args.reasoning_effort,
-        service_tier=args.service_tier,
-        temperature=args.temperature,
-        seed=args.seed,
-        max_tokens=args.max_tokens,
-        request_timeout_s=args.request_timeout_s,
-        llm_concurrency=args.llm_concurrency,
-        shell_concurrency=args.shell_concurrency,
-    )
 
 
 def command_quickstart(args: argparse.Namespace) -> int:
@@ -597,44 +404,6 @@ def command_dev_sample(args: argparse.Namespace) -> int:
     return 0
 
 
-def command_eval(args: argparse.Namespace) -> int:
-    """Run the LLM model evaluation against one release."""
-
-    output = args.out.resolve()
-    output.mkdir(parents=True, exist_ok=True)
-    generator = args.generator or build_generator(REPO_ROOT, output / "generator")
-    release = args.release.resolve()
-    if release.is_dir():
-        release = release / "release.parquet"
-    if args.prompt_only is None:
-        prompt_only_path = prompt_only(
-            generator, release, output / "prompt-only.parquet", REPO_ROOT
-        )
-    else:
-        prompt_only_path = args.prompt_only.resolve()
-    request = evaluation_request_from_args(args, generator)
-    request.release = release
-    request.prompt_only = prompt_only_path
-    request.generator = generator
-    report = run_evaluation(request, REPO_ROOT)
-    print(
-        json.dumps(
-            {
-                "command": "eval",
-                "release": str(release),
-                "prompt_only": str(prompt_only_path),
-                "eval_report": str(report),
-                "review_command": review_command_line(
-                    "--release", release, eval_run=request.output
-                ),
-            },
-            indent=2,
-            sort_keys=True,
-        )
-    )
-    return 0
-
-
 def command_verify(args: argparse.Namespace) -> int:
     """Print the counts and identities of a run or release."""
 
@@ -675,36 +444,6 @@ def command_prepare_pool(args: argparse.Namespace) -> int:
             f"  hf upload {repository} {args.pool} {file_name} --repo-type dataset"
         )
     return 0
-
-
-def add_evaluation_flags(parser: argparse.ArgumentParser) -> None:
-    """Add the flags the evaluation runner reads."""
-
-    parser.add_argument(
-        "--provider",
-        choices=[provider.value for provider in Provider],
-        default="scripted",
-    )
-    parser.add_argument(
-        "--mode", choices=[mode.value for mode in HarnessMode], default="no_tools"
-    )
-    parser.add_argument("--mode-env", type=Path)
-    parser.add_argument("--split", default=None)
-    parser.add_argument("--trials", type=int, default=1)
-    parser.add_argument("--limit", type=int)
-    parser.add_argument("--max-cost-usd", type=float, default=40.0)
-    parser.add_argument("--model-config", type=Path)
-    parser.add_argument("--base-url")
-    parser.add_argument("--model-name")
-    parser.add_argument("--api-key-env", default="OPENAI_API_KEY")
-    parser.add_argument("--reasoning-effort")
-    parser.add_argument("--service-tier")
-    parser.add_argument("--temperature", type=float, default=1.0)
-    parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--max-tokens", type=int, default=128_000)
-    parser.add_argument("--request-timeout-s", type=float, default=660.0)
-    parser.add_argument("--llm-concurrency", type=int, default=100)
-    parser.add_argument("--shell-concurrency", type=int, default=8)
 
 
 def add_output_flag(parser: argparse.ArgumentParser, name: str) -> None:
@@ -753,6 +492,7 @@ def parser() -> argparse.ArgumentParser:
     dev.add_argument("--no-cache", action="store_true")
     dev.add_argument("--log-level", default="info")
     dev.set_defaults(handler=command_dev_sample)
+    add_fetch_command(subparsers, add_output_flag)
 
     evaluate = subparsers.add_parser("eval", help="run the LLM model evaluation")
     add_output_flag(evaluate, "eval")
@@ -761,6 +501,17 @@ def parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--generator", type=Path)
     add_evaluation_flags(evaluate)
     evaluate.set_defaults(handler=command_eval)
+
+    study = subparsers.add_parser(
+        "eval-study",
+        help="run the three-mode LLM evaluation and build the cross-mode report",
+    )
+    add_output_flag(study, "eval-study")
+    study.add_argument("--release", type=Path, required=True)
+    study.add_argument("--prompt-only", type=Path)
+    study.add_argument("--generator", type=Path)
+    add_study_flags(study)
+    study.set_defaults(handler=command_eval_study)
 
     verify = subparsers.add_parser("verify", help="print a run or release summary")
     group = verify.add_mutually_exclusive_group(required=True)

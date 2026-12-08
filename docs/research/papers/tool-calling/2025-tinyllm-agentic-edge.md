@@ -30,7 +30,7 @@ xLAM.
 - Combines several optimization strategies and reports per-category BFCL
   results.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Academic evidence for the useful size range: below ~1B the capability falls off,
 while 1–3B is competitive on tool calling. Useful when deciding whether a very

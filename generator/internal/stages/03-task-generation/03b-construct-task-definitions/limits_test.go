@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // testConstructionLimits is the bound set the unit tests construct under. It is

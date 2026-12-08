@@ -2,7 +2,7 @@
 
 **Status:** synthesis note, 2026-11-19. External literature analysis, not our
 result. Locates the clue-chain construction engine in the classical set-cover
-and test-cover literature and states what is genuinely new in CAD-QA's
+and test-cover literature and states what is genuinely new in LongCAD-QA's
 packaging. Exempt from the project glossary: it uses the mathematical vocabulary
 of the fields it cites.
 
@@ -133,7 +133,7 @@ not "hypotheses that yield the same numeric answer within tolerance". The
 design's relation is **answer-induced**, and no covering-problem paper was found
 that uses it. Confidence is medium rather than high only because the CAD-grading
 literature is thin enough that an unindexed workshop paper could hide the idea:
-the entire tolerance record in CAD-QA is BenchCAD's **±5% on ratios**
+the entire tolerance record in LongCAD-QA is BenchCAD's **±5% on ratios**
 ([arXiv:2605.10865v2](https://arxiv.org/html/2605.10865v2)) and QueryCAD's
 regex/list equality, which is not a tolerance at all
 ([arXiv:2409.08704](https://arxiv.org/html/2409.08704)).
@@ -200,7 +200,7 @@ the solid, and difficulty organised as a four-level capability hierarchy L1–L4
 that is a property of the question, not of any chain
 ([arXiv:2605.10865](https://arxiv.org/html/2605.10865)). QueryCAD is 111
 handcrafted questions over 18 STEP models with answers measured by a CAD kernel,
-and its authors state that no CAD-QA dataset existed before it and that
+and its authors state that no LongCAD-QA dataset existed before it and that
 GPT-4o-generated questions were "often unclear and ambiguous"
 ([arXiv:2409.08704](https://arxiv.org/html/2409.08704)). SGP-Bench poses
 4-option multiple-choice questions about symbolic CAD command sequences, but
@@ -460,9 +460,9 @@ selected in step 1"), which makes the object closer to a query plan — a pipeli
 of selections — than to a tree.
 
 **The Hugging Face artefact is this project's own.** `MRiabov/cadqa-rl-2000`
-looks exactly like the missing prior art: rows "derived from the CAD-QA
+looks exactly like the missing prior art: rows "derived from the LongCAD-QA
 benchmark (`release_10k` train split, `cad_browsecomp` difficulty)", generated
-"by the CAD-QA pipeline (AST/dataflow graph + CadQuery execution) from the
+"by the LongCAD-QA pipeline (AST/dataflow graph + CadQuery execution) from the
 public CADEvolve source corpus", with fields `logical_hop_count`,
 `geometry_hop_count`, and `relation_families`, and prompts of the form "Identify
 the target path point that satisfies all of these constraints… Within the
@@ -527,7 +527,7 @@ list; fill those in from the PDFs rather than from memory.
   the nearest published analogue of strict shrinkage.
 - **CogniLoad (ICLR 2026)** — independent multi-axis difficulty control, the
   closest existing grid.
-- **BenchCAD (arXiv:2605.10865)** — the closest CAD-QA artefact, and the
+- **BenchCAD (arXiv:2605.10865)** — the closest LongCAD-QA artefact, and the
   evidence that CAD difficulty is a capability tier rather than a chain length.
 - **van der Linden (2005), *Linear Models for Optimal Test Design*, Springer** —
   automated test assembly and shadow tests, the global-selection lineage.

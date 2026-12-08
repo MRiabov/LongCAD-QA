@@ -403,7 +403,7 @@ evaluation material stays in
 - **Status:** accepted (2026-12-04), owner.
 - **Context:** the system prompt is written into every published session trace
   ([`runner.md`](runner.md#4-run-identity-and-resume) and `E-R10`), and the
-  dataset is about to be public. “You are solving a CAD-QA task” adds no
+  dataset is about to be public. “You are solving a LongCAD-QA task” adds no
   information to “the user gives you a CadQuery program and a question about
   it”, but it names the benchmark, gives the LLM model an eval cue, and becomes
   a permanent fingerprint in the released traces and any training data derived

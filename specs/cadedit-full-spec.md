@@ -1,8 +1,8 @@
 # CADEditQA: Dataset And Training Spec
 
-CADEditQA is a natural continuation of CAD-QA.
+CADEditQA is a natural continuation of LongCAD-QA.
 
-CAD-QA asks:
+LongCAD-QA asks:
 
 > Given CadQuery code, what geometry, topology, selector result, point label, or
 > provenance relation follows from the construction?
@@ -223,7 +223,7 @@ Report:
 
 ## 9. Splits
 
-CADEditQA uses CAD-QA split groups:
+CADEditQA uses LongCAD-QA split groups:
 
 - source ID;
 - generator ID;

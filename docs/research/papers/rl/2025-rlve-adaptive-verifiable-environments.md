@@ -37,14 +37,14 @@ suite of 400 environments.
 - The authors expect **environment engineering** to become as foundational as
   feature/data/prompt engineering.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 - It is the direct evidence for the system plan's thesis: the lever is the
   **number and quality of verifiable environments**, not the SFT volume.
 - The "too easy or too hard → vanishing signal" finding is the same RL-eligible
   pass rate the plan already conditions on ([21][22]); RLVE adds that the fix is
   **adaptive/generated difficulty**, not just filtering.
-- The CAD-QA analogue: a task generator over the immutable dataset rows
+- The LongCAD-QA analogue: a task generator over the immutable dataset rows
   (Parquet/CSV → prompt + scalar gold) with configurable hop/difficulty, plus
   the exact-match scorer, is our `RLVE-Gym`.
 

@@ -160,8 +160,8 @@ recomputes the stored hash and the stored scheme. It proves the pair a reader
 compares.
 
 `TestArtifactSHA256ReproducesPersistedParts` is the pool check: with
-`CADQA_GRAPH_POOL_DIR` naming a `02c` parts directory it groups each part's rows
-by program, re-sorts them into the hash order, and asserts every stored
+`LONGCADQA_GRAPH_POOL_DIR` naming a `02c` parts directory it groups each part's
+rows by program, re-sorts them into the hash order, and asserts every stored
 `graph_artifact_sha256` and `graph_artifact_hash_scheme`. It is skipped when the
 environment variable is unset.
 

@@ -1,6 +1,6 @@
-# CAD-QA Experiment Workflow
+# LongCAD-QA Experiment Workflow
 
-Use this reference for CAD-QA and CADEditQA dataset, orchestration, SFT,
+Use this reference for LongCAD-QA and CADEditQA dataset, orchestration, SFT,
 Vast.ai, monitoring, and artifact-preservation tasks. Keep dated observations
 and outcomes in `docs/experiments/`; keep reusable operational procedure here.
 
@@ -165,8 +165,8 @@ bash scripts/devops/bootstrap_vast_instance.sh
 ```
 
 The bootstrap script installs `uv`, installs the project with
-`CADQA_EXTRAS=dev,cadquery,training` by default, and prints Python/Torch/CUDA/GPU
-state. Override `CADQA_EXTRAS` only when a smaller environment is intentional.
+`LONGCADQA_EXTRAS=dev,cadquery,training` by default, and prints Python/Torch/CUDA/GPU
+state. Override `LONGCADQA_EXTRAS` only when a smaller environment is intentional.
 
 Confirm CUDA after bootstrap:
 
@@ -365,7 +365,7 @@ deferred upload command.
   Unsloth combinations; record the runtime stack before training.
 - Plain SFT without assistant-only masking can overtrain on prompt
   reconstruction when the trainer path changes.
-- Random row caps can starve rare CAD-QA or CADEditQA families. Use
+- Random row caps can starve rare LongCAD-QA or CADEditQA families. Use
   task-balanced caps for canaries when possible.
 - Internal trainer eval plus a separate quality callback can duplicate
   expensive generation. Pick one evaluation path per budget run.

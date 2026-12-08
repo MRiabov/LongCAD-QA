@@ -400,6 +400,65 @@ drift is not caught.
 **Verification.** Every record's `answer.tolerance` equals
 `HalfUnitDecimalText(answer.value_text, 4)`, and the test asserts the equality.
 
+### UF-25 — A budget-stopped cell is re-scheduled in every batch
+
+**Owner docs:**
+[`d-fill-scheduler.md#round`](pipeline/03-task-generation/03b-construct-task-definitions/d-fill-scheduler.md#round),
+whose settled-ruling paragraph says a row is not scored while a ruling stands
+for the same supply identity, and whose `TG-31` sentence says a construction
+underfill with no retryable stop detail is `unknown` and is scored again in the
+next round.
+**Status:** blocked (`TG-31` decides the opposite of the fix below, so the
+verdict rule is the owner's call).
+
+A batch is a new query — the accepted set, each row's `remaining_count`, the
+per-program attempt counts and the capability profiles all move between batches
+— but it is not a new *program set*. `fillScheduler.candidates` emits one
+candidate per program, cell, and step count, `batch` ranks them by normalized
+deficit, and a cell whose search ended `search_budget`, `attempt_gate`, or
+`no_cover` keeps its remaining count. So the same dry cell tops the ranking
+again, the same programs are scheduled again, and nothing records "searched,
+nothing here" as terminal: the only stops that close a candidate are
+`attempt_gate` and `program_attempt_ceiling`, and both retire a *program*, not
+a cell.
+
+**Observed (2026-12-08, `p1-full-10k-rebalanced-2026-12-06`).** Attempts spent
+by the ceiling the cell recorded: `147,510` on cells that recorded ceiling zero
+against `263` on the cells that reached step 10. Of 5,081 probed cells, 1,544
+`measured`, 2,144 `search_budget`, 678 `attempt_gate`, 607 `no_cover`. Batch
+boundaries inside one pass came 11 minutes apart at first and then 18 hours
+apart for +58 definitions, and the pass ends when the run total is spent
+(`max_total_attempts` = `attempts_per_candidate_task` × the plan's candidate
+target ≈ 16,680 here, 15,888 spent), not when the demand is met. The wide tail
+run `p1-tail-focused-2026-12-07/step8910` shows the same thing across runs: 37
+of the 142 definitions in its first batch (26%) already existed in the merged
+release, because its selection is a prefix superset of the earlier 1,500-program
+sample and the fill had no verdict for those cells.
+
+**Recommendation.** Three changes, in this order:
+
+1. Record a completed cell search as a settled verdict carrying its stop class
+   (`search_budget`, `attempt_gate`, `no_cover`), under the supply identity, and
+   have `score` skip it the way it skips `no_request` and `accepted_miss`. Drop
+   those verdicts on a supply-identity change, like the other rulings.
+2. Rotate programs inside a pass: prefer a program the pass has not scheduled
+   since its last acceptance, so a batch covers the unsearched remainder instead
+   of re-ranking the same targets. This is what makes "batch" mean a slice of
+   the pool rather than a slice of time.
+3. Stop the pass on diminishing returns — end it when a batch's
+   accepted-per-attempt falls below a floor relative to the first batch — so the
+   rest of the run total is not spent confirming known-dry cells.
+
+The first change is not local: `TG-31` currently says a budget-stopped underfill
+is `unknown` and must be rescored, so the entry is `blocked` until the owner
+decides the verdict rule. The second changes scheduling order and therefore the
+seed path.
+
+**Verification.** A second batch in the same pass contains no cell whose first
+batch ended `search_budget`, `attempt_gate`, or `no_cover`; a rerun of the same
+inputs still produces byte-identical parts; and the second batch's
+accepted-per-attempt rate stays within one order of magnitude of the first's.
+
 ## Withdrawn
 
 ### UF-7 — Operation value answers are never supported

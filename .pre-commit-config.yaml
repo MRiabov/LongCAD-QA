@@ -91,4 +91,4 @@ repos:
         entry: tools/ci_cd/check-worker-contracts
         language: system
         pass_filenames: false
-        files: ^(contracts/|generator/python/cadqa_dataset_generator/contracts\.py|generator/internal/shared/(generate\.go|s01d_normalize_programs_contract\.go)|tools/contracts/)
+        files: ^(contracts/|generator/python/longcadqa_dataset_generator/contracts\.py|generator/internal/shared/(generate\.go|s01d_normalize_programs_contract\.go)|tools/contracts/)

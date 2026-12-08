@@ -1,9 +1,9 @@
-# CAD-QA documentation
+# LongCAD-QA documentation
 
 **Status:** active, 2026-12-05. The 2026-10 restructure is complete; superseded
 docs live under `_archive/` and are not specifications.
 
-This directory is the canonical documentation for CAD-QA: a benchmark for
+This directory is the canonical documentation for LongCAD-QA: a benchmark for
 reasoning over procedural CAD programs (CadQuery). The dataset release is the
 current deliverable; LLM fine-tuning is deferred to a later phase.
 
@@ -26,13 +26,12 @@ current deliverable; LLM fine-tuning is deferred to a later phase.
    pipeline docs are archived.
 10. **`dataset/implementation/`** — implementation docs for the dataset
     generator, including the generation pipeline.
-11. **`train-and-eval/datasets.md`** — the dataset → DatasetRole assignment.
-    Design input for the deferred training stack; its code was deleted
-    2026-11-21.
-12. **`train-and-eval/fine-tuning/`** — the fine-tuning design, kept for the
-    deferred rewrite.
+11. **`_archive/train-and-eval/datasets.md`** — archived design input for the
+    deferred training stack; its code was deleted 2026-11-21.
+12. **`_archive/train-and-eval/fine-tuning/`** — the archived fine-tuning
+    design.
 13. **`eval/README.md`** — the LLM model evaluation runner. The older
-    `train-and-eval/evaluation/` design is superseded input for it.
+    `_archive/train-and-eval/evaluation/` design is superseded input for it.
 
 ## Canonical references
 
@@ -47,15 +46,15 @@ current deliverable; LLM fine-tuning is deferred to a later phase.
 | What the dataset generator must produce | `dataset/requirements/PRD.md` |
 | How the release dataset is laid out | `dataset/requirements/release-dataset-contract.md` |
 | How the release dataset is produced | `dataset/implementation/pipeline/00-end-to-end.md` |
-| The deferred training design (the code was deleted 2026-11-21) | `train-and-eval/fine-tuning/training.md` |
-| Which data a release would train on, and in what order | `train-and-eval/fine-tuning/data.md` |
-| The deferred post-training loop (SFT → RL-readiness gate → RL) | `train-and-eval/fine-tuning/system.md` |
+| The archived training design (code deleted 2026-11-21) | `_archive/train-and-eval/fine-tuning/training.md` |
+| Which data a release would train on, and in what order | `_archive/train-and-eval/fine-tuning/data.md` |
+| The archived post-training loop (SFT → RL-readiness gate → RL) | `_archive/train-and-eval/fine-tuning/system.md` |
 | How models are evaluated | `eval/README.md` |
-| The evaluation design the rebuild replaced | `train-and-eval/evaluation/plan.md` |
-| Which dataset serves which role | `train-and-eval/datasets.md` |
+| The evaluation design the rebuild replaced | `_archive/train-and-eval/evaluation/plan.md` |
+| Which dataset serves which role | `_archive/train-and-eval/datasets.md` |
 | Paper citations and study notes | `research/` |
 | Past experiments (dated, committed records) | `experiments/` |
-| Decisions | `eval/implementation/decisions.md`; `train-and-eval/fine-tuning/decisions.md`; `dataset/requirements/decisions.md`; `dataset/implementation/decisions.md` |
+| Decisions | `eval/implementation/decisions.md`; `_archive/train-and-eval/fine-tuning/decisions.md`; `dataset/requirements/decisions.md`; `dataset/implementation/decisions.md` |
 | The written paper | `paper/CA2_Riabov_final.md` (with `paper/CA2_Riabov_final.tex`) |
 
 ## Conventions in one line
@@ -68,5 +67,6 @@ and code.
 
 The pre-restructure docs — the status log, handoffs, RL checkpoints, runbooks,
 analysis reports, the paper draft, and the agent training trace previews — now
-live under `_archive/`. They are **raw material**, not current specs; the docs
-above supersede them. `implementation_status.md` is retired.
+live under `_archive/`. The superseded training and evaluation design is under
+`_archive/train-and-eval/`. They are **raw material**, not current specs; the
+docs above supersede them. `implementation_status.md` is retired.

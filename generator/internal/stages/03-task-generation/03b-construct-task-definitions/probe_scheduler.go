@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"fmt"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // probeCandidates builds the bounded maximum-step probes for one program and

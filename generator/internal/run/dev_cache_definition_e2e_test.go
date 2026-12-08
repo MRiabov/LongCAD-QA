@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // pipelineStageUnits is the pair of dev cache counters a pipeline stage finish

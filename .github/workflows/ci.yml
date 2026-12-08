@@ -167,7 +167,7 @@ jobs:
       - name: Cold control for the witness tier
         if: github.event_name == 'push'
         env:
-          CADQA_TEST_CACHE: "off"
+          LONGCADQA_TEST_CACHE: "off"
         run: |
           go test -count=1 -run '^TestSupportTableOverCoverageFixtures$' \
             ./internal/stages/03-task-generation/03b-construct-task-definitions

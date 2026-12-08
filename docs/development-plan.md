@@ -61,7 +61,7 @@ owner-facing checklist is `_audit/owner-audit-todo.md` (group C); the program is
   records the deletion.
 - Consolidate one runnable verification command per pipeline step (see
   `docs/dataset/requirements/PRD.md`,
-  `train-and-eval/fine-tuning/requirements.md`).
+  `_archive/train-and-eval/fine-tuning/requirements.md`).
 
 **Pass condition:** every load-bearing component is `verified` or explicitly
 `blocked`.
@@ -79,8 +79,8 @@ The `train_and_eval/` tree is currently deleted from the working tree. That is a
 working state, not a scope decision: the training and evaluation stack remains
 part of the project, and whether it is rewritten, replaced, or retired is the
 owner's later call. The evaluation contract stays with
-[`train-and-eval/evaluation/`](train-and-eval/evaluation/README.md), not with
-the dataset generator.
+[`_archive/train-and-eval/evaluation/`](_archive/train-and-eval/evaluation/README.md),
+not with the dataset generator.
 
 ## Phase 0b — Prior-art code mining [P1]
 
@@ -122,8 +122,9 @@ work lists, exit criteria, and the requirement-to-item mapping are in
 
 Run cost-effective models on the primary `numpy` harness over the hard slice;
 log every call; grade with the audited grader. Re-run or retire the stale
-shortcut baselines. See `train-and-eval/evaluation/baselines.md`. This is the
-LLM-model R-5 claim; the dataset-side floor is the P1 `03b` R-5 quality gate in
+shortcut baselines. See `_archive/train-and-eval/evaluation/baselines.md`. This
+is the LLM-model R-5 claim; the dataset-side floor is the P1 `03b` R-5 quality
+gate in
 [`plans/nov/21/dataset-implementation-plan.md`](../plans/nov/21/dataset-implementation-plan.md#p1-work-list).
 
 **Pass condition:** baseline tables reproducible; grader verified; outputs
@@ -131,7 +132,8 @@ archived.
 
 ## Phase 3 — Reasoning-preserving fine-tuning [SFT P0; GRPO P1]
 
-Design first (FT-D11 plus `train-and-eval/fine-tuning/pipeline/00-overview.md`):
+Design first (FT-D11 plus
+`_archive/train-and-eval/fine-tuning/pipeline/00-overview.md`):
 
 - format via constrained decoding where possible;
 - prompt-masked SFT, bounded epochs, if SFT is used;

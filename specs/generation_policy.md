@@ -1,4 +1,4 @@
-# CAD-QA Generation Policy
+# LongCAD-QA Generation Policy
 
 Trusted generation is deterministic:
 

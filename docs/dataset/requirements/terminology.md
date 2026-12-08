@@ -1,4 +1,4 @@
-# CAD-QA dataset terminology
+# LongCAD-QA dataset terminology
 
 **Status:** approved 2026-10-22. Extraction terms are mirrored in
 `docs/glossary.md`.

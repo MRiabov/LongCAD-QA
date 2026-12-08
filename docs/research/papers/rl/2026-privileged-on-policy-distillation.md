@@ -33,12 +33,12 @@ test-time reasoning.
 - Vanilla on-policy distillation improves thinking LLM models, but privileged
   on-policy distillation reverses those gains.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 A caution for copying full teacher reasoning data into SFT: the teacher's
 reasoning can suppress the student's own self-correction at high-entropy
-positions. Relevant because CAD-QA's teacher sampling records full reasoning and
-the SFT signal may be imitation-heavy; the token-level signal around
+positions. Relevant because LongCAD-QA's teacher sampling records full reasoning
+and the SFT signal may be imitation-heavy; the token-level signal around
 correction/verification is the part to protect.
 
 ## Related

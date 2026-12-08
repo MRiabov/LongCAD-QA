@@ -38,13 +38,13 @@ months — so the gap is `[stale — verify or drop]`: re-run the current fronti
 on the 500 problems before using GeoGramBench as a transfer target
 (`../train-and-eval/evaluation/plan.md` §5.1).
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
-The closest published analogue to CAD-QA's core capability. It is evidence that
-program-driven spatial reasoning is a genuine weakness of current LLM models, so
-a 2–4B base is fighting a capability ceiling on the hard slice — "little gain"
-may be the task, not the tuning. It also argues the gold signal should reward
-*compositional* spatial integration, not single-step recognition.
+The closest published analogue to LongCAD-QA's core capability. It is evidence
+that program-driven spatial reasoning is a genuine weakness of current LLM
+models, so a 2–4B base is fighting a capability ceiling on the hard slice —
+"little gain" may be the task, not the tuning. It also argues the gold signal
+should reward *compositional* spatial integration, not single-step recognition.
 
 ## Related
 

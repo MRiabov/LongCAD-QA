@@ -14,7 +14,7 @@ TRANSFORM:
 - read every row; no "looks like CadQuery" filter and no program-size cutoff
 - emit one `ProgramMetadata` per cache row; copy every metadata value unchanged
 - keep `path_family` and `source_feature_tags` as cache metadata; do not map
-  either to a CAD-QA term here
+  either to a LongCAD-QA term here
 - a missing required metadata column or a duplicate `source_id` stops the run
   and names the defect; write no metadata artifact
 - no rejection rows; every row in the pinned cache is accepted

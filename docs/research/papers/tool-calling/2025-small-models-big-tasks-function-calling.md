@@ -30,7 +30,7 @@ releases the fine-tuned LLM models.
 - The study reports edge latency/memory trade-offs and releases fine-tuned
   students for reuse.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Peer-reviewed support that small open LLM models can be made effective for tool
 calling by fine-tuning, provided the format contract is enforced. It is the

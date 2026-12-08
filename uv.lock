@@ -328,7 +328,7 @@ wheels = [
 ]
 
 [[package]]
-name = "cad-qa"
+name = "longcad-qa"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

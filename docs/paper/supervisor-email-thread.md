@@ -2,7 +2,7 @@
 <!-- dont-say: allow-file: verbatim correspondence; quotes are not ours to edit -->
 
 Email correspondence between Maksym Riabov and his academic supervisor,
-SM Raza Abidi (PhD), about the CAD-QA master's project.
+SM Raza Abidi (PhD), about the LongCAD-QA master's project.
 
 - **Supervisor:** SM Raza Abidi (PhD), Associate Faculty Lecturer, National
   College of Ireland (`Syed.Abidi@ncirl.ie`)
@@ -487,7 +487,7 @@ Images and attachments are noted inline but not reproduced.
 > particularly given the rapid developments in AI models and their increasingly
 > impressive capabilities.
 >
-> However, I would not dismiss your original CAD-QA topic simply because recent
+> However, I would not dismiss your original LongCAD-QA topic simply because recent
 > models appear to perform well on certain CAD-related tasks. Strong model
 > performance does not necessarily mean that a research gap no longer exists.
 >
@@ -534,7 +534,7 @@ messages) have been removed.
 
 > Dear Maksym,
 >
-> Thank you for the update. I think you should now focus on the CAD-QA topic
+> Thank you for the update. I think you should now focus on the LongCAD-QA topic
 > rather than considering another change of direction.
 >
 > Regarding your question about how quickly we could change the topic, I need to
@@ -543,7 +543,7 @@ messages) have been removed.
 > project. We need to concentrate on completing the current research within the
 > remaining time.
 >
-> Regarding CAD-QA, I would suggest keeping the research focused and manageable.
+> Regarding LongCAD-QA, I would suggest keeping the research focused and manageable.
 > Rather than trying to develop an unnecessarily complex, full-scale project, you
 > could consider producing a well-structured research review that critically
 > examines geometry reasoning in procedural CAD programs.
@@ -554,7 +554,7 @@ messages) have been removed.
 > - A review of relevant existing literature and recent AI model capabilities.
 > - A critical comparison of existing approaches and their limitations.
 > - Identification of a specific research gap.
-> - A clear explanation of how CAD-QA addresses that gap.
+> - A clear explanation of how LongCAD-QA addresses that gap.
 > - A manageable evaluation or experimental component, where appropriate, to
 >   support your findings.
 >
@@ -600,7 +600,7 @@ messages) have been removed.
 >
 > Thanks for confirming. That's fine, and best of luck with your interview today!
 >
-> Please focus on the CAD-QA research and keep the scope manageable, bearing in
+> Please focus on the LongCAD-QA research and keep the scope manageable, bearing in
 > mind the 10 December submission deadline.
 >
 > We can discuss your progress at our next weekly meeting. In the meantime, please

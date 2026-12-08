@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	validate_and_export_release "github.com/MRiabov/CAD-QA/generator/internal/stages/05-validate-and-export-release"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	validate_and_export_release "github.com/MRiabov/LongCAD-QA/generator/internal/stages/05-validate-and-export-release"
 )
 
 // dimensionExtractionCapability is the release-level capability check. Its

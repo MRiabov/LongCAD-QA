@@ -3,7 +3,7 @@ package construct_task_definitions
 import (
 	"github.com/google/uuid"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // stateIsMultiBody reports whether the bound solid state is a compound of more

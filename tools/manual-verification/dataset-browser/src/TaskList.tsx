@@ -70,14 +70,16 @@ function TaskCard({
   onSelect,
   entry,
   gold,
+  reviewerMode,
 }: {
   task: TaskSummary;
   active: boolean;
   onSelect: () => void;
   entry: ReviewQueueEntry | null;
   gold: boolean;
+  reviewerMode: boolean;
 }) {
-  const badge = verdictBadge(task);
+  const badge = reviewerMode ? null : verdictBadge(task);
   const steps = `${task.task_reasoning_step_count} ${task.task_reasoning_step_count === 1 ? "step" : "steps"}`;
   return (
     <button type="button" className={`task-card${active ? " active" : ""}`} onClick={onSelect}>
@@ -130,6 +132,7 @@ export function TaskList({
   const first = count === 0 ? 0 : query.offset + 1;
   const last = query.offset + count;
   const gold = facets?.input_kind === "gold";
+  const reviewerMode = facets?.reviewer_mode ?? false;
   const predicateFilter = query.cluePredicates.length > 0;
   const predicateLabel = query.cluePredicates
     .map((value) => {
@@ -142,18 +145,13 @@ export function TaskList({
   const kindFilter = query.clueKinds.length > 0;
   const kindLabel = query.clueKinds.map((value) => value.replace(":", " · ")).join(", ");
   const combinationFilter =
-    !predicateFilter &&
-    !kindFilter &&
-    query.clueTypes.length > 0 &&
-    query.clueMatch === "exact";
+    !predicateFilter && !kindFilter && query.clueTypes.length > 0 && query.clueMatch === "exact";
   const combinationLabel =
     query.clueTypes.length === 1 && query.clueTypes[0] === "none"
       ? "no clue"
       : query.clueTypes.join(" + ");
-  const answerMeaningFilter =
-    query.answerMeanings.length === 1 && query.answerFormats.length === 0;
-  const answerFormatFilter =
-    query.answerFormats.length === 1 && query.answerMeanings.length === 0;
+  const answerMeaningFilter = query.answerMeanings.length === 1 && query.answerFormats.length === 0;
+  const answerFormatFilter = query.answerFormats.length === 1 && query.answerMeanings.length === 0;
   const answerLabel = answerMeaningFilter
     ? `meaning: ${query.answerMeanings[0]}`
     : answerFormatFilter
@@ -171,21 +169,29 @@ export function TaskList({
             value={query.search}
             onChange={(event) => update({ search: event.target.value, offset: 0 })}
           />
-          <FiltersPanel facets={facets} query={query} gold={gold} onChange={onQueryChange} />
+          <FiltersPanel
+            facets={facets}
+            query={query}
+            gold={gold}
+            reviewerMode={reviewerMode}
+            onChange={onQueryChange}
+          />
         </div>
         <div className="filter-actions">
-          <button
-            type="button"
-            className={`queue-toggle${queueMode ? " active" : ""}`}
-            disabled={facets === null || !facets.review_queue_enabled}
-            title={
-              facets?.review_queue_reason ??
-              (gold ? "Unreviewed records first" : "Order by predicate and answer gap")
-            }
-            onClick={onToggleQueue}
-          >
-            Review queue
-          </button>
+          {facets?.reviewer_mode ? null : (
+            <button
+              type="button"
+              className={`queue-toggle${queueMode ? " active" : ""}`}
+              disabled={facets === null || !facets.review_queue_enabled}
+              title={
+                facets?.review_queue_reason ??
+                (gold ? "Unreviewed records first" : "Order by predicate and answer gap")
+              }
+              onClick={onToggleQueue}
+            >
+              Review queue
+            </button>
+          )}
           <button
             type="button"
             disabled={queueMode}
@@ -243,6 +249,7 @@ export function TaskList({
                 task={entry.task}
                 entry={entry}
                 gold={gold}
+                reviewerMode={reviewerMode}
                 active={entry.task.task_id === activeId}
                 onSelect={() => onSelect(entry.task.task_id)}
               />
@@ -253,6 +260,7 @@ export function TaskList({
                 task={task}
                 entry={null}
                 gold={gold}
+                reviewerMode={reviewerMode}
                 active={task.task_id === activeId}
                 onSelect={() => onSelect(task.task_id)}
               />

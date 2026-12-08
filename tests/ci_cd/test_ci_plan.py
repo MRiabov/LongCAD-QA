@@ -16,7 +16,7 @@ from tools.ci_cd.ci_plan import JobPlan, Suite, changed_paths, plan, suites_for
     [
         ("generator/main.go", {Suite.GO}),
         (
-            "generator/python/cadqa_dataset_generator/worker.py",
+            "generator/python/longcadqa_dataset_generator/worker.py",
             {Suite.GO, Suite.PYTHON},
         ),
         ("generator/python/tests/test_worker.py", {Suite.GO, Suite.PYTHON}),

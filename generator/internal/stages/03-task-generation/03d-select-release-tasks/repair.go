@@ -3,7 +3,7 @@ package select_release_tasks
 import (
 	"sort"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // swapPlan is one accepted one-for-one repair.

@@ -1,6 +1,6 @@
 package construct_task_definitions
 
-import "github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+import "github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 
 // initStepQuotas reads the plan's step targets and the ledger's accepted task
 // counts per split and step. A category row is credited once per definition, so

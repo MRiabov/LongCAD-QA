@@ -11,17 +11,17 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	read_cadevolve_metadata "github.com/MRiabov/CAD-QA/generator/internal/stages/01-external-dataset-etl/01a-read-cadevolve-metadata"
-	select_program_pool "github.com/MRiabov/CAD-QA/generator/internal/stages/01-external-dataset-etl/01b-select-program-pool"
-	fetch_program_pool "github.com/MRiabov/CAD-QA/generator/internal/stages/01-external-dataset-etl/01c-fetch-program-pool"
-	write_external_dataset_manifest "github.com/MRiabov/CAD-QA/generator/internal/stages/01-external-dataset-etl/01e-write-external-dataset-manifest"
-	build_cad_graph "github.com/MRiabov/CAD-QA/generator/internal/stages/02-execute-cadquery-and-build-graph/02c-build-cad-graph"
-	allocate_task_quotas "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03a-allocate-task-quotas"
-	construct_task_definitions "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03b-construct-task-definitions"
-	render_prompt_and_choices "github.com/MRiabov/CAD-QA/generator/internal/stages/04-render-prompt-and-choices"
-	validate_and_export_release "github.com/MRiabov/CAD-QA/generator/internal/stages/05-validate-and-export-release"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	read_cadevolve_metadata "github.com/MRiabov/LongCAD-QA/generator/internal/stages/01-external-dataset-etl/01a-read-cadevolve-metadata"
+	select_program_pool "github.com/MRiabov/LongCAD-QA/generator/internal/stages/01-external-dataset-etl/01b-select-program-pool"
+	fetch_program_pool "github.com/MRiabov/LongCAD-QA/generator/internal/stages/01-external-dataset-etl/01c-fetch-program-pool"
+	write_external_dataset_manifest "github.com/MRiabov/LongCAD-QA/generator/internal/stages/01-external-dataset-etl/01e-write-external-dataset-manifest"
+	build_cad_graph "github.com/MRiabov/LongCAD-QA/generator/internal/stages/02-execute-cadquery-and-build-graph/02c-build-cad-graph"
+	allocate_task_quotas "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03a-allocate-task-quotas"
+	construct_task_definitions "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03b-construct-task-definitions"
+	render_prompt_and_choices "github.com/MRiabov/LongCAD-QA/generator/internal/stages/04-render-prompt-and-choices"
+	validate_and_export_release "github.com/MRiabov/LongCAD-QA/generator/internal/stages/05-validate-and-export-release"
 )
 
 func (e *environment) runPipelineStageImpl(ctx context.Context, pipelineStage iocontracts.PipelineStageStem) (pipelineStageResult, error) {

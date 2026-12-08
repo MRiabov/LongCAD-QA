@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // factSpecs enumerates the clue predicates the implemented vocabulary can state
@@ -773,31 +773,52 @@ func satisfiesMargin(graph *graphView, projection *projection, check iocontracts
 	}
 }
 
-// comparisonPredicateMargin is the smallest relative difference between the
-// target values and the reference values a comparison reads. A comparison has
-// no cut of its own; the two measured values must clear the margin.
+// comparisonPredicateMargin is the smallest relative difference between a
+// candidate and the reference member that decides its membership. A comparison
+// has no cut of its own; the two measured values must clear the margin. The
+// member that decides a selected candidate is the nearest one that satisfies
+// the comparison; the member that decides an unselected candidate is the
+// nearest one, because that is the reading that would move the candidate across
+// the boundary. A reference on the other side of an already satisfied
+// comparison cannot change the existential result, so it does not shrink the
+// margin. A candidate is never compared with itself: one reading against
+// itself is exactly decided.
 func comparisonPredicateMargin(graph *graphView, projection *projection, check iocontracts.ComparisonCheck, bindings map[string][]uuid.UUID) (float64, error) {
 	reference, err := graph.referenceSetFor(check.Reference, bindings)
 	if err != nil {
 		return 0, err
 	}
 	margin := math.Inf(1)
-	for _, member := range reference {
-		referenceValue, ok := graph.measuredValue(member, check.Measurement)
+	for _, row := range projection.rows {
+		value, ok := graph.measuredValue(row.entityKey, check.Measurement)
 		if !ok {
 			continue
 		}
-		for _, row := range projection.rows {
-			value, ok := graph.measuredValue(row.entityKey, check.Measurement)
+		satisfied := math.Inf(1)
+		failed := math.Inf(1)
+		for _, member := range reference {
+			if member == row.entityKey {
+				continue
+			}
+			referenceValue, ok := graph.measuredValue(member, check.Measurement)
 			if !ok {
 				continue
 			}
-			if !compareValues(value, referenceValue, check.Comparator) {
-				continue
+			distance := relativeDistance(value, referenceValue)
+			if compareValues(value, referenceValue, check.Comparator) {
+				if distance < satisfied {
+					satisfied = distance
+				}
+			} else if distance < failed {
+				failed = distance
 			}
-			if distance := relativeDistance(value, referenceValue); distance < margin {
-				margin = distance
-			}
+		}
+		deciding := satisfied
+		if math.IsInf(deciding, 1) {
+			deciding = failed
+		}
+		if deciding < margin {
+			margin = deciding
 		}
 	}
 	if math.IsInf(margin, 1) {
@@ -807,7 +828,10 @@ func comparisonPredicateMargin(graph *graphView, projection *projection, check i
 }
 
 // anglePredicateMargin is the smallest relative distance between an angle
-// threshold and the angles it separates.
+// threshold and the angle that decides a candidate's membership. The nearest
+// angle on either side of the threshold decides the candidate: an angle that
+// satisfies the comparator is a selected candidate's witness, and one that does
+// not is what would move an unselected candidate across the boundary.
 func anglePredicateMargin(graph *graphView, projection *projection, check iocontracts.AngleRelationCheck, bindings map[string][]uuid.UUID) (float64, error) {
 	reference, err := graph.referenceSetFor(check.Object, bindings)
 	if err != nil {
@@ -823,18 +847,29 @@ func anglePredicateMargin(graph *graphView, projection *projection, check iocont
 		if !ok {
 			continue
 		}
+		satisfied := math.Inf(1)
+		failed := math.Inf(1)
 		for _, member := range reference {
 			right, ok := graph.faceNormal(member)
 			if !ok {
 				continue
 			}
 			angle := angleDegrees(left, right)
-			if !compareMeasurement(angle, check.Comparator, threshold, 0, 0) {
-				continue
+			distance := relativeDistance(angle, threshold)
+			if compareMeasurement(angle, check.Comparator, threshold, 0, 0) {
+				if distance < satisfied {
+					satisfied = distance
+				}
+			} else if distance < failed {
+				failed = distance
 			}
-			if distance := relativeDistance(angle, threshold); distance < margin {
-				margin = distance
-			}
+		}
+		deciding := satisfied
+		if math.IsInf(deciding, 1) {
+			deciding = failed
+		}
+		if deciding < margin {
+			margin = deciding
 		}
 	}
 	if math.IsInf(margin, 1) {

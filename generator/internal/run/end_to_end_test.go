@@ -18,10 +18,10 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	build_cad_graph "github.com/MRiabov/CAD-QA/generator/internal/stages/02-execute-cadquery-and-build-graph/02c-build-cad-graph"
-	validate_and_export_release "github.com/MRiabov/CAD-QA/generator/internal/stages/05-validate-and-export-release"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	build_cad_graph "github.com/MRiabov/LongCAD-QA/generator/internal/stages/02-execute-cadquery-and-build-graph/02c-build-cad-graph"
+	validate_and_export_release "github.com/MRiabov/LongCAD-QA/generator/internal/stages/05-validate-and-export-release"
 )
 
 type fixture struct {

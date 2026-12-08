@@ -1,6 +1,6 @@
-# CAD-QA Benchmark Family
+# LongCAD-QA Benchmark Family
 
-CAD-QA is a single benchmark family over typed CAD ontology graphs.
+LongCAD-QA is a single benchmark family over typed CAD ontology graphs.
 
 Rows are grouped by hop count, relation families, and measurement scopes:
 

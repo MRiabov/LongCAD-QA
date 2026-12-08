@@ -25,7 +25,7 @@
       "type": "object"
     }
   },
-  "$id": "https://github.com/MRiabov/CAD-QA/contracts/worker/v1/envelope.schema.json",
+  "$id": "https://github.com/MRiabov/LongCAD-QA/contracts/worker/v1/envelope.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "description": "The one JSON document a worker writes to standard output.\n\nA response is either a success carrying ``result`` or a failure carrying\n``error``. The validator keeps the two shapes from being mixed.",

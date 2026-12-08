@@ -28,11 +28,11 @@ bridge the two stages.
 - The proposed bridge — branch rollouts off expert anchors rather than starting
   from scratch — is the paper's fix.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
-- Both failure conditions are live here: CAD-QA's hard (3+ hop) teacher traces
-  may exceed what a ~2.5B LLM model can imitate, and the sparse exact-match
-  reward on hard hops may be unreachable.
+- Both failure conditions are live here: LongCAD-QA's hard (3+ hop) teacher
+  traces may exceed what a ~2.5B LLM model can imitate, and the sparse
+  exact-match reward on hard hops may be unreachable.
 - It is the formal reason the system plan inserts a **Bridge** step for hard
   traces [8] and a **RL-readiness gate** before RL: without them, SFT→RL is
   predicted to fail, not merely underperform.

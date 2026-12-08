@@ -13,7 +13,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from cadqa_dataset_generator.contracts import (
+from longcadqa_dataset_generator.contracts import (
     SCHEMA_MODELS,
     WORKER_PROTOCOL_VERSION,
     S01dNormalizeProgramsContract,

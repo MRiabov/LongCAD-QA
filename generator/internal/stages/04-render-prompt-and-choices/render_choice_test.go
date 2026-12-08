@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 func renderOneFact(t *testing.T, dataset iocontracts.PromptNamespace, category iocontracts.TargetCategory, fact iocontracts.ChoiceFact) string {

@@ -1,6 +1,6 @@
 # Glossary
 
-The **ubiquitous language** of CAD-QA. Read this before naming anything new.
+The **ubiquitous language** of LongCAD-QA. Read this before naming anything new.
 
 > "By using the model-based language pervasively and not being satisfied until
 > it flows, we approach a model that is complete and comprehensible, made up of
@@ -22,9 +22,9 @@ be here, or be added here first.
   their own terms.
 - **Internal** terms are technical names for something that is not a Domain
   concept. Use them in technical docs and code only.
-- **Qualify every Domain term** with its domain (`CAD-QA`, `CAD`, `CadQuery`, or
-  the owning concept). A bare common English noun (`source`, `snapshot`,
-  `selector`) is opaque.
+- **Qualify every Domain term** with its domain (`LongCAD-QA`, `CAD`,
+  `CadQuery`, or the owning concept). A bare common English noun (`source`,
+  `snapshot`, `selector`) is opaque.
 - **Keep qualifiers when composing.** A term built on a qualified term keeps its
   qualifier: a Measurement over a Shape snapshot is a
   **Shape snapshot measurement**, never a "Snapshot measurement" or "snapshot
@@ -78,7 +78,7 @@ be here, or be added here first.
 
 ## Domain
 
-### CAD-QA
+### LongCAD-QA
 
 The benchmark for reasoning over procedural CAD programs (CadQuery), and the
 fine-tuning effort that uses it.
@@ -87,8 +87,8 @@ fine-tuning effort that uses it.
 
 ### CADEditQA
 
-A possible extension of CAD-QA: predicting a constrained edit to a CAD program.
-Not active; priority P2.
+A possible extension of LongCAD-QA: predicting a constrained edit to a CAD
+program. Not active; priority P2.
 
 ---
 
@@ -147,7 +147,8 @@ A typed link between two CAD graph entities.
 
 ### CAD graph relation family
 
-A group of CAD graph relation types, used to categorize a CAD-QA dataset row.
+A group of CAD graph relation types, used to categorize a LongCAD-QA dataset
+row.
 
 ---
 
@@ -314,18 +315,18 @@ the property clue's categorical check.
 
 ---
 
-### CAD-QA dataset row
+### LongCAD-QA dataset row
 
 One task instance — a single record in the dataset file holding every field: the
 prompt plus the answer data (gold answer, Gold query program, candidate-set
 trace, clue map).
 
-#### CAD-QA dataset row prompt column set
+#### LongCAD-QA dataset row prompt column set
 
 The columns the LLM model sees: the prompt and metadata, with the gold answer,
 Gold query program, candidate-set trace, and clue map withheld.
 
-#### CAD-QA dataset row answer column set
+#### LongCAD-QA dataset row answer column set
 
 The columns used for scoring: gold answer, Gold query program, candidate-set
 trace, and clue map.
@@ -337,8 +338,8 @@ never travels with the prompt.
 
 ### Gold query program
 
-The hidden, deterministic program a CAD-QA dataset row is generated from, whose
-result is the gold answer.
+The hidden, deterministic program a LongCAD-QA dataset row is generated from,
+whose result is the gold answer.
 
 ---
 
@@ -384,14 +385,14 @@ The record of how the answer candidate set narrows to the gold answer.
 
 ### Gold answer
 
-The correct answer for a CAD-QA dataset row, produced by CadQuery or an exact
-rule and recorded with answer evidence (`DS-REQ-13`).
+The correct answer for a LongCAD-QA dataset row, produced by CadQuery or an
+exact rule and recorded with answer evidence (`DS-REQ-13`).
 
 ---
 
 ### Reasoning hop count
 
-The number of reasoning steps a CAD-QA dataset row requires. `In code:`
+The number of reasoning steps a LongCAD-QA dataset row requires. `In code:`
 `logical_hop_count` on the row, `hop_count` on the Gold query program — one
 concept under two names, a divergence to unify. `Distinct from:`
 **task reasoning step count**, the dataset terminology's clearer name; the
@@ -412,7 +413,7 @@ hop count.
 
 ### Difficulty tier
 
-A coarse difficulty label for an older CAD-QA dataset row. `Distinct from:`
+A coarse difficulty label for an older LongCAD-QA dataset row. `Distinct from:`
 **task reasoning step count**, the measure the replacement dataset uses; the
 replacement does not use a difficulty label or score.
 
@@ -549,8 +550,8 @@ policy to already produce accepted completions (`pass > 0`).
 The post-SFT check that samples rollouts from the tuned policy and measures the
 per-prompt pass rate to classify Reasoning-hop tiers (`mastered` / `learnable` /
 `unreachable`) and decide whether RL is indicated. `In code:` to build;
-`train-and-eval/fine-tuning/pipeline/05-rl-readiness-gate.md`. `Distinct from:`
-the Dataset release gate and the phase gates.
+`_archive/train-and-eval/fine-tuning/pipeline/05-rl-readiness-gate.md`.
+`Distinct from:` the Dataset release gate and the phase gates.
 
 ---
 
@@ -561,9 +562,9 @@ gold answer is.
 
 ---
 
-### Non-release-ready CAD-QA dataset row
+### Non-release-ready LongCAD-QA dataset row
 
-A CAD-QA dataset row that resolves but cannot be released.
+A LongCAD-QA dataset row that resolves but cannot be released.
 
 ---
 
@@ -600,11 +601,11 @@ A tool that shortens reasoning while an agent training trace is produced.
 
 ### External dataset
 
-A dataset published outside CAD-QA and used as support data (tool format,
-reasoning style, anti-forgetting replay, domain priming), never as the CAD-QA
-task itself. Registered with its license and a pinned revision. `Distinct from:`
-**Mixed training dataset** (built from these) and **Training stage** (a run that
-consumes the blend).
+A dataset published outside LongCAD-QA and used as support data (tool format,
+reasoning style, anti-forgetting replay, domain priming), never as the
+LongCAD-QA task itself. Registered with its license and a pinned revision.
+`Distinct from:` **Mixed training dataset** (built from these) and
+**Training stage** (a run that consumes the blend).
 
 ---
 
@@ -877,9 +878,9 @@ fact describes. Each Measurement has exactly one:
 `Distinct from:` the Measurement itself — this names the category, not the
 value. It keeps categories from being conflated (an effect delta is
 `feature_application_effect`, never `profile_intrinsic`), so attach an effect
-Measurement to the feature that caused it, not to the profile it used. A CAD-QA
-dataset row carries the **set** of scopes its Measurements use. `In code:`
-`measurement_scopes` (the per-row set; one Measurement's `scope`).
+Measurement to the feature that caused it, not to the profile it used. A
+LongCAD-QA dataset row carries the **set** of scopes its Measurements use.
+`In code:` `measurement_scopes` (the per-row set; one Measurement's `scope`).
 
 ---
 
@@ -921,11 +922,12 @@ not yet named.
 
 ### Data pool
 
-The three-way split of eligible CAD-QA rows: `sft_train` (the only rows that
+The three-way split of eligible LongCAD-QA rows: `sft_train` (the only rows that
 enter an SFT mix), `rl_train` (the RL-readiness gate and RL/RFT pool, held out
 from SFT), and `eval` (validation+test; never trained on). `In code:`
-`DataPool`. The assignment is owned by `train-and-eval/fine-tuning/data.md` §5
-and recorded in `split_manifest.json`.
+`DataPool`. The assignment is owned by
+`_archive/train-and-eval/fine-tuning/data.md` §5 and recorded in
+`split_manifest.json`.
 
 ---
 
@@ -1347,8 +1349,8 @@ definitions.
 ### dataset_generation
 
 The code that builds the benchmark. `In code:` `generator/` for the Go pipeline
-stages and `generator/python/cadqa_dataset_generator/` for the Python pipeline
-stages.
+stages and `generator/python/longcadqa_dataset_generator/` for the Python
+pipeline stages.
 
 ---
 
@@ -1364,7 +1366,7 @@ exists today.
 
 ### Dataset file
 
-The file holding the CAD-QA dataset rows (`release.parquet`); the
+The file holding the LongCAD-QA dataset rows (`release.parquet`); the
 input/output contract between `dataset_generation` and `train_and_eval`.
 
 ---
@@ -1401,10 +1403,10 @@ to score an LLM model on a release. The model-invocation runner is the separate
 
 ### Evaluation runner
 
-The repository tool under `eval/` that runs one CAD-QA task set against an LLM
-model in a fixed LLM harness mode, inside a sandbox, and writes the responses
-files and the attempts ledger the study reads. `Distinct from:` the **Grader**,
-the **LLM harness mode**, and **Harbor**. Contract:
+The repository tool under `eval/` that runs one LongCAD-QA task set against an
+LLM model in a fixed LLM harness mode, inside a sandbox, and writes the
+responses files and the attempts ledger the study reads. `Distinct from:` the
+**Grader**, the **LLM harness mode**, and **Harbor**. Contract:
 [`eval/implementation/runner.md`](eval/implementation/runner.md).
 
 ---
@@ -1440,6 +1442,19 @@ file. `In code:` `PromptOnlyRow`.
 
 ---
 
+### Publication export
+
+The directory a release is published from: the release tables with every UUID
+column rendered as canonical text and the columns in a declared reader-first
+order, plus a byte copy of `manifest.json` and the `README.md` the Hub renders.
+A derived presentation of the release, not a second release: same rows, same
+order, every other value equal, and no identity of its own. Its format is
+[`pipeline/05-validate-and-export-release/publication-export.md`](dataset/implementation/pipeline/05-validate-and-export-release/publication-export.md).
+Not to be confused with the release artifacts themselves, which keep the `UUID`
+logical type.
+
+---
+
 ### Grader
 
 The deterministic program that parses a submitted answer under its
@@ -1470,7 +1485,7 @@ checker's `ALLOWLIST` exempts cross-cutting phrases. Enforced by
 |---|---|---|
 | source | CadQuery program | bare noun; "source" of what? |
 | universe | valid-task set, or the named set | metaphor; name the set instead |
-| source corpus | External dataset | unqualified; it is a dataset published outside CAD-QA |
+| source corpus | External dataset | unqualified; it is a dataset published outside LongCAD-QA |
 | mix-format | Mixed training dataset | a blend, not a dataset; name it `mixed_dataset_<composition>` |
 | mix-full | Mixed training dataset | a blend, not a dataset; name it `mixed_dataset_<composition>` |
 | format_tool | emit_our_tool_call_format | old garbled Dataset role name |
@@ -1490,8 +1505,8 @@ checker's `ALLOWLIST` exempts cross-cutting phrases. Enforced by
 | workplane (bare) | CadQuery workplane | CadQuery-specific |
 | profile (bare) | CadQuery profile | generic |
 | material region (dataset) / void region (dataset) | CAD feature-added region / CAD feature-removed region | unclear |
-| dataset row (dataset) | CAD-QA dataset row | which dataset? |
-| public row / private row | CAD-QA dataset row prompt column set / CAD-QA dataset row answer column set | permission words; not separate rows |
+| dataset row (dataset) | LongCAD-QA dataset row | which dataset? |
+| public row / private row | LongCAD-QA dataset row prompt column set / LongCAD-QA dataset row answer column set | permission words; not separate rows |
 | query program (dataset, train_and_eval, tools) | Gold query program | conflated with a general query |
 | clause | Gold query predicate | wrong; not a logic clause |
 | candidate set (dataset, train_and_eval, tools) | answer candidate set | unqualified |
@@ -1502,10 +1517,10 @@ checker's `ALLOWLIST` exempts cross-cutting phrases. Enforced by
 | closed-book | no_tools LLM harness / no access to CadQuery | overloaded: "no compute tools" vs "no access to CadQuery" |
 | open-book | having access to CadQuery | bare antonym; name the access |
 | verifier (bare) | Query verifier | unqualified |
-| quarantine | Non-release-ready CAD-QA dataset row | imprecise |
+| quarantine | Non-release-ready LongCAD-QA dataset row | imprecise |
 | frozen | immutable | imprecise metaphor; name the state |
 | rows artifact | Dataset file | "artifact" is vague; it is the dataset file |
-| harness row | CAD-QA dataset row | same record after decoding; not a new concept |
+| harness row | LongCAD-QA dataset row | same record after decoding; not a new concept |
 | "intent" (as a doc) | PRD | "intent" is the concept, not the artifact |
 | CAD ontology graph | CAD graph | the ontology word is redundant |
 | CAD ontology node | CAD graph entity | the ontology word is redundant |
@@ -1557,7 +1572,7 @@ checker's `ALLOWLIST` exempts cross-cutting phrases. Enforced by
 | witness set | answer-equivalent set | 'witness' is constraint-solver jargon |
 | separation margin | release precision | there is no margin; equality is canonical at the release precision |
 | answer separation | answer equality | separation is the negation of the answer equality |
-| specimen | prompt example | metaphor; not a CAD-QA term, and a physical test piece in CAD |
+| specimen | prompt example | metaphor; not a LongCAD-QA term, and a physical test piece in CAD |
 
 ---
 

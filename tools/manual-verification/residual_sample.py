@@ -44,7 +44,7 @@ from task_geometry import (
     vertex_fingerprint,
 )
 
-from cadqa_dataset_generator.canonicalization import round_double
+from longcadqa_dataset_generator.canonicalization import round_double
 
 DIFFERENTIAL_VERSION = "cadqa-graph-differential-v2"
 LEDGER_NAMESPACE = uuid5(

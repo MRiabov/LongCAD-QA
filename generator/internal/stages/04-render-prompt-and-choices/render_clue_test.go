@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 func renderOneClue(t *testing.T, dataset iocontracts.PromptNamespace, category iocontracts.TargetCategory, clue iocontracts.TaskClue) string {
@@ -269,7 +269,7 @@ func TestClueRendersAnAggregation(t *testing.T) {
 	if err != nil {
 		t.Fatalf("an aggregation clue did not render: %v", err)
 	}
-	if !strings.Contains(rendered, "largest area") || !strings.Contains(rendered, "remaining faces") {
+	if !strings.Contains(rendered, "largest area") || !strings.Contains(rendered, "faces that satisfy all earlier clues") {
 		t.Fatalf("an aggregation clue rendered %q", rendered)
 	}
 }

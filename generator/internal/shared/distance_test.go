@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 func TestPointPointDistance(t *testing.T) {

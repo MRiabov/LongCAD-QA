@@ -25,8 +25,8 @@ with different capabilities into one `02c` shard part. Both programs get their
 own census entry and their own step bounds from that one part, and a plan built
 with `--jobs 1` is byte-identical to one built with `--jobs 8` over several
 parts. The benchmark `BenchmarkShardCensus` (skipped unless
-`CADQA_GRAPH_SHARD_DIR` names a `02c` part) reports the decode cost of the part
-so a per-program re-decode regression is visible.
+`LONGCADQA_GRAPH_SHARD_DIR` names a `02c` part) reports the decode cost of the
+part so a per-program re-decode regression is visible.
 
 `test_03a_census_drops_rows_no_answer_reads` — the same program is written
 twice, once with the relation and measurement rows a census answer reads and

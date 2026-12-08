@@ -1,10 +1,10 @@
-# CAD-QA dataset
+# LongCAD-QA dataset
 
 **Status:** re-specified from first principles, 2026-10-21. The previous
 dataset documentation is archived under
 `docs/_archive/dataset-pre-rebuild-2026-10-21/` and is not a specification.
 
-This directory defines what the CAD-QA dataset is for, what a user gets from
+This directory defines what the LongCAD-QA dataset is for, what a user gets from
 training and evaluating on it, and the concepts needed to describe a task. The
 product requirements and consumer contract are in `requirements/`. The
 implementation docs, including the generation pipeline, are in

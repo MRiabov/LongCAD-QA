@@ -4,7 +4,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // jointStepSupport is a two-category, three-meaning full cross-product at one

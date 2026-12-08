@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/evaluation"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/evaluation"
 )
 
 // evalCommand owns the evaluation tools. They read an exported release table

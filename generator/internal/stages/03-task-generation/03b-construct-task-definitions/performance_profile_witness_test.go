@@ -8,24 +8,24 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // TestPerformanceProfileWitnessLoop and BenchmarkPerformanceProfileWitnessLoop are a temporary
 // profiling harness. They replay one program's first-round construction
 // requests from a saved run against the saved 02c graph, so `-cpuprofile`
 // measures the real witness loop and cover search. They write nothing and are
-// skipped unless CADQA_PROFILE_RUN names a run directory.
+// skipped unless LONGCADQA_PROFILE_RUN names a run directory.
 //
-// CADQA_PROFILE_SHA selects the program; the default is the program the run
+// LONGCADQA_PROFILE_SHA selects the program; the default is the program the run
 // constructed the most definitions for.
 
 func performanceProfileInputs(tb testing.TB) (Input, ProgramGraph, *graphView, []constructionRequest) {
 	tb.Helper()
-	runDir := os.Getenv("CADQA_PROFILE_RUN")
+	runDir := os.Getenv("LONGCADQA_PROFILE_RUN")
 	if runDir == "" {
-		tb.Skip("CADQA_PROFILE_RUN is not set")
+		tb.Skip("LONGCADQA_PROFILE_RUN is not set")
 	}
 	plan := readPerformanceProfilePlan(tb, runDir)
 	ledger, err := readTargetLedger(filepath.Join(runDir, "03a-allocate-task-quotas", "target-ledger.json"))
@@ -36,7 +36,7 @@ func performanceProfileInputs(tb testing.TB) (Input, ProgramGraph, *graphView, [
 
 	definitions := readPerformanceProfileDefinitions(tb, runDir)
 	program := performanceProfileProgram(tb, definitions)
-	if sha := os.Getenv("CADQA_PROFILE_SHA"); sha != "" {
+	if sha := os.Getenv("LONGCADQA_PROFILE_SHA"); sha != "" {
 		program.ProgramSHA256 = sha
 		for _, definition := range definitions {
 			if definition.ProgramSHA256 == sha {

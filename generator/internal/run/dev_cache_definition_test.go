@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
-	construct_task_definitions "github.com/MRiabov/CAD-QA/generator/internal/stages/03-task-generation/03b-construct-task-definitions"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
+	construct_task_definitions "github.com/MRiabov/LongCAD-QA/generator/internal/stages/03-task-generation/03b-construct-task-definitions"
 )
 
 func definitionCacheFixture(t *testing.T) *environment {

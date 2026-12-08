@@ -5,9 +5,9 @@ collected for related work and citations.
 
 These are secondary notes, not our results. One file per study, named
 `YYYY-<slug>.md` under `papers/<area>/`, holding the citation, the method, the
-findings, and why the study matters for CAD-QA. The project's own findings stay
-in their home docs (`../prior-art.md`, `../train-and-eval/`); this folder links
-to them rather than restating them.
+findings, and why the study matters for LongCAD-QA. The project's own findings
+stay in their home docs (`../prior-art.md`, `../_archive/train-and-eval/`); this
+folder links to them rather than restating them.
 
 ## Layout
 
@@ -74,7 +74,7 @@ The `Ref` column matches the numbered references in `../prior-art.md`.
 | [30] | `[preprint]` | Scaling environments for LLM agents: a survey | arXiv (2025) | `papers/agents/2025-scaling-environments-llm-agents.md` | environments are the central object; RL needs verifiable interactive experience |
 | [31] | `[preprint]` | RLVE: scaling RL with adaptive verifiable environments | arXiv (2025) | `papers/rl/2025-rlve-adaptive-verifiable-environments.md` | environment count, not data volume, drives generalizable reasoning |
 | [32] | `[preprint]` | Warm-start then RL on synthesized terminal tasks | arXiv (2026) | `papers/agents/2026-endless-terminals-warm-start.md` | SFT is a readiness check; RL cold-start barely moves a small LLM model |
-| [33] | `[preprint]` | BenchCAD: programmatic CAD benchmark and its Code QA overlap | arXiv (2026) | `papers/cad/2026-benchcad.md` | Code QA overlaps CAD-QA; generation tasks saturating, comprehension gap narrowing |
+| [33] | `[preprint]` | BenchCAD: programmatic CAD benchmark and its Code QA overlap | arXiv (2026) | `papers/cad/2026-benchcad.md` | Code QA overlaps LongCAD-QA; generation tasks saturating, comprehension gap narrowing |
 | — | `[vendor]` | liquid-finetune: evaluation, async eval, rollouts | GitHub README (2026) | `papers/fine-tuning/2026-liquid-finetune.md` | `evals:` + custom metrics; async eval without blocking training; vLLM rollouts |
 | — | `[vendor]` | LFM2.5-DSpark: separate draft speculator for speculative decoding | Liquid AI blog / vLLM docs (2026) | `papers/fine-tuning/2026-lfm2.5-dspark.md` | no built-in MTP; spec decode is lossless and serving-only |
 

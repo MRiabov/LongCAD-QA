@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from cadqa_dataset_generator import s02b_pair_distances as pairs
+from longcadqa_dataset_generator import s02b_pair_distances as pairs
 
 STATE_BBOX = {
     "min": {"x": 0.0, "y": 0.0, "z": 0.0},

@@ -1,7 +1,7 @@
 # Research gap: multi-step CAD program comprehension
 
 **Status:** draft for owner review, 2026-11-25. Companion to
-[`CAD-QA_report.md`](CAD-QA_report.md) §2.5.
+[`LongCAD-QA_report.md`](LongCAD-QA_report.md) §2.5.
 
 **What this document is.** The record of how the gap claim was derived, which
 neighbouring gaps were considered and rejected, and what evidence would refute
@@ -298,7 +298,7 @@ The dataset requirement IDs that implement the table are R-1 to R-19 in
 - As of 25 November 2026, no reviewed instrument combines multi-step
   comprehension, distractor-rich selection over the CAD graph, non-numeric
   answers, a rule-derived exact gold, a no-kernel setting and a reasoning-step
-  curriculum. BenchCAD occupies the base task shape; CAD-QA occupies the depth.
+  curriculum. BenchCAD occupies the base task shape; LongCAD-QA occupies the depth.
 - The graph-derived generator is a method contribution independent of the
   headline result: it turns a program corpus into verified tasks without human
   annotation.

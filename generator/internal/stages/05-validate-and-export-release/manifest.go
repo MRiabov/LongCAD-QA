@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 func buildManifest(
@@ -172,7 +172,7 @@ func intPointer(value int) *int { return &value }
 
 func datasetCard(manifest iocontracts.ReleaseManifest, table iocontracts.ReleaseTable) string {
 	var builder strings.Builder
-	builder.WriteString("# CAD-QA dataset release\n\n")
+	builder.WriteString("# LongCAD-QA dataset release\n\n")
 	builder.WriteString("## What this is\n\n")
 	fmt.Fprintf(&builder, "This is release `%s`, a `%s` dataset of %d tasks built from %d distinct CAD programs in %d CADEvolve program families.\n",
 		manifest.ReleaseID, manifest.ImplementationScope, manifest.TaskCount, manifest.DistinctCADModelCount, manifest.ProgramFamilyCount)

@@ -7,18 +7,18 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // TestReplay05FullOverPoolRun runs pipeline stage 05 over a real run and
 // writes the release into a temporary root. It is an env-gated replay, not a
 // production export: the runs it names are not release-ready, so the check gate
-// refuses them before the review gate runs. It skips without CADQA_W6B_RUN_DIR.
+// refuses them before the review gate runs. It skips without LONGCADQA_W6B_RUN_DIR.
 func TestReplay05FullOverPoolRun(t *testing.T) {
-	runDir := os.Getenv("CADQA_W6B_RUN_DIR")
+	runDir := os.Getenv("LONGCADQA_W6B_RUN_DIR")
 	if runDir == "" {
-		t.Skip("CADQA_W6B_RUN_DIR is not set; skipping the 05 replay")
+		t.Skip("LONGCADQA_W6B_RUN_DIR is not set; skipping the 05 replay")
 	}
 	manifest, err := shared.ReadRunManifest(runDir)
 	if err != nil {

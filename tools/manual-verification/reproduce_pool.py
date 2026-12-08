@@ -1,4 +1,4 @@
-"""Pinned inputs for the CAD-QA reproduction CLI.
+"""Pinned inputs for the LongCAD-QA reproduction CLI.
 
 The module owns the three-program fixture pool, the pinned 100-program
 CADEvolve slice, and the HTTP range reader that fetches only the row groups the

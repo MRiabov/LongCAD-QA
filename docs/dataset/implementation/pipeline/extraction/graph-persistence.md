@@ -335,7 +335,7 @@ deterministic UUIDv5 values, not random UUIDv4 or time-ordered UUIDv7 values.
 The namespace is:
 
 ```text
-CADQA_GRAPH_ID_NAMESPACE =
+LONGCADQA_GRAPH_ID_NAMESPACE =
   UUIDv5(NAMESPACE_DNS, "cad-qa.graph")
   = 09097f5d-9da1-540a-8bf7-20aed4f8a370
 ```

@@ -1,6 +1,6 @@
 ---
 name: run-experiments
-description: Run CAD-QA and CADEditQA experiments in this repository, including local preflight checks, dataset/config selection, manifest orchestration, Vast.ai GPU instance selection, remote bootstrap, answer-SFT launch and monitoring, stop gates, artifact preservation, and experiment-record updates. Use when Codex is asked to prepare, launch, resume, debug, monitor, or document training/evaluation experiments for this repo.
+description: Run LongCAD-QA and CADEditQA experiments in this repository, including local preflight checks, dataset/config selection, manifest orchestration, Vast.ai GPU instance selection, remote bootstrap, answer-SFT launch and monitoring, stop gates, artifact preservation, and experiment-record updates. Use when Codex is asked to prepare, launch, resume, debug, monitor, or document training/evaluation experiments for this repo.
 ---
 
 # Run Experiments
@@ -18,7 +18,7 @@ Read only what is relevant to the requested run:
 
 - `specs/research-experiment-spec.md` for paper experiment scope, budgets,
   required reporting, and split hygiene.
-- `docs/experiment_execution_runbook.md` for the current CAD-QA execution
+- `docs/experiment_execution_runbook.md` for the current LongCAD-QA execution
   sequence.
 - `docs/text_finetune_runbook.md` for answer-only SFT preparation and canaries.
 - `configs/overnight_experiment_suite.yaml` for the current full-suite manifest.
@@ -40,7 +40,7 @@ Read only what is relevant to the requested run:
    focused tests for touched code, and an orchestrator `--dry-run` or tiny smoke.
 4. Use public `train` only for optimizer updates. Derive SFT/RL inner splits
    with existing group-safe helpers; never train on `validation` or `test_*`.
-5. For trace-backed dataset runs, prefer the CAD-QA CLI and manifests:
+5. For trace-backed dataset runs, prefer the LongCAD-QA CLI and manifests:
    `cadqa smoke`, `cadqa generate --auto-source-dir`, `cadqa validate`, and the
    dataset/report scripts in `scripts/dataset/`.
 6. For Vast runs, filter offers first, sort by total hourly price, verify the

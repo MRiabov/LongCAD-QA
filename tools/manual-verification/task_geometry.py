@@ -2,7 +2,7 @@
 
 The browser matches a drawn face, edge, or vertex to a CAD graph entity by the
 same geometric fingerprint the graph builder uses. The canonicalization rules
-live in ``cadqa_dataset_generator.canonicalization``; the browser reuses them
+live in ``longcadqa_dataset_generator.canonicalization``; the browser reuses them
 instead of restating the hash, so a scene cannot disagree with the graph about
 which entity it coloured.
 
@@ -21,7 +21,7 @@ _GENERATOR_PYTHON = Path(__file__).resolve().parents[2] / "generator" / "python"
 if _GENERATOR_PYTHON.is_dir() and str(_GENERATOR_PYTHON) not in sys.path:
     sys.path.insert(0, str(_GENERATOR_PYTHON))
 
-from cadqa_dataset_generator.canonicalization import (
+from longcadqa_dataset_generator.canonicalization import (
     fingerprint_sha256,
     point,
     round_double,

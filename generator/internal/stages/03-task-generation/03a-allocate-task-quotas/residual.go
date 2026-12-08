@@ -3,7 +3,7 @@ package allocate_task_quotas
 import (
 	"fmt"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // ApplyReassignment returns the next plan revision after one fast-loop change.

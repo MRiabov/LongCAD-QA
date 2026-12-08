@@ -23,6 +23,7 @@ const FACETS: Facets = {
   eval_traces_enabled: false,
   eval_runs: [],
   gold_progress: null,
+  reviewer_mode: false,
 };
 
 const DETAIL: TaskDetail = {

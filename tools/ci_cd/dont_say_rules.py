@@ -28,7 +28,7 @@ HOMES: dict[str, tuple[str, ...]] = {
 }
 
 ALLOWLIST = (
-    # Pydantic's reserved attribute, not a CAD-QA name.
+    # Pydantic's reserved attribute, not a LongCAD-QA name.
     "model config",
     "open-source",
     "open source",

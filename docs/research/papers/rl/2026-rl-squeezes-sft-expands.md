@@ -29,9 +29,9 @@ framework and study 1.5B, 7B, and 14B LLM models on mathematical and code tasks.
 - Global efficiency and algebraic connectivity correlate positively with
   pass@1/pass@k; modularity correlates negatively.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
-Directly relevant to CAD-QA's recorded GRPO collapse (2-token completions,
+Directly relevant to LongCAD-QA's recorded GRPO collapse (2-token completions,
 near-zero entropy), which matches the "RL squeezes" failure mode. It argues for
 keeping the SFT→RL order (recorded as FT-D8 but not implemented as a chain) and
 monitoring entropy/entropy-collapse rather than running RL from the base policy.

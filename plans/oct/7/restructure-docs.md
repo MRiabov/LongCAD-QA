@@ -61,8 +61,8 @@ findings.
   **5,339** hits across 63 files, parked as the **P2 clean-code** requirement
   (`tools/dont_say_identifiers_baseline.txt`, `development-plan.md` Phase 6).
 - Glossary renames landed (CadQuery program runtime extraction result, dataset
-  file, LLM harness mode, CAD feature-added/removed region, CAD-QA dataset row
-  column sets, …).
+  file, LLM harness mode, CAD feature-added/removed region, LongCAD-QA dataset
+  row column sets, …).
 - Prior-art findings recorded (`docs/prior-art.md`): LFM2.5/`liquid-finetune`
   and external small-LLM-model fine-tuning evidence with a candidate base
   shortlist; **D11** (the base-pipeline decision) is still owed.

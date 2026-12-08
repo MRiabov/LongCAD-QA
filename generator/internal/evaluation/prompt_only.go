@@ -3,8 +3,8 @@ package evaluation
 import (
 	"fmt"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // PromptOnlyView projects a release table onto the answer-free serving columns.
@@ -33,7 +33,7 @@ func PromptOnlyView(table iocontracts.ReleaseTable) ([]PromptOnlyRow, error) {
 // WritePromptOnlyView reads a release table, projects it, and writes
 // prompt-only.parquet atomically.
 func WritePromptOnlyView(input PromptOnlyInput) (PromptOnlyOutput, error) {
-	table, err := shared.ReadParquet[iocontracts.ReleaseRow](input.ReleasePath)
+	table, err := readReleaseTable(input.ReleasePath)
 	if err != nil {
 		return PromptOnlyOutput{}, err
 	}

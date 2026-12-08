@@ -125,7 +125,7 @@ func TestPublishedPayloadIsReadOnly(t *testing.T) {
 }
 
 func TestMaybePruneHonoursTheStamp(t *testing.T) {
-	t.Setenv("CADQA_TEST_CACHE_MAX_AGE_DAYS", "0")
+	t.Setenv("LONGCADQA_TEST_CACHE_MAX_AGE_DAYS", "0")
 	cache := Cache{Root: filepath.Join(t.TempDir(), "cache")}
 	key := cache.Key("old")
 	storeEntry(t, cache, key)
@@ -150,7 +150,7 @@ func TestMaybePruneHonoursTheStamp(t *testing.T) {
 }
 
 func TestMaybePruneSkipsWhenAnotherProcessHoldsTheLock(t *testing.T) {
-	t.Setenv("CADQA_TEST_CACHE_MAX_AGE_DAYS", "0")
+	t.Setenv("LONGCADQA_TEST_CACHE_MAX_AGE_DAYS", "0")
 	cache := Cache{Root: filepath.Join(t.TempDir(), "cache")}
 	key := cache.Key("locked")
 	storeEntry(t, cache, key)
@@ -186,14 +186,14 @@ func TestPruneRemovesAnOrphanedTemporaryDirectory(t *testing.T) {
 }
 
 func TestPolicyFromEnvironmentKeepsDefaultsOnMalformedValues(t *testing.T) {
-	t.Setenv("CADQA_TEST_CACHE_MAX_AGE_DAYS", "not-a-number")
-	t.Setenv("CADQA_TEST_CACHE_MAX_BYTES", "-1")
+	t.Setenv("LONGCADQA_TEST_CACHE_MAX_AGE_DAYS", "not-a-number")
+	t.Setenv("LONGCADQA_TEST_CACHE_MAX_BYTES", "-1")
 	policy := PolicyFromEnvironment()
 	if policy.MaxAge != DefaultMaxAge || policy.MaxBytes != DefaultMaxBytes {
 		t.Fatalf("policy %+v, want defaults", policy)
 	}
-	t.Setenv("CADQA_TEST_CACHE_MAX_AGE_DAYS", "3")
-	t.Setenv("CADQA_TEST_CACHE_MAX_BYTES", "1024")
+	t.Setenv("LONGCADQA_TEST_CACHE_MAX_AGE_DAYS", "3")
+	t.Setenv("LONGCADQA_TEST_CACHE_MAX_BYTES", "1024")
 	policy = PolicyFromEnvironment()
 	if policy.MaxAge != 3*24*time.Hour || policy.MaxBytes != 1024 {
 		t.Fatalf("policy %+v", policy)

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 )
 
 // volumeTolerance is the residue below which an effect is volume-neutral. It

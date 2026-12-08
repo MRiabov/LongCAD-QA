@@ -27,7 +27,7 @@ base. Broad range of English classification tasks.
   **linear probing** (training only the classification head), i.e. cheaply and
   independently of the final target dataset.
 
-## Why it matters for CAD-QA
+## Why it matters for LongCAD-QA
 
 Supports two of our needs: base selection does matter (most candidates hurt),
 and a cheap linear-probe signal can rank candidates — the same diagnostic idea

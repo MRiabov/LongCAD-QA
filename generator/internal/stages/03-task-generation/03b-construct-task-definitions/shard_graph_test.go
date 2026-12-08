@@ -8,8 +8,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/MRiabov/CAD-QA/generator/internal/iocontracts"
-	"github.com/MRiabov/CAD-QA/generator/internal/shared"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 func shardFixtureKey(name string) uuid.UUID {
@@ -108,12 +108,12 @@ func TestGroupProgramsByShardKeepsInputIndexes(t *testing.T) {
 }
 
 // BenchmarkShardGraphViews reports the decode cost of one real 02c part and the
-// views it yields. Set CADQA_GRAPH_SHARD_DIR to a part directory and run with
+// views it yields. Set LONGCADQA_GRAPH_SHARD_DIR to a part directory and run with
 // -bench.
 func BenchmarkShardGraphViews(b *testing.B) {
-	directory := os.Getenv("CADQA_GRAPH_SHARD_DIR")
+	directory := os.Getenv("LONGCADQA_GRAPH_SHARD_DIR")
 	if directory == "" {
-		b.Skip("CADQA_GRAPH_SHARD_DIR is not set")
+		b.Skip("LONGCADQA_GRAPH_SHARD_DIR is not set")
 	}
 	reports, err := shared.ReadParquet[iocontracts.GraphCompletenessReport](filepath.Join(directory, "completeness.parquet"))
 	if err != nil {
