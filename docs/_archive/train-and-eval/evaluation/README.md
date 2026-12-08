@@ -5,7 +5,7 @@ code this directory describes was removed from the working tree with
 `train_and_eval/` on 2026-11-21. The tree remains design input for the owner's
 later rewrite, not a scrapped design. The shipped prompt-only view and grader
 are
-[`dataset/implementation/evaluation.md`](../../dataset/implementation/evaluation.md);
+[`dataset/implementation/evaluation.md`](../../../dataset/implementation/evaluation.md);
 the LLM model-invocation harness and evaluation prompts stay external
 (`DS-ADR-20`).
 

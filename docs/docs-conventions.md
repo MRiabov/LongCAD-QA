@@ -58,25 +58,6 @@ docs/
         decisions.md            # module-local decisions (ADR format)
         algorithm/<slug>.md     # how each mechanism works
         features/<slug>.md      # per-item contract for each feature field
-  train-and-eval/
-    datasets.md                   # dataset → DatasetRole assignment
-    fine-tuning/
-      README.md
-      training.md                 # base, stack, capability preservation, hardware
-      data.md                     # dataset roles, mix recipe, order, governance
-      system.md                   # post-training loop + data preparation
-      testing.md                  # integration + end-to-end tests
-      requirements.md
-      decisions.md
-      pipeline/
-        00-overview.md
-        NN[a-z]-<slug>.md
-    evaluation/
-      README.md
-      plan.md                     # harness, scorer, evaluation datasets, H3/H4 transfer
-      harness.md
-      baselines.md
-      decisions.md                # local decisions (ADR format)
   paper/
     CA2_Riabov_final.md          # written manuscript; parity-kept with the .tex
     CA2_Riabov_final.tex
@@ -160,10 +141,11 @@ for decisions scoped to the module. `pipeline/extraction/` and
      the feature's stages. A feature may have one file per layer:
      `dataset/requirements/decisions.md` (`DS-REQ-*`, what the dataset is) and
      `dataset/implementation/decisions.md` (`DS-ADR-*`, how the generator is
-     built); `train-and-eval/fine-tuning/decisions.md` (`FT-D*`).
+     built); `eval/implementation/decisions.md` (`EV-*`, how an LLM model is
+     run).
   4. **Cross-cutting/plan** — D1–D14 stay in the plan / `development-plan.md`.
-- Prefix a decision ID by its scope (`DS-REQ`, `DS-ADR`, `TG`, `EX`, `STK`,
-  `ETL`, `TERM`, `FT-D`). An ID is unique within its scope and is the citation
+- Prefix a decision ID by its scope (`DS-REQ`, `DS-ADR`, `EV`, `TG`, `EX`,
+  `STK`, `ETL`, `TERM`). An ID is unique within its scope and is the citation
   key; it never changes meaning. Feature-level IDs are zero-padded
   (`DS-REQ-01`), local IDs are not (`TG-4`).
 - Format: `Status` / `Context` / `Decision` / `Consequences`. There is no
@@ -182,7 +164,7 @@ for decisions scoped to the module. `pipeline/extraction/` and
   referenced elsewhere.
 - Code package directories use underscores (`longcadqa_dataset_generator`)
   because they are Python imports. Hyphens are for docs only
-  (`docs/train-and-eval/`).
+  (`docs/general-architecture/`).
 
 ## Prompt text
 
@@ -205,7 +187,7 @@ Never cite line numbers — they drift. Cite in this order of preference:
 
 - code: `path::symbol`
 - another doc: a heading/anchor, e.g.
-  `train-and-eval/fine-tuning/pipeline/04-sft.md#requirement`
+  `eval/implementation/runner.md#4-run-identity-and-resume`
 - a decision: `<feature>/decisions.md#<anchor>`, or the step's local decision
   number
 - an artifact: its path or revision hash
@@ -307,10 +289,8 @@ treated as a P0/P1 commitment.
   either count rises, or if it falls without the baseline being lowered in the
   same commit. The `dont-say` pre-commit hook enforces both. Dated plans and
   audits are historical records and carry `dont-say: allow-file`; they are not
-  rewritten. `docs/train-and-eval/` is stale design input for the deleted
-  training stack, so its hits stay in the baseline until the rewrite replaces
-  it; they are not live debt. The sweep is tracked in
-  `_audit/dont-say-worklist.md`.
+  rewritten. Documents under `_archive/` are frozen records and are skipped by
+  the scan. The sweep is tracked in `_audit/dont-say-worklist.md`.
 - **Markdown formatter: `rumdl`.** `.rumdl.toml` is the committed config (GFM
   flavor, scoped to `docs/` and `plans/`). `MD013` is on at 80 columns and
   `rumdl fmt` reflows prose to it; code blocks, inline code spans, headings,

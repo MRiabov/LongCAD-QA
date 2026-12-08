@@ -550,8 +550,8 @@ policy to already produce accepted completions (`pass > 0`).
 The post-SFT check that samples rollouts from the tuned policy and measures the
 per-prompt pass rate to classify Reasoning-hop tiers (`mastered` / `learnable` /
 `unreachable`) and decide whether RL is indicated. `In code:` to build;
-`train-and-eval/fine-tuning/pipeline/05-rl-readiness-gate.md`. `Distinct from:`
-the Dataset release gate and the phase gates.
+`_archive/train-and-eval/fine-tuning/pipeline/05-rl-readiness-gate.md`.
+`Distinct from:` the Dataset release gate and the phase gates.
 
 ---
 
@@ -925,8 +925,9 @@ not yet named.
 The three-way split of eligible LongCAD-QA rows: `sft_train` (the only rows that
 enter an SFT mix), `rl_train` (the RL-readiness gate and RL/RFT pool, held out
 from SFT), and `eval` (validation+test; never trained on). `In code:`
-`DataPool`. The assignment is owned by `train-and-eval/fine-tuning/data.md` §5
-and recorded in `split_manifest.json`.
+`DataPool`. The assignment is owned by
+`_archive/train-and-eval/fine-tuning/data.md` §5 and recorded in
+`split_manifest.json`.
 
 ---
 

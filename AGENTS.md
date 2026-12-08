@@ -92,8 +92,9 @@ evaluation stack. That stack remains part of the project: whether it is
 rewritten, replaced, or retired, and when, is the owner's decision as a
 developer, made later. Agents do not decide it. Do not record the deletion as a
 scope decision, and do not move evaluation ownership into the dataset tree.
-`docs/train-and-eval/` describes the stack the deletion removed: treat it as
-design input for that later rewrite, not as documentation of existing code.
+`docs/_archive/train-and-eval/` describes the stack the deletion removed:
+treat it as archived design input for that later rewrite, not as documentation
+of existing code.
 The `.agents/skills/run-experiments` skill predates the rebuild and names
 `scripts/` and `configs/` that do not exist; do not treat its paths as current.
 

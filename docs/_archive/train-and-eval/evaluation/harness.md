@@ -96,7 +96,7 @@ whitespace normalization.
 
 The harness owns the system prompt, the answer instruction, and the submit tool.
 The dataset prompt is the user message and does not contain them
-([`DS-REQ-24`](../../dataset/requirements/decisions.md#ds-req-24--the-dataset-prompt-is-the-user-message)).
+([`DS-REQ-24`](../../../dataset/requirements/decisions.md#ds-req-24--the-dataset-prompt-is-the-user-message)).
 The LongCAD-QA dataset row supplies `answer_format` and `answer_meaning`; the
 dataset card states the unit convention, because CadQuery is unitless. The
 harness maps them to one typed submit tool:
@@ -113,13 +113,13 @@ harness maps them to one typed submit tool:
 
 `submit_boolean` is new: the deleted harness had no boolean entry, so a boolean
 LongCAD-QA dataset row would fail at load or eval
-([`development-context.md`](../../development-context.md)). The new harness must
+([`development-context.md`](../../../development-context.md)). The new harness must
 add it. A change to a submit tool or to the answer instruction does not change
 the LongCAD-QA dataset row or `prompt_sha256`.
 
 The tool names and arguments are the harness's contract, not the dataset's. The
 dataset's `answer_format` is the closed set in
-[`release-dataset-contract.md`](../../dataset/requirements/release-dataset-contract.md);
+[`release-dataset-contract.md`](../../../dataset/requirements/release-dataset-contract.md);
 the harness maps each value to one submit tool and rejects a row whose format
 has no tool.
 

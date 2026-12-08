@@ -15,8 +15,8 @@ is specified in
 The deletion is not a decision to scrap the training and evaluation stack.
 Whether it is rewritten, replaced, or retired, and when, is the owner's later
 decision as a developer. The evaluation contract remains owned by
-[`train-and-eval/evaluation/`](train-and-eval/evaluation/README.md), not by the
-dataset tree.
+[`_archive/train-and-eval/evaluation/`](_archive/train-and-eval/evaluation/README.md),
+not by the dataset tree.
 
 ## Repo identity
 
@@ -113,7 +113,7 @@ because this is a recurring failure mode, not a one-off.
   base LLM model was not pretrained to emit. The base LLM model rambled and
   rarely produced a parseable call; held-out accuracy on the 12-row set was
   16.7%
-  ([FT-D3](train-and-eval/fine-tuning/decisions.md#ft-d3--native-gemma-tool-call-format-not-an-openai-json-envelope)).
+  ([FT-D3](_archive/train-and-eval/fine-tuning/decisions.md#ft-d3--native-gemma-tool-call-format-not-an-openai-json-envelope)).
 - **Native format (fix).** Rendering the base LLM model's own tool-call tokens
   (`<|tool_call>call:<name>{args}<tool_call|>`, `<|tool_response|>`) raised the
   same 12-row accuracy to 50% / 58.3% tool-valid (`experiments/`,
@@ -122,18 +122,18 @@ because this is a recurring failure mode, not a one-off.
   `submit_workplane`, a CadQuery workplane tool
   (`train_and_eval/tool_calls.py::FORMAT_TO_TOOL`), so "answer as JSON" is
   misleading in the contract
-  ([FT-D4](train-and-eval/fine-tuning/decisions.md#ft-d4--one-typed-submit-tool-per-answer-format)).
+  ([FT-D4](_archive/train-and-eval/fine-tuning/decisions.md#ft-d4--one-typed-submit-tool-per-answer-format)).
 - **`boolean` is declared but unrouted.** `boolean` is listed as an Answer
   format in `glossary.md` but has no entry in the typed tool contract, so a
   boolean LongCAD-QA dataset row would fail at load or eval
-  ([open question](train-and-eval/fine-tuning/pipeline/01-rows-loader.md#open-questions)).
+  ([open question](_archive/train-and-eval/fine-tuning/pipeline/01-rows-loader.md#open-questions)).
 
 **Lesson.** The answer-submission format is a property of the base LLM model,
 not of LongCAD-QA. It must be re-derived for each base LLM model and cannot be
 assumed to transfer. For LFM2.5 the native tokens are `<|tool_call_start|>` /
 `<|tool_call_end|>` with **Pythonic** calls by default (JSON only when the
 system prompt asks), so the gemma `<|tool_call>` rendering does not carry over
-([FT-D11](train-and-eval/fine-tuning/decisions.md#ft-d11--start-phase-3-on-the-liquid-ai-lfm25-stack);
+([FT-D11](_archive/train-and-eval/fine-tuning/decisions.md#ft-d11--start-phase-3-on-the-liquid-ai-lfm25-stack);
 Liquid tool-use docs).
 
 ## Assumed or unverified
@@ -195,7 +195,7 @@ Liquid tool-use docs).
    boundary is not confirmed, and the evaluation contract is a keep candidate.
    Do not read it as a decision to scrap the stack; any deletion or replacement
    is the owner's later call as a developer
-   ([FT-D12](train-and-eval/fine-tuning/decisions.md#ft-d12--the-phase-3-rewrite-retains-only-the-loader-and-the-typed-tool-contract)).
+   ([FT-D12](_archive/train-and-eval/fine-tuning/decisions.md#ft-d12--the-phase-3-rewrite-retains-only-the-loader-and-the-typed-tool-contract)).
    The component list above is the 2026-08 state, not the target.
 
 ## Environment
@@ -209,4 +209,4 @@ Liquid tool-use docs).
   `vllm==0.15.x`/`0.17.x`), while the RL/SFT docs cite `trl 1.9.2`,
   `transformers 5.14.1`, and `vLLM 0.26`. Which stack produced the recorded
   results is `[unknown]`; the repo cannot reproduce its training environment
-  from tracked files. See `train-and-eval/fine-tuning/requirements.md`.
+  from tracked files. See `_archive/train-and-eval/fine-tuning/requirements.md`.

@@ -12,7 +12,7 @@ questions. This document makes the evaluation half concrete now that no LLM
 model is trained.
 
 **Supersedes.** The training-arm evaluation in
-[`evaluation/plan.md`](../../train-and-eval/evaluation/plan.md) (H1–H4,
+[`evaluation/plan.md`](../../_archive/train-and-eval/evaluation/plan.md) (H1–H4,
 dose-response, transfer). That design assumed trained arms; this one does not.
 
 ---

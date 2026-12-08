@@ -132,7 +132,7 @@ recoverable.
   **genuine trouble** with the LFM2.5 + `liquid-finetune` stack; reversal
   requires the owner.
 - **Context:** Phase 3 needs a base LLM model and a fine-tuning stack. The
-  prior-art survey ([`../../prior-art.md`](../../prior-art.md)) records LFM2.5
+  prior-art survey ([`../../prior-art.md`](../../../prior-art.md)) records LFM2.5
   and `Liquid4All/liquid-finetune` as the lowest-setup candidate: one
   first-party repo covers SFT/DPO/KTO/VLM/GRPO, QAT, GGUF export, and llama.cpp
   serving, and the models are small and advertised as fine-tunable on narrow
@@ -163,7 +163,7 @@ recoverable.
     Python-callable registry, and an optional OpenEnv multiturn block), so the
     Phase 3 stack covers the whole post-training loop without a second RL
     framework. See `system.md`.
-- Detail: [`../../prior-art.md`](../../prior-art.md) (LFM2.5 finding), research
+- Detail: [`../../prior-art.md`](../../../prior-art.md) (LFM2.5 finding), research
   notes
   `../../research/papers/fine-tuning/2026-distil-labs-15-small-models-fine-tuning.md`
   and

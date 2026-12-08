@@ -2,8 +2,8 @@
 
 **Status:** active, 2026-12-05. The evaluation runner operates on the
 prompt-only view of a dataset release. The training-arm evaluation in
-[`../train-and-eval/evaluation/`](../train-and-eval/evaluation/) is superseded
-design input.
+[`../_archive/train-and-eval/evaluation/`](../_archive/train-and-eval/evaluation/)
+is superseded design input.
 
 This directory owns the evaluation of LLM models on the LongCAD-QA release. It
 does not own the dataset or the grader: the prompt-only view, the grader, and
@@ -30,4 +30,4 @@ never writes a release artifact (`EV-01`).
 - Dataset-side evaluation material (prompt-only view, grader):
   [`../dataset/implementation/evaluation.md`](../dataset/implementation/evaluation.md).
 - The superseded training-arm design:
-  [`../train-and-eval/evaluation/plan.md`](../train-and-eval/evaluation/plan.md).
+  [`../_archive/train-and-eval/evaluation/plan.md`](../_archive/train-and-eval/evaluation/plan.md).

@@ -14,7 +14,8 @@ terms every code name spells out.
 This document covers the dataset generator, the evaluation material and grader
 it ships, and the tools a person runs against its output. It does not cover the
 external model-invocation harness, the training stack
-([`../../train-and-eval/`](../../train-and-eval/)), or repository CI tools
+([`../../_archive/train-and-eval/`](../../_archive/train-and-eval/)), or
+repository CI tools
 ([`../../general-architecture/ci-cd.md`](../../general-architecture/ci-cd.md)).
 The evaluation contract is [`evaluation.md`](evaluation.md); the harness is
 external by `DS-ADR-20`.
@@ -681,7 +682,7 @@ The removal is not a decision to scrap the training and evaluation stack. It
 records the working state on that date; whether the stack is rewritten,
 replaced, or retired, and when, is the owner's later decision as a developer.
 The evaluation contract stays with
-[`../../train-and-eval/evaluation/`](../../train-and-eval/evaluation/README.md),
+[`../../_archive/train-and-eval/evaluation/`](../../_archive/train-and-eval/evaluation/README.md),
 not with this tree.
 
 The tests and tools that only served them were deleted with them:
@@ -691,10 +692,10 @@ The tests and tools that only served them were deleted with them:
 `tools/verify_cadevolve_parquet_parity.py`, `tools/dataset_explorer.py`, and
 `tools/bench_graph_columnar.py`.
 
-`docs/train-and-eval/` is kept as design input for the owner's later rewrite or
-replacement of the training and evaluation stack. It describes the stack as it
-was before the removal and does not describe code that exists; it is not a
-record of a scrapped design.
+`docs/_archive/train-and-eval/` is archived as design input for the owner's
+later rewrite or replacement of the training and evaluation stack. It describes
+the stack as it was before the removal and does not describe code that exists;
+it is not a record of a scrapped design.
 
 New generator code never imports the deleted modules, because they no longer
 exist; a change that needs a helper from them reimplements it against the
@@ -705,7 +706,8 @@ current contract instead.
 - External model-invocation harness and evaluation prompts: `DS-ADR-20` leaves
   them outside the repository. The shipped prompt-only view and grader are
   [`evaluation.md`](evaluation.md).
-- Training code: [`../../train-and-eval/`](../../train-and-eval/).
+- Training code:
+  [`../../_archive/train-and-eval/`](../../_archive/train-and-eval/).
 - Repository CI and pre-commit tools:
   [`../../general-architecture/ci-cd.md`](../../general-architecture/ci-cd.md).
 - Pipeline stage behaviour: [`pipeline/`](pipeline/00-end-to-end.md).

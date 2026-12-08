@@ -57,8 +57,8 @@ work list and current blockers are in
 and the intended tree is in
 [`docs/dataset/implementation/file-trees.md`](docs/dataset/implementation/file-trees.md).
 
-`docs/train-and-eval/` still describes the deleted training stack. It is kept
-for the rewrite and does not describe code that exists.
+`docs/_archive/train-and-eval/` still describes the deleted training stack. It
+is archived for the rewrite and does not describe code that exists.
 
 ## Repository layout
 
@@ -68,7 +68,7 @@ generator/config/     Generator inputs: balance, checks, tolerance, and prompt c
 generator/python/longcadqa_dataset_generator/   Python worker package and the 01d, 02a, and 02b pipeline stages
 docs/general-architecture/  Cross-cutting engineering contracts (CI/CD)
 docs/dataset/         The dataset design: requirements, implementation, decisions
-docs/train-and-eval/  Training and evaluation design (superseded, kept for the rewrite)
+docs/_archive/train-and-eval/  Archived training and evaluation design
 tests/                Repository tooling tests: CI gates and devtools
 tools/                Repository checks
 ```
