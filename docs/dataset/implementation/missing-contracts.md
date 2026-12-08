@@ -13,7 +13,10 @@ is deferred to P2 (`DS-REQ-54`): the Operation target phrase and candidate set
 are undefined for the P2 form. `MC-117` opened 2026-12-02: the named-set depth
 and step-capacity contract is undecided. `MC-118` opened 2026-12-07: the answer
 value is not checked against entities outside the answer-equivalent set, so an
-incorrect target choice can still score correct.
+incorrect target choice can still score correct. `MC-119` opened 2026-12-08: the
+clear-case margin's per-predicate scope rejects three owner-verified records
+whose comparison ties on the side the clue excludes, although their gold answers
+do not change.
 
 The **Product** sections are the decisions only the owner can make: they change
 what the release claims or ships, what a task may ask, or what evidence the
@@ -62,7 +65,7 @@ row-identity pass, the first `P0-W3` implementation pass. `MC-76` closed in the
 2026-11-27 exit-code pass. The 2026-11-27 P0-W2 audit entries closed in the
 2026-11-27 W2-scope pass. `MC-68`, `MC-69`, and `MC-72` closed on 2026-11-27 in
 the P0-W2 test-contract pass. `MC-70` closed on 2026-11-27 with `DS-ADR-18`, and
-`MC-73` closed in the pair-answer oracle pass. P1 has `MC-117` and `MC-118`;
+`MC-73` closed in the pair-answer oracle pass. P1 has `MC-117`–`MC-119`;
 P2 has `MC-116`, deferred by `DS-REQ-54`.
 `MC-22`, `MC-49`, `MC-50`, `MC-63`, `MC-65`, and `MC-66` closed on 2026-11-25,
 and
@@ -74,7 +77,9 @@ are unchanged.
 `MC-117` — how deep a named reference set may be and how the step-capacity
 bound counts its conditions. `MC-118` — whether answer uniqueness must hold
 outside the answer-equivalent set, or whether a non-candidate collision is only
-a reported limitation of answer-only grading. `MC-113` closed in the
+a reported limitation of answer-only grading. `MC-119` — whether the clear-case
+margin is per predicate or per final answer, which decides whether a comparison
+tie that a later clue removes invalidates the task. `MC-113` closed in the
 2026-11-30 region-material pass.
 
 ## P0
@@ -201,6 +206,69 @@ advisory release diagnostic and state in `evaluation.md` that accuracy is not
 target-identification accuracy. Carry the rule in `P1-W5` as an additional
 shortcut check, with a Go test whose non-candidate face has the target's edge
 count but fails a clue.
+
+#### MC-119 — The clear-case margin's per-predicate scope is undecided
+
+**Owner:**
+[`03b` construction](pipeline/03-task-generation/03b-construct-task-definitions/a-construction.md#clear-case-margin),
+its
+[test contract](pipeline/testing/03-task-generation/03b-construct-task-definitions/a-construction.md),
+and [`task-structure.md`](../requirements/task-structure.md) §2.2. **Priority:**
+P1. **Blocks:** the `predicate_margin` quality gate over the whole release, the
+status of three verified task-construction records, and the unmerged
+`03b-comparison-margin` branch.
+
+`a-construction.md` decides `predicate_margin` per predicate: every predicate a
+task uses must be decided by at least the clear-case margin, and an undecided
+predicate fails the definition whether or not it changes the final answer. The
+comparison and measured-angle checks measured only the pairs whose comparator
+was true, so a candidate the comparator excludes by an exact tie never entered
+the margin. The
+[step-10 canary analysis](../../experiments/2026-12-08-step10-canary-failure-analysis.md)
+recorded that gap as the cause of a wrong canary answer and called the fix a
+construction fix, not a gold change.
+
+`03b-comparison-margin` (commit `58a43d0`, unmerged) measures the deciding
+reference on both membership sides: a selected candidate is decided by its
+nearest satisfying reference, a rejected candidate by its nearest reference at
+all, and a candidate never compares with itself. That stricter reading rejects
+three records the owner verified, each because a distinct candidate ties a
+reference member on the side the clue excludes:
+
+| Record | Clue | Tie |
+|---|---|---|
+| `box-with-hole-hole-floor-area` | 1, `area lt` against the `min_x` face | right wall `100` vs left wall `100` |
+| `box-chamfer-slant-angle` | 2, `area lt` against the `max_y` face | face `40` vs face `40` |
+| `stacked-vertex-position-step-8` | 1, `centroid_x gt` against a `+x` face | `x = 6` vs `6`, and `x = 15` vs `15` |
+
+In each record the gold answer survives, because a later clue removes the tied
+candidate; only the clue's own membership is not margin-decided. The stricter
+reading also costs yield: the P0 support table loses `target_category =
+cadquery_profile` at step 5.
+
+The docs do not decide which scope the margin has:
+
+- **Per predicate**, as `a-construction.md` states today: every clue's
+  membership must be stable, whether or not the flipped candidate reaches the
+  answer. This rejects all three records.
+- **Answer stability**: a tie is a defect only when it changes the gold answer,
+  or for a rank answer the penultimate set. This keeps
+  `box-with-hole-hole-floor-area`, still rejects `box-chamfer-slant-angle`
+  (the tie is in the last clue, so the answer-equivalent set gains a face with a
+  different angle), and leaves `stacked-vertex-position-step-8` to a
+  perturbation check.
+
+**Recommendation.** The owner decides the scope in `a-construction.md` before a
+release claims the margin. If per predicate, land `58a43d0`, mark or re-author
+the three records and the P0/P1 view rows that cite them, and accept the lost
+support cell. If answer stability, replace the rejecting check with a
+perturbation check: measure the answer, and for a rank answer the penultimate
+set, under each boundary value inside the tolerance, and reject only when either
+changes; `box-with-hole-hole-floor-area` then stays verified. Either way the
+rule and `test_03b_predicate_margin` change together, and the whole release is
+rerun through the quality gate rather than only the canary sample. Until then
+the box record is valid under one reading and invalid under the other, and
+`03b-comparison-margin` stays unmerged.
 
 ### Technical (P1)
 
