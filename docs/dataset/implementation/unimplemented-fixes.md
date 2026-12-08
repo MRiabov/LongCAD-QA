@@ -435,6 +435,22 @@ of the 142 definitions in its first batch (26%) already existed in the merged
 release, because its selection is a prefix superset of the earlier 1,500-program
 sample and the fill had no verdict for those cells.
 
+**The price is paid in reads, not only in re-querying.** On a running pass of
+`step8910`, `/proc/<pid>/io` reported 96 GB read against an 8.5 GB graph pool —
+about eleven full re-decodes — at roughly 1.1 GB/min with one core pegged.
+`constructBatch` decodes every shard that holds a selected program
+(`decodeShards(groupProgramsByShard(selected))`), and a batch's programs span
+the pool, so each batch pays the whole decode again on its way to accepting a
+handful of definitions.
+
+**A running pass is also unobservable.** `03b` writes `parts/`,
+`program-capability-profiles.parquet`, `costs.json`, the target ledger, and the
+shared `question-memo.parquet` only at a batch flush; on `step8910` all five,
+including the 233 MB memo, carried the same minute. The log prints stage
+boundaries only, and `--flush-interval` is not a timer — the flush tracker is
+consulted when a row is added, so a batch that accepts nothing writes nothing
+for hours and the reader cannot tell a slow batch from a stalled one.
+
 **Recommendation.** Three changes, in this order:
 
 1. Record a completed cell search as a settled verdict carrying its stop class
@@ -448,6 +464,12 @@ sample and the fill had no verdict for those cells.
 3. Stop the pass on diminishing returns — end it when a batch's
    accepted-per-attempt falls below a floor relative to the first batch — so the
    rest of the run total is not spent confirming known-dry cells.
+
+Cost and visibility have their own small fixes: decode only the shards the batch
+actually requests and keep the decoded part alive across batches in the same
+pass, instead of re-reading the pool; log one line per batch with its request
+count, attempts, accepted count, and decoded shards; and write the target ledger
+every N attempts rather than once per batch, which it can afford at its size.
 
 The first change is not local: `TG-31` currently says a budget-stopped underfill
 is `unknown` and must be rescored, so the entry is `blocked` until the owner
