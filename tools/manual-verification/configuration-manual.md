@@ -1,8 +1,8 @@
 # LongCAD-QA configuration manual
 
 **Status:** working reference, 2026-12-07. This is the human walkthrough for
-reproducing the LongCAD-QA dataset and the LLM model evaluation. It is written for a
-reviewer who has the repository and wants the shortest path from a clean
+reproducing the LongCAD-QA dataset and the LLM model evaluation. It is written
+for a reviewer who has the repository and wants the shortest path from a clean
 checkout to the artifacts. The tool contract is
 [`docs/dataset/implementation/devtools/reproduction.md`](../../docs/dataset/implementation/devtools/reproduction.md);
 the run contract is
@@ -70,10 +70,10 @@ binary under the output directory. If Go is not on `PATH`, build once and pass
 uv run python tools/manual-verification/reproduce.py quickstart --generator /tmp/cadqa-generator
 ```
 
-The generator starts its Python worker with `LONGCADQA_PYTHON` when it is set, and
-otherwise with the repository virtual environment. The tool sets
-`LONGCADQA_PYTHON` to the interpreter that runs it, so a worktree without its own
-`.venv` still uses the environment you installed.
+The generator starts its Python worker with `LONGCADQA_PYTHON` when it is set,
+and otherwise with the repository virtual environment. The tool sets
+`LONGCADQA_PYTHON` to the interpreter that runs it, so a worktree without its
+own `.venv` still uses the environment you installed.
 
 ---
 
@@ -98,7 +98,7 @@ path; a fetched release has no review queue by design.
 
 ```bash
 uv run python tools/manual-verification/reproduce.py fetch \
-  --repo MRiabov/cadqa-repro \
+  --repo MRiabov/LongCAD-QA \
   --revision <commit-or-tag>
 ```
 
@@ -113,14 +113,16 @@ subdirectory, and `--out` moves the local output. The default output is
 The command checks the downloaded `release.parquet` against
 `release_table_sha256` or `release_table_file_sha256` in the manifest. A
 mismatch, a manifest with neither field, or a missing required file stops the
-command.
+command. The published `release.parquet` and `manifest.json` must be uploaded as
+a pair; a re-uploaded table with an old manifest is a mismatch, not a fetch
+retry.
 
 For the trajectory dataset, add `--with-traces`. It downloads every file under
 the published `eval-traces/` prefix:
 
 ```bash
 uv run python tools/manual-verification/reproduce.py fetch \
-  --repo MRiabov/cadqa-repro \
+  --repo MRiabov/LongCAD-QA \
   --revision <commit-or-tag> \
   --with-traces
 ```
@@ -171,15 +173,14 @@ inputs/cadevolve_sources.parquet
 inputs/selection-policy.yaml
 inputs/coverage-fixtures.json
 runs/run0001/                      the run directory
-prompt-only.parquet                25 rows
+prompt-only.parquet                49 rows
 eval/                              attempts, responses, grades, report.json
 ```
 
-The quickstart's release has 25 rows and 5 failure rows. All 25 rows are in the
-`train` split: the two program families in the exported rows both landed there,
-and the split rule keeps a family in one split. The scripted provider submits a
-fixed answer, so the report is `underpowered` with a 0.0 pass rate; that is
-expected.
+The quickstart's release has 49 rows and 5 failure rows. All 49 rows are in the
+`train` split: the program families in the exported rows landed there, and the
+split rule keeps a family in one split. The scripted provider submits a fixed
+answer, so the report is `underpowered` with a 0.0 pass rate; that is expected.
 The point of the quickstart is that the runner, the ledger, the responses file,
 the grader, and the report writer all complete.
 
@@ -190,7 +191,7 @@ production release checks. That is deliberate: three programs cannot meet a
 10,000-task release, and the quickstart proves the mechanics, not the release
 contract.
 
-If the command prints a JSON summary with `"row_count": 25` and
+If the command prints a JSON summary with `"row_count": 49` and
 `"eval_report"`, the quickstart passed. Keep the printed paths; they are the
 artifacts to inspect. The summary's `review_command` opens the quickstart run in
 the dataset browser:
@@ -303,12 +304,15 @@ remaining 5m40s.
 The recorded full-pool dev sample at `runs/dev-condition-count/run0003` exported
 352 rows from 362 definitions. Its selection parts name 156 programs: the 100
 initial programs plus 56 supplemental programs that `03c` added to fill
-deficits. The pinned slice
-holds only the initial 100, so `03a` spreads the 500-task target over 100
-programs and `03c` has no supplemental programs to request. The pinned sample is
-therefore a self-contained 100-program sample, not a copy of `run0003`. It
-reproduces the selected programs and every pipeline stage; its plan and task
-counts are its own.
+deficits. The pinned slice holds only its pinned programs, so `03a` spreads the
+500-task target over those programs and `03c` can only ask for programs the
+slice contains. Pass `--pool data/cadevolve_sources.parquet` to let `03c`
+expand from the full cache. The pinned default is a fast path, not a
+self-contained release: if the selection policy or the coverage fixtures have
+moved, `01b` stops because a required program is not in the pinned file, and
+the pin must be refreshed with `prepare-pool`. The pinned sample reproduces the
+selected programs and every pipeline stage; its plan and task counts are its
+own.
 
 To reproduce the recorded full-pool run, pass the full cache and let `03c`
 expand the pool:

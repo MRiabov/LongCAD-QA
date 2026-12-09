@@ -29,6 +29,11 @@ type ExternalDatasetRef struct {
 	URI           string `json:"uri"`
 	Revision      string `json:"revision"`
 	SchemaVersion string `json:"schema_version"`
+	// FileSHA256 names the bytes the run actually read. The declared revision
+	// identifies the upstream cache, but a derived slice can carry the same
+	// revision and a different row set, so the file hash is the unit identity
+	// for 01a and 01c.
+	FileSHA256 Sha256 `json:"file_sha256,omitempty"`
 }
 
 // SelectionRef carries the effective selection policy and its canonical hash.

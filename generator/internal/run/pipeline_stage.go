@@ -270,8 +270,14 @@ func (e *environment) pipelineStageInputs(pipelineStage iocontracts.PipelineStag
 		case iocontracts.Stem01aReadCADEvolveMetadata:
 			inputs["external_dataset_revision"] = e.manifest.ExternalDataset.Revision
 			inputs["external_dataset_schema"] = e.manifest.ExternalDataset.SchemaVersion
+			if file := string(e.manifest.ExternalDataset.FileSHA256); file != "" {
+				inputs["external_dataset_file_sha256"] = file
+			}
 		case iocontracts.Stem01cFetchProgramPool:
 			inputs["external_dataset_revision"] = e.manifest.ExternalDataset.Revision
+			if file := string(e.manifest.ExternalDataset.FileSHA256); file != "" {
+				inputs["external_dataset_file_sha256"] = file
+			}
 		case iocontracts.Stem01bSelectProgramPool:
 			inputs["selection_policy_sha256"] = string(e.manifest.Selection.PolicySHA256)
 		case iocontracts.Stem01dNormalizePrograms, iocontracts.Stem02aExtractCadQueryAST:

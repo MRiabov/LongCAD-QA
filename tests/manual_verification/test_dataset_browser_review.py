@@ -29,7 +29,7 @@ from browser_fixtures import (
     write_release,
     write_residual_ledger,
 )
-from dataset_browser import LedgerStore, TaskIndex
+from dataset_browser import LedgerStore, TaskIndex, build_review_store
 from task_bindings import GraphIndex, graph_entity_paths, load_task_definitions
 from task_geometry import edge_center, edge_fingerprint, face_center, face_fingerprint
 from task_ledgers import (
@@ -70,6 +70,29 @@ def test_copied_release_review_is_read_only() -> None:
 
     assert store.enabled is False
     assert "read-only" in (store.reason or "")
+
+
+def test_owner_review_store_reads_the_reviewer_name(tmp_path: Path) -> None:
+    # `--reviewer` is a mode flag and `--reviewer-name` is the person recorded
+    # in the ledger; constructing the store with the boolean made every owner
+    # review fail on `bool.strip`.
+    from dataset_browser_cli import build_parser
+
+    args = build_parser().parse_args(
+        [
+            "--release",
+            str(tmp_path / "release.parquet"),
+            "--review-ledger",
+            str(tmp_path / "review-ledger.parquet"),
+            "--reviewer-name",
+            "alice",
+        ]
+    )
+    store = build_review_store(args, None, None)
+
+    assert args.reviewer is False
+    assert store.reviewer == "alice"
+    assert store.reason is not None
 
 
 def test_reviewer_mode_hides_the_owner_panels(tmp_path: Path) -> None:

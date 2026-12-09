@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
+	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
 
 // TestPipelineStage01aRestoresTheMetadataPartFromTheSharedCache pins the
@@ -20,6 +21,17 @@ func TestPipelineStage01aRestoresTheMetadataPartFromTheSharedCache(t *testing.T)
 	manifest, err := buildManifest(setup.options)
 	if err != nil {
 		t.Fatalf("build manifest: %v", err)
+	}
+	wantFileSHA256, err := shared.SHA256File(setup.options.ExternalDataset)
+	if err != nil {
+		t.Fatalf("hash external dataset: %v", err)
+	}
+	if manifest.ExternalDataset.FileSHA256 != wantFileSHA256 {
+		t.Fatalf(
+			"external dataset file hash = %q, want %q",
+			manifest.ExternalDataset.FileSHA256,
+			wantFileSHA256,
+		)
 	}
 	pipelineStage := iocontracts.Stem01aReadCADEvolveMetadata
 

@@ -624,6 +624,7 @@ func TestStageIdentityNamesOnlyTheInputsItsRowsRead(t *testing.T) {
 					URI:           "file:///dataset.parquet",
 					Revision:      "sha256:revision-1",
 					SchemaVersion: "cadevolve-parquet-v1",
+					FileSHA256:    iocontracts.Sha256("c" + strings.Repeat("0", 63)),
 				},
 				Selection: iocontracts.SelectionRef{
 					PolicySHA256: iocontracts.Sha256("a" + strings.Repeat("0", 63)),
@@ -696,6 +697,16 @@ func TestStageIdentityNamesOnlyTheInputsItsRowsRead(t *testing.T) {
 			"external dataset schema",
 			func(e *environment) { e.manifest.ExternalDataset.SchemaVersion = "cadevolve-parquet-v2" },
 			[]iocontracts.PipelineStageStem{iocontracts.Stem01aReadCADEvolveMetadata},
+		},
+		{
+			"external dataset file",
+			func(e *environment) {
+				e.manifest.ExternalDataset.FileSHA256 = iocontracts.Sha256("d" + strings.Repeat("0", 63))
+			},
+			[]iocontracts.PipelineStageStem{
+				iocontracts.Stem01aReadCADEvolveMetadata,
+				iocontracts.Stem01cFetchProgramPool,
+			},
 		},
 		{
 			"selection policy hash",

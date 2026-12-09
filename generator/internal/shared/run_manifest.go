@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -51,13 +52,19 @@ func SHA256Bytes(data []byte) iocontracts.Sha256 {
 	return iocontracts.Sha256(hex.EncodeToString(sum[:]))
 }
 
-// SHA256File returns the SHA-256 of a file's bytes.
+// SHA256File returns the SHA-256 of a file's bytes, read in a stream so a
+// half-gigabyte cache does not have to fit in memory.
 func SHA256File(path string) (iocontracts.Sha256, error) {
-	data, err := os.ReadFile(path)
+	file, err := os.Open(path)
 	if err != nil {
 		return "", fmt.Errorf("read %s: %w", path, err)
 	}
-	return SHA256Bytes(data), nil
+	defer func() { _ = file.Close() }()
+	hasher := sha256.New()
+	if _, err := io.Copy(hasher, file); err != nil {
+		return "", fmt.Errorf("read %s: %w", path, err)
+	}
+	return iocontracts.Sha256(hex.EncodeToString(hasher.Sum(nil))), nil
 }
 
 // SHA256Canonical returns the SHA-256 of the canonical JSON of a value.

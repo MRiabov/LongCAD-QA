@@ -897,7 +897,7 @@ def build_review_store(
 
     hashes = definition_hashes(definitions) if definitions is not None else {}
     ledger = args.review_ledger or run_ledger_path(run_dir, "review-ledger.parquet")
-    return ReviewStore(ledger, hashes, args.reviewer)
+    return ReviewStore(ledger, hashes, args.reviewer_name)
 
 
 def build_support(

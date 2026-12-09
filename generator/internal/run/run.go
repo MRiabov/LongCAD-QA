@@ -257,6 +257,19 @@ func buildManifest(options RunOptions) (iocontracts.RunManifest, error) {
 	if err != nil {
 		return iocontracts.RunManifest{}, err
 	}
+	var externalDatasetFileSHA256 iocontracts.Sha256
+	if options.ExternalDataset != "" {
+		// A dry run or a manifest-only unit test may name a cache the reader
+		// never opens; 01a reports the missing file. Hash the bytes only when
+		// the file is present, so the identity still distinguishes a slice from
+		// the full cache in every real run.
+		if _, statErr := os.Stat(options.ExternalDataset); statErr == nil {
+			externalDatasetFileSHA256, err = shared.SHA256File(options.ExternalDataset)
+			if err != nil {
+				return iocontracts.RunManifest{}, &UsageError{Message: err.Error()}
+			}
+		}
+	}
 	environment := executionEnvironment()
 	manifest := iocontracts.RunManifest{
 		SchemaVersion:             iocontracts.RunManifestSchemaVersion,
@@ -269,6 +282,7 @@ func buildManifest(options RunOptions) (iocontracts.RunManifest, error) {
 			URI:           options.ExternalDataset,
 			Revision:      options.ExternalDatasetRevision,
 			SchemaVersion: "cadevolve-parquet-v1",
+			FileSHA256:    externalDatasetFileSHA256,
 		},
 		Selection:              iocontracts.SelectionRef{Policy: selection, PolicySHA256: selectionHash},
 		PlanSeed:               *options.PlanSeed,

@@ -93,7 +93,7 @@ run directory and recomputes only the `02b` units whose environment changed.
 | `run_mode` | enum `release`, `dev_sample` | The run mode. A dev sample carries its own thresholds and is never exported as a release. |
 | `dev_sample` | struct, nullable | `task_target` (500), `program_count` (100, or the whole pool below 100; at least 50), `candidate_oversampling` (1), and `cad_model_max_share` (0.05). Null for a release. |
 | `max_task_reasoning_step_count` | integer | The highest task reasoning step count in the plan's positive share set (the `task_reasoning_step_share` keys at or below the policy's `max_task_reasoning_step_count`). It follows the policy, not a scope constant; `03b` uses it as the upper bound beside the program census. |
-| `external_dataset` | struct | `uri`, `revision`, `schema_version` of the CADEvolve Parquet cache. |
+| `external_dataset` | struct | `uri`, `revision`, `schema_version`, and `file_sha256` of the CADEvolve Parquet cache. `revision` identifies the upstream cache a derived slice came from; `file_sha256` names the bytes the run actually read, so a slice and the full cache cannot share a `01a` or `01c` cache entry. |
 | `selection` | struct | `SelectionPolicy` values, including `seed`, and `policy_sha256`. |
 | `plan_seed` | integer | Deterministic seed for `03a` allocate task quotas. |
 | `release_seed` | integer | `RenderConfig.release_seed` for `04` render prompt and choices. |
@@ -574,9 +574,9 @@ content identity, never the shard file hash.
 
 | Pipeline stage | Identity inputs |
 |---|---|
-| `01a` | External dataset revision, cache schema version, `metadata_reader` version. |
+| `01a` | External dataset revision, external dataset file hash, cache schema version, `metadata_reader` version. |
 | `01b` | `01a` part hash, canonical `SelectionPolicy` hash (including `seed`), `selection` version. |
-| `01c` | `01b` selection part hash, external dataset revision, `fetcher` version. |
+| `01c` | `01b` selection part hash, external dataset revision, external dataset file hash, `fetcher` version. |
 | `01d` | `raw_program_sha256` of the fetched text, `normalization` version. |
 | `01e` | `01a` part hash, `01c` pool part hash, `01d` shard hashes, `external_dataset_manifest_schema` version. |
 | `02a` | `program_sha256`, `ast_extractor` version, `ast_schema` version, `canonicalization` version. |
