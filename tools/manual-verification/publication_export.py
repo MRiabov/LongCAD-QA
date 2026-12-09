@@ -108,6 +108,10 @@ CONFIG_NAMES: dict[str, str] = {
 
 SPLIT_NAME = "rows"
 
+# The subset the Hub opens first. The viewer orders configs default-first and
+# then alphabetically, so without the flag a reader lands on `absence`.
+DEFAULT_CONFIG = "tasks"
+
 # The one table whose absence makes a directory not a release.
 REQUIRED_TABLE = "release"
 
@@ -264,8 +268,10 @@ def frontmatter(export_tables: tuple[PublicationTable, ...], category: SizeCateg
         "configs:",
     ]
     for table in export_tables:
+        lines.append(f"- config_name: {table.config_name}")
+        if table.config_name == DEFAULT_CONFIG:
+            lines.append("  default: true")
         lines += [
-            f"- config_name: {table.config_name}",
             "  data_files:",
             f"  - split: {SPLIT_NAME}",
             f"    path: {table.name}.parquet",

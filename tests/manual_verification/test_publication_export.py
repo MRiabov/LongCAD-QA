@@ -210,6 +210,13 @@ def test_readme_declares_one_config_per_table() -> None:
     ]
     for config in card["configs"]:
         assert config["data_files"][0]["split"] == SPLIT_NAME
+    assert [config.get("default", False) for config in card["configs"]] == [
+        True,
+        False,
+        False,
+        False,
+        False,
+    ]
     assert "stale frontmatter" not in document
     assert "# Merged P1 dataset" in document
     assert "Publication export" in document

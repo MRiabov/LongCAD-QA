@@ -24,9 +24,10 @@ import (
 )
 
 const (
-	publicationDirName = "publication"
-	publicationSplit   = "rows"
-	releaseTableName   = "release"
+	publicationDirName     = "publication"
+	publicationSplit       = "rows"
+	publicationDefaultName = "tasks"
+	releaseTableName       = "release"
 )
 
 // publicationTable is one table in the bundle and its declared column order.
@@ -526,8 +527,11 @@ func publicationFrontmatter(tables []publicationTable, bucket publicationBucket)
 		"configs:",
 	}
 	for _, table := range tables {
+		lines = append(lines, "- config_name: "+table.configName)
+		if table.configName == publicationDefaultName {
+			lines = append(lines, "  default: true")
+		}
 		lines = append(lines,
-			"- config_name: "+table.configName,
 			"  data_files:",
 			"  - split: "+publicationSplit,
 			"    path: "+table.name+".parquet",

@@ -161,6 +161,22 @@ Hugging Face splits and naming one `train` would be false: the real
 `train`/`validation`/`test` assignment is the `split` column of the `tasks`
 config.
 
+The Hub orders the subset dropdown default-first and then alphabetically, so a
+reader who opens the dataset would land on `absence` and have to discover that
+the questions are under `tasks`. The `tasks` entry therefore carries
+`default: true`:
+
+```yaml
+- config_name: tasks
+  default: true
+  data_files:
+  - split: rows
+    path: release.parquet
+```
+
+Every other entry stays a plain config; the flag selects the subset the viewer
+and `load_dataset` open first, and it changes no data.
+
 `dataset-card.md` stays as `05` writes it. It is the release's own document, and
 the frontmatter belongs to the published copy, not to it.
 

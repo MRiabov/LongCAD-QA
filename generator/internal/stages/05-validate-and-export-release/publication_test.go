@@ -302,7 +302,7 @@ func TestPublicationReadmeDeclaresOneConfigPerTable(t *testing.T) {
 	for _, expected := range []string{
 		"---\npretty_name: LongCAD-QA\n",
 		"size_categories:\n- n<1K\n",
-		"- config_name: tasks\n  data_files:\n  - split: rows\n    path: release.parquet\n",
+		"- config_name: tasks\n  default: true\n  data_files:\n  - split: rows\n    path: release.parquet\n",
 		"- config_name: failures\n  data_files:\n  - split: rows\n    path: failures.parquet\n",
 		"# Synthetic release\n\nThe card body.",
 		"## Publication export",
