@@ -53,13 +53,17 @@ gate. No external benchmark set is supplied: it is a P1 input.
   other columns including `disposition` equal, and is sorted by pipeline stage,
   program, task, and reason;
 - the counts reconcile at every chain step: the count entering equals the count
-  leaving plus the failures recorded there, and the step reports those failures
+  leaving plus the summed `occurrence_count` of the failures recorded there, and
+  the step reports those failures
   by disposition; the task chain passes through `03d`, so `04` reconciles
   against the selected count rather than the constructed count, and an
   unselected candidate is neither a failure nor a release row; the program
   chain enters at the `01b` selected active set, so a policy with a reserve
   range and a fetched count above the selected count
-  reconciles (`TestReserveRowsDoNotBreakFailureReconciliation`), while a program
+  reconciles (`TestReserveRowsDoNotBreakFailureReconciliation`), two entering
+  units that collapse into one are one rejection row carrying
+  `occurrence_count` 2 and reconcile
+  (`TestRejectionCountedByOccurrenceNotRow`), while a program
   that leaves a step with neither a row nor a failure blocks
   (`TestLostProgramWithoutFailureRowFails`);
 - `manifest.json` carries `release_id` as `cadqarel:<sha256>` over the release

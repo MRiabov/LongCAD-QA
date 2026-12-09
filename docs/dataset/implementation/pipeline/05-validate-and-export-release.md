@@ -287,8 +287,12 @@ row that fails a declared release rule. An `internal` failure is
 `extractor_gap`.
 
 `05` also reconciles the counts. For each chain step, the count entering the
-step must equal the count leaving it plus the failures recorded at that step,
-counted by `disposition`. A mismatch blocks the export and names the step and
+step must equal the count leaving it plus the occurrences the failure rows
+record at that step, counted by `disposition`. A rejection that repeats is one
+row whose `occurrence_count` carries the repetition, so the sum of
+`occurrence_count` is the count, not the number of rows: a chain step that
+collapses two entering units into one is short by one per collision otherwise.
+A mismatch blocks the export and names the step and
 the counts, because a failure row cannot report its own absence.
 
 The program chain enters at `01b` select program pool, the active set the policy

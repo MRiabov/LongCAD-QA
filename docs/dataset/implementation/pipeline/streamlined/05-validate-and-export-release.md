@@ -147,8 +147,10 @@ TRANSFORM:
   require every other column including `disposition` to agree, sort by
   `pipeline_stage`, `program_id`, `task_id` (nulls first), `reason_code`
 - a disagreement on a non-key column blocks the export
-- reconcile each chain: entering count = leaving count + failures at that step,
-  counted by `disposition`; programs = selected, fetched, normalized, AST
+- reconcile each chain: entering count = leaving count + the summed
+  `occurrence_count` of the failures at that step, counted by `disposition` (a
+  repeated rejection is one row carrying the repetition, so the count is the
+  sum, not the number of rows); programs = selected, fetched, normalized, AST
   accepted, runtime accepted, graphed; tasks = attempted, constructed, selected,
   rendered, exported; an unselected candidate is not a failure and not a release
   row, so `03d` counts the selected set before `04` renders it

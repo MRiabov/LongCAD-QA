@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/google/uuid"
+
 	"github.com/MRiabov/LongCAD-QA/generator/internal/iocontracts"
 	"github.com/MRiabov/LongCAD-QA/generator/internal/shared"
 )
@@ -45,6 +47,45 @@ func TestReserveRowsDoNotBreakFailureReconciliation(t *testing.T) {
 
 	if err := reconcile(Input{RunDir: runDir}, iocontracts.ReleaseTable{}, nil); err != nil {
 		t.Fatalf("reconcile: %v", err)
+	}
+}
+
+// TestRejectionCountedByOccurrenceNotRow pins the collision case: two entering
+// units that normalize to one program share a 02b unit and one rejection row,
+// whose occurrence_count is 2. The chain must reconcile, so the recorded
+// failures are summed by occurrence, not counted by row (failure-record.md
+// states repetition lives in occurrence_count).
+func TestRejectionCountedByOccurrenceNotRow(t *testing.T) {
+	runDir := t.TempDir()
+	writeMarkers(t, runDir, map[iocontracts.PipelineStageStem]int64{
+		iocontracts.Stem01bSelectProgramPool:        100,
+		iocontracts.Stem01cFetchProgramPool:         100,
+		iocontracts.Stem01dNormalizePrograms:        100,
+		iocontracts.Stem02aExtractCadQueryAST:       100,
+		iocontracts.Stem02bExecuteCadQuery:          98,
+		iocontracts.Stem02cBuildCADGraph:            98,
+		iocontracts.Stem03bConstructTaskDefinitions: 0,
+		iocontracts.Stem04RenderPromptAndChoices:    0,
+	})
+	sha := "0b0c99b33794e091e601a393bbab5c108956635f5d51f4ee48ddff239abdd314"
+	failures := []shared.FailureRecord{{
+		FailureID:       uuid.New(),
+		PipelineStage:   shared.PipelineStage02bExecuteCadquery,
+		ProgramID:       "cadqaprog:" + sha,
+		InputSHA256:     &sha,
+		ReasonCode:      "fingerprint_collision",
+		Disposition:     shared.FailureDispositionExtractorGap,
+		Detail:          "two faces share a fingerprint",
+		OccurrenceCount: 2,
+	}}
+
+	if err := reconcile(Input{RunDir: runDir}, iocontracts.ReleaseTable{}, failures); err != nil {
+		t.Fatalf("reconcile: %v", err)
+	}
+	failures[0].OccurrenceCount = 1
+	err := reconcile(Input{RunDir: runDir}, iocontracts.ReleaseTable{}, failures)
+	if err == nil || !strings.Contains(err.Error(), "failure reconciliation at 02b-execute-cadquery") {
+		t.Fatalf("reconcile error = %v, want a reconciliation failure at 02b", err)
 	}
 }
 

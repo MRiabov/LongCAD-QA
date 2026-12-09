@@ -502,11 +502,15 @@ func reconcile(input Input, table iocontracts.ReleaseTable, failures []shared.Fa
 	return nil
 }
 
+// countFailuresAt sums the occurrences, not the rows: the failure table groups
+// by failure_id, so two entering units that produce one rejection share a row
+// and carry it in occurrence_count (failure-record.md). Counting rows would
+// report a chain step that is short by the number of such collisions.
 func countFailuresAt(failures []shared.FailureRecord, pipelineStage iocontracts.PipelineStageStem) int {
 	count := 0
 	for _, failure := range failures {
 		if string(failure.PipelineStage) == pipelineStageFailureName(pipelineStage) {
-			count++
+			count += int(failure.OccurrenceCount)
 		}
 	}
 	return count
