@@ -147,18 +147,18 @@ reconstruction benchmarks (Kabisov et al., 2026; Zhai et al., 2026) – BenchCAD
 unsaturated; perhaps due to editing being more complex to scale
 data-wise.
 
-While reconstruction datasets such as CADEvolve and
-Zero-To-CAD were created to train reconstruction capabilties, they do not allow
-to train models in exact mathematical and comprehension depth leading to success
-or failure on CAD worklows – e.g. If a model misplaces a box only 80% from
-reference, when scored with the common chamfer distance or boolean overlap
-methods it is given 80% of reward; even though the CAD model could or could not
-serve the use-case. This also leads to reconstruction rewards to be noisy – a
-partial solution is credited proportionally.
+While reconstruction datasets such as CADEvolve and Zero-To-CAD were created to
+train reconstruction capabilities, they do not allow to train models in exact
+mathematical and comprehension depth leading to success or failure on CAD
+workflows – e.g. if a model misplaces a box by 20% relative to the reference,
+the common chamfer-distance and boolean-overlap metrics still award 80% of the
+reward, even though the resulting CAD model may or may not serve the use-case.
+This also makes reconstruction rewards noisy – a partial solution is credited
+proportionally.
 
-As such, in constrast of reconstruction datasets that serve
-noisy reward during training, our dataset allows training of comprehension with
-concrete, verifiable reward.
+As such, in contrast to reconstruction datasets, which provide a noisy reward
+during training, our dataset allows training comprehension with a concrete,
+verifiable reward.
 
 ## Geometry comprehension benchmarks
 
@@ -173,11 +173,11 @@ on text descriptions of problems.
 ## CAD comprehension benchmarks
 
 BenchCAD 1.0 (Zhang et al., 2026) has evaluated CAD generation across 4
-benchmarks - Vision2Code, Code Edit, Vision QA, Code QA; so Code QA was already
+benchmarks – Vision2Code, Code Edit, Vision QA, Code QA; so Code QA was already
 studied, however the dataset focuses on benchmarking simple question answering
 such as compliance to a standard (e.g. whether a thread size is compliant),
 whereas our dataset focuses on verification of longer horizon and mathematical
-geometrical reasoning, requiring answering 1-10 chained and complex questions,
+geometrical reasoning, requiring answering 1–10 chained and complex questions,
 narrowing down from a median of \[...\] entities to a single entity, at scale
 and varying depth.
 
@@ -188,14 +188,14 @@ QueryCAD (Kienle et al., 2024) is an earlier similar work evaluating
 capabilities of LLMs on answering factual questions based on CAD models, but
 without CadQuery and without geometrical depth. A model was asked to answer, for
 example “*What different diameters do the holes have*?” while we ask “*How many
-holes does a face whose centroid lies between X \[0.379-3\] and Y \[9.31-10\];
-the face also adjacent to a unique face which faces +x and whose \[...\]”
-(*scaling deeply on up to 9 such clues that the model must solve through
-correctly). Our evaluations show that the latter is significantly more complex
-to complete. So, our work is similar, but on much more complex level.
-Furthermore, QueryCAD only presents a dataset with 110 questions, whereas our
-dataset construction procedure can synthesize an arbitrary number of questions;
-we release a dataset with 10000 questions.
+holes does a face whose centroid lies between X [0.379–3] and Y [9.31–10]; the
+face is also adjacent to a unique face which faces +x and whose [...]?”, scaling
+deeply on up to 9 such clues that the model must solve through correctly. Our
+evaluations show that the latter is significantly more complex to complete. Our
+work is therefore similar, but we produce more complex, requiring longer reasoning tasks. Furthermore,
+QueryCAD only presents a dataset with 110 questions, whereas our dataset
+construction procedure can synthesize an arbitrary number of questions; we
+release a dataset with 10000 questions.
 
 MechReason (Wang, T. et al., 2026) is a benchmark evaluating multi-view and
 multi-hop reasoning of LLMs on mechanical engineering publications and papers;
@@ -204,7 +204,7 @@ programs, nor is it verifiable via a kernel.
 
 The gap we identify is multi-step, complex reasoning, asking
 a question such as what is the length of a particular edge, in a model with
-50-300 edges, where the edge is described loosely, in a way demanding
+50–300 edges, where the edge is described loosely, in a way demanding
 interpreting how the CAD model is built.
 
 ## QA datasets and verifiable reasoning
@@ -212,10 +212,10 @@ interpreting how the CAD model is built.
 Verifiable reasoning and evaluation by tool calling have become the de facto
 standard for factual question-answering training, with the advantage of:
 
-- Allowing stable training - no noisy LLM-as-a-judge is necessary, with
+- Allowing stable training – no noisy LLM-as-a-judge is necessary, with
   verifiable reasoning being ubiquitous in physics, 3D and geometry datasets,
 
-- Allowing conciseness training - numerous studies, such as SuCo (Wang, J. et
+- Allowing conciseness training – numerous studies, such as SuCo (Wang, J. et
   al., 2026), focus on removing redundant reasoning and thus cost and latency by
   following the minimum required reasoning to achieve the objective.
 
@@ -241,11 +241,11 @@ address:
 
 # Research Methodology
 
-As any knowledge domain, CAD operations are diverse – as shown by CADEvolve
-(Elistratov et al., 2026), in early 2026 due to lack of diversity in large
-datasets used during training, models were not proficient in using anything but
-a few operations, even when more appropriate operations are available. As such,
-the dataset needs to take care to supply diverse evaluation material, and the
+As in any knowledge domain, CAD operations are diverse – as shown by CADEvolve
+(Elistratov et al., 2026), which reports that in early 2026, because the large
+datasets used for training lacked diversity, models were only proficient in a
+few operations, even when more appropriate ones were available. As such, the
+dataset needs to take care to supply diverse evaluation material, and the
 evaluation can not focus on an aggregate pass rates, rather focusing on
 particular edge cases models can or can not execute successfully.
 
@@ -254,35 +254,35 @@ particular edge cases models can or can not execute successfully.
 We construct the dataset across multiple axes:
 
 - Clues and question types – which geometry in particular do models fail on?
-  E.g. A model can be succesful on modelling with boxes, but unable to compute
-  filets appropriately. Can models reliably estimate volume changes? A wide
+  E.g. a model can be successful on modelling with boxes, but unable to compute
+  fillets appropriately. Can models reliably estimate volume changes? A wide
   variety of questions evaluating different capabilities are available.
 
-- Depth - when task geometrical complexity is composed, what is the reasoning
+- Depth – when task geometrical complexity is composed, what is the reasoning
   depth a model can solve reliably?
 
-- Harnesses - given different tools available to the agent (no tools, NumPy,
+- Harnesses – given different tools available to the agent (no tools, NumPy,
   CadQuery), how does being able to verify, and with which tools, increase
   success rate and decrease costs?
 
-- Models - we will evaluate two large language models to ensure fairness of
+- Models – we evaluate three large language models to ensure fairness of the
   evaluation.
 
-Our hypothesis is: H1. There are limits beyond which models would show reasoning
-gaps; different per harness.
+Our hypothesis is H1: there are limits beyond which models show reasoning gaps,
+and these limits differ per harness.
 
 As other datasets already cover simple question-answering pairs (such as looking
-up the radius of a hole), we deliberately abstain from questions not requiring
-deep geometrical reasoning, with at least 95% of our dataset containing
-geometry-focused questions (to increase the contribution of the dataset).
+up the radius of a hole), we deliberately abstain from questions that do not
+require deep geometrical reasoning, and at least 95% of our dataset contains
+geometry-focused questions, to increase the contribution of the dataset to geometric depth.
 
-## Format of tasks 
+## Format of tasks
 
 The dataset focuses on closed question-answering, with everything necessary for
 an expert to answer a question correctly, with an example in Figure 1. We find
-that a human expert is able to resolve the task in about 5-25 minutes depending
-on complexity of the question. Notably, in Figure 1, the visual of the program
-is shown, while the LLM only has access to the code.
+that a human expert is able to resolve the task in about 5–25 minutes, depending
+on the complexity of the question. Notably, in Figure 1, the visual of the
+program is shown, while the LLM only has access to the code.
 
 <!-- EMBEDDED IMAGE: media/image2.png (anchored figure, rendered above the Figure 1 caption) -->
 
@@ -293,14 +293,12 @@ both clues: it is an edge of the top face (blue, clue 1) and an edge of the
 cylindrical face (green, clue 2). The answer of 12.57 mm is computed by
 executing a program.**
 
-We choose the following arrangement of prompts as shown in
-Appendix 1 (examples):
+We arrange the prompt as follows (an example is given in Figure 1):
 
-1.  The first paragraph is a “conventions block” – a
-    paragraph stating all non-obvious rules and assumptions, simplifications
-    that the dataset makes for this task. For example, as tasks mention “front,
-    right, up”, we say that a task is “Directions \[...\]: +x is right, +y is
-    back, +z is up.“,
+1. The first paragraph is a “conventions block” – a paragraph stating all
+    non-obvious rules and assumptions, simplifications that the dataset makes
+    for this task. For example, as tasks mention “front, right, up”, we state in
+    the task that “+x is right, +y is back and +z is up.”
 
 2.  The Python, CadQuery program text,
 
