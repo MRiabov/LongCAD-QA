@@ -836,12 +836,12 @@ programs better, particularly for long-step tasks.
 
 # Evaluation 
 
-We evaluate 3 LLMs on a total of 2,163 trials, as described in Section 3.3. We
-find that LLM success differs by harness, and not necessarily in the obvious
-direction: in the no-tools harness, models are 76.6% successful at $0.53 per 100
-trials; with the CadQuery harness the success rate improves to 89.5%, at $0.42
-per 100 trials; and with NumPy the cost rises to $1.08 per 100 trials while the
-success rate stays equivalent to no tools, at 76.7%.
+We evaluate 3 LLMs on a total of 2,163 trials, 721 per model, as described in
+Section 3.3. Success and cost differ by harness, and not necessarily in the
+obvious direction: averaged over the three models, the no-tools harness is 76.6%
+successful at $0.53 per 100 predictions, the CadQuery harness improves to 89.5%
+at $0.43, and NumPy costs $1.10 for the same 76.7% as no tools – $1.42 on
+MiMo-V2.6-Flash against $0.58 on Hy4-Flash, for no gain in accuracy.
 
 We analyse the reasoning patterns of LLMs manually. To save time and budget, we
 describe detailed metrics only for DeepSeek-v4.1-Flash-1017, the strongest of
