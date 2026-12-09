@@ -46,7 +46,7 @@ capability in extraction.
 | Volume | `volume` | solid state, region, feature (its material-change region, P1) |
 | Area | `area` | face; a CadQuery profile's area is a program-construction shortcut and has no accepted task reading (`DS-REQ-49`). Region area is stored but has no accepted task reading (`DS-REQ-51`). |
 | Length | `length` | edge |
-| Distance | `distance`, or the derived distance predicate | the bound target and the nearest member of a clue's reference set |
+| Distance | — | Withdrawn as a task reading (`DS-REQ-57`); the graph keeps `distance` and the derived predicate. |
 | Angle | the derived `angle` predicate | two faces, two straight edges, a face and a directed axis |
 | Count | `face_count`, `edge_count`, `vertex_count` | solid state, face |
 | Membership | `is_inside` with a point or point probe | solid state |
@@ -77,7 +77,7 @@ removed material magnitude through a feature or region volume.
 | region | `centroid` | Position: the center of mass; target or reference condition |
 | point probe | `probe_point` | Membership: the point literal |
 | point probe | `distance_to_face_surface` | none: the clear-case margin evidence |
-| pair | `distance` | Distance |
+| pair | `distance` | none: withdrawn as a task reading (`DS-REQ-57`) |
 
 The operation `volume_change`, `topology_change`, and a future `area_change` are
 P2 (`DS-REQ-54`; `DS-REQ-51` names the area change as a candidate).
@@ -93,9 +93,10 @@ as clue and answer vocabulary but not as completeness rows or coverage cells
 axis (`DS-REQ-39`). Its P0 forms are two faces, two straight edges, and a face
 and a directed axis; the curved-edge form is P1.
 
-`distance` is stored only for the measured residue: a pair with a face or a
+The graph keeps `distance` for the measured residue: a pair with a face or a
 curved edge. A vertex–vertex, vertex–straight-edge, or
-straight-edge–straight-edge distance is a derived predicate (`DS-REQ-41`).
+straight-edge–straight-edge distance is a derived predicate (`DS-REQ-41`). No
+released task reads the measurement or the predicate (`DS-REQ-57`).
 
 P1 rows are not listed: `selected_count`, `workplane_frame`,
 `bounding_box_change`, and `perimeter`.
@@ -110,7 +111,8 @@ closed curve at its arbitrary closure point (`DS-REQ-56`). `distance` on a pair
 is the shortest distance between the two entities' geometry, at their closest
 points, not the distance between their
 centroids. It is derived for two vertices or two straight edges and measured by
-the kernel for a pair with a face or a curved edge (`DS-REQ-41`).
+the kernel for a pair with a face or a curved edge (`DS-REQ-41`). The
+measurement stays for extraction; no released task reads it (`DS-REQ-57`).
 
 ## P0 relations
 
@@ -180,12 +182,12 @@ clue-bearing task is not automatically shape-derived
   (`DS-REQ-49`). A gold record for that form is missing.
 - `distance_to_face_surface` is evidence, not an answer: membership reads its
   point, not its distance.
-- `distance` on a pair is the closest-point distance, over the endpoint kinds
-  `graph-content.md` section 4.1 declares; `02b` captures the dense residue (a
-  pair with a face or a curved edge) and `02c` copies it (`EX-25`), while the
-  vertex/straight-edge subset is derived in `03b` (`DS-REQ-41`). A distance
-  answer reads the reference set of a task clue, so a task with no clue that
-  names a reference cannot ask for one (`task-structure.md` section 2.2).
+- The graph keeps `distance` on a pair as the closest-point distance, over the
+  endpoint kinds `graph-content.md` section 4.1 declares; `02b` captures the
+  dense residue (a pair with a face or a curved edge) and `02c` copies it
+  (`EX-25`), while the vertex/straight-edge subset is derived in `03b`
+  (`DS-REQ-41`). The withdrawn distance answer would have read the reference set
+  of a task clue (`DS-REQ-57`).
 - `derived_from`, `part_of`, `adds_material`, `removes_material`, and the
   CadQuery workplane `uses` have no clue. Material change reads the operation's
   volume change and is P2 (`DS-REQ-54`), so the region relations stay graph

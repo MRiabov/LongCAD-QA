@@ -232,17 +232,19 @@ sentence and the identity-choice option line, not only this table.
 | Form | Phrase | Example | Usable when |
 |---|---|---|---|
 | Coordinate literal | `(x, y, z)` | Is the point (0, 0, 0) inside the final solid state? | a membership question; the point is the question parameter, and membership is point-in-solid-state only |
-| Point as a distance endpoint | — | — | `missing`: a point literal is not a graph entity, so no stored pair row carries one. The derived distance predicate can read a point literal as a task parameter, but the reference form that names it is missing. The stored distances are between faces and edges only (`graph-content.md` section 4.1) |
+| Point as a distance endpoint | — | — | Withdrawn with the distance answer meaning (`DS-REQ-57`): a point literal is not a graph entity, so no stored pair row carries one. |
 
 ### The reference side of a pair answer
 
-A `Distance` or `Angle` answer needs no new reference form. It reads the
+An `Angle` answer needs no new reference form. It reads the
 reference set of a task clue, which is one of the forms above. The question
 names that reference. It may cite the clue by category ("an edge from clue 1")
 only when the clue names one set of that category; when the target and the
 reference share a category, it names the reference phrase instead. A named
 reference set is named by its label (`face R1`), not by a category citation. The
-pair's second side is the clue's reference, not a second condition.
+pair's second side is the clue's reference, not a second condition. A `Distance`
+answer would read the same reference, but the meaning is withdrawn
+(`DS-REQ-57`).
 
 ### Not a form
 

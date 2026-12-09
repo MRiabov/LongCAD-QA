@@ -33,9 +33,10 @@ The derivation takes its supported dimension values from the one implemented
 vocabulary and the step set from the balance policy
 ([`TG-33`](pipeline/03-task-generation/decisions.md#tg-33--the-plan-uses-one-implemented-vocabulary-not-a-p0p1-release-boundary)).
 `implementation_scope` is metadata for the batch that landed a value, not a
-filter: a value the constructor implements has a row at every release. A value
-the constructor does not implement has no row, and a step outside the policy's
-step set has no row, so it is neither planned nor accepted. `03a` allocates task
+filter: a value the active vocabulary admits has a row at every release. A value
+the constructor does not implement has no row, a value a requirement decision
+withdraws has no row (`DS-REQ-57`), and a step outside the policy's step set has
+no row, so it is neither planned nor accepted. `03a` allocates task
 quotas from the same derivation, so the plan and these rows cannot disagree.
 
 Steps 6–10 are the P1 tail: the P0 policy stops at 5, and the P1 policy enables

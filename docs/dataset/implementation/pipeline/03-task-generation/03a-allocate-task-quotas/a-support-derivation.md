@@ -78,9 +78,11 @@ defined in [`../../../task-step-support.md`](../../../task-step-support.md).
   allocates quotas, writes the table, and records its schema version and hash in
   `TaskQuotaPlan`; `05` validate and export release reads the written table and
   verifies both. There is one derivation, not a scope file plus a grammar model.
-  The derivation uses the **one implemented vocabulary**; `implementation_scope`
-  is metadata for the batch that landed a value, not a filter (`TG-33`). A value
-  the constructor implements has a row whatever scope label it carries.
+  The derivation uses the **one active vocabulary**; `implementation_scope` is
+  metadata for the batch that landed a value, not a filter (`TG-33`). A value
+  the active vocabulary admits has a row whatever scope label it carries. A
+  value a requirement decision withdraws is absent from the table
+  (`DS-REQ-57`), and its constructor and extraction code stay in place.
 
 ### Derivation concurrency
 
@@ -158,10 +160,10 @@ value and task reasoning step count, with the row schema in
   positive `task_reasoning_step_share` key at or below
   `max_task_reasoning_step_count`
   ([`DS-ADR-28`](../../../decisions.md#ds-adr-28--task-reasoning-step-counts-are-policy-values-not-scope-constants)).
-  The dimension values are the one implemented vocabulary;
+  The dimension values are the one active vocabulary;
   `implementation_scope` records the batch, not the row’s admission (`TG-33`). A
-  declared step with no supported row in the implemented table is an input
-  error, not a silent shortfall.
+  declared step with no supported row in the active table is an input error,
+  not a silent shortfall.
 - `03a` writes the table and records `support_schema_version` and
   `support_table_sha256` in `TaskQuotaPlan`.
 - The table is not copied into the release. It is a run input to the coverage
@@ -237,11 +239,11 @@ The census is a necessary bound, not an existence proof. The plan's supply check
 sums it over eligible programs; a target above that sum is a declared miss, not
 a construction deficit.
 
-That loss is not this derivation's to catch. The implemented vocabulary comes
-from the requirement marks and the constructor, not from the run’s graphs, so an
-implemented value stays in the derivation even when the corpus never produces
-it. `implementation_scope` is metadata for the batch that landed the implemented
-value. The
+That loss is not this derivation's to catch. The active vocabulary comes from
+the requirement marks and the constructor, less a value a requirement decision
+withdraws, not from the run’s graphs, so an admitted value stays in the
+derivation even when the corpus never produces it. `implementation_scope` is
+metadata for the batch that landed the admitted value. The
 release gate is `extraction_capability_coverage`
 ([`release-checks.md`](../../05-validate-and-export-release/release-checks.md#extraction-capability-coverage)),
 which compares the contract's declared capability cells with the cells the

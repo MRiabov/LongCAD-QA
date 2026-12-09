@@ -54,8 +54,9 @@ is not a missing capability.
 The checked-in expected tables are `pipeline/testing/support-table.json` for P0
 and `pipeline/testing/support-table-p1.json` for P1. Each has one row per
 dimension value and task reasoning step count, with `supported` and
-`reason_code`, over the implemented vocabulary with `implementation_scope` per
-row. **Status:** `exists` — the P0 table carries steps 1–5, and the P1 table
+`reason_code`, over the active vocabulary with `implementation_scope` per
+row. A value a requirement decision withdraws has no row (`DS-REQ-57`).
+**Status:** `exists` — the P0 table carries steps 1–5, and the P1 table
 carries steps 1–10 under the P1 scope-only validity gates. A P2 table is added
 with its requirement marks.
 
@@ -79,8 +80,8 @@ unsupported, and the reviewer asks which fixture changed.
 
 The produced table is one Parquet file at
 `<run>/03a-allocate-task-quotas/support/support.parquet`, written by `03a`,
-over the one implemented vocabulary and the policy's declared step set. It
-carries the same row schema as the expected table. The same pass writes the
+over the one active vocabulary and the policy's declared step set. It carries
+the same row schema as the expected table. The same pass writes the
 split-independent joint table at
 `<run>/03a-allocate-task-quotas/support/joint-support.parquet`. `05` reads the
 marginal table and records its schema version and hash; the release directory
@@ -90,9 +91,10 @@ does not contain a copy.
 
 No fixtures, no geometry. For every row of the produced table:
 
-- every implemented value at every step in the policy's declared step set has a
-  row, and no row is above the constructor's vocabulary or outside the step
-  set; `implementation_scope` is metadata, not the admission test (`TG-33`);
+- every value the active vocabulary admits at every step in the policy's
+  declared step set has a row, and no row is above the constructor's vocabulary
+  or outside the step set; `implementation_scope` is metadata, not the admission
+  test (`TG-33`);
 - an unsupported cell carries a reason code from the closed set in
   `task-step-support.md`, a supported cell carries a witness fixture hash, and
   `reason_code` is null exactly when `supported` is true;

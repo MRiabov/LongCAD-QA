@@ -510,7 +510,7 @@
     "supported": true,
     "implementation_scope": "p1",
     "reason_code": null,
-    "witness_program_sha256": "02aa1604e85678dcf49c4161762f5e2b1757537161415fe30e95e6bd2c602e0a"
+    "witness_program_sha256": "14ea9a177bd4f3415c793752fbab3165009f0222cfe3cd42a8382329b9e47b9b"
   },
   {
     "dimension": "target_category",
@@ -1617,7 +1617,7 @@
     "supported": true,
     "implementation_scope": "p1",
     "reason_code": null,
-    "witness_program_sha256": "b1048022ce7fd7a7a3c260112b9f928a2572c9f15636ef834ee637f62e3939c4"
+    "witness_program_sha256": "134cc239d711cd33211d20412ca127f5be95f0e385c74559951a7c444024cc02"
   },
   {
     "dimension": "answer_meaning",
@@ -1798,96 +1798,6 @@
     "implementation_scope": "p1",
     "reason_code": null,
     "witness_program_sha256": "02aa1604e85678dcf49c4161762f5e2b1757537161415fe30e95e6bd2c602e0a"
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 1,
-    "supported": false,
-    "implementation_scope": "p1",
-    "reason_code": "reference_entity_required",
-    "witness_program_sha256": null
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 2,
-    "supported": false,
-    "implementation_scope": "p1",
-    "reason_code": "reference_entity_required",
-    "witness_program_sha256": null
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 3,
-    "supported": false,
-    "implementation_scope": "p1",
-    "reason_code": "no_valid_construction",
-    "witness_program_sha256": null
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 4,
-    "supported": false,
-    "implementation_scope": "p1",
-    "reason_code": "unknown_budget",
-    "witness_program_sha256": null
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 5,
-    "supported": false,
-    "implementation_scope": "p1",
-    "reason_code": "unknown_budget",
-    "witness_program_sha256": null
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 6,
-    "supported": false,
-    "implementation_scope": "p1",
-    "reason_code": "unknown_budget",
-    "witness_program_sha256": null
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 7,
-    "supported": false,
-    "implementation_scope": "p1",
-    "reason_code": "unknown_budget",
-    "witness_program_sha256": null
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 8,
-    "supported": true,
-    "implementation_scope": "p1",
-    "reason_code": null,
-    "witness_program_sha256": "0f59f204a8a079290f4978f0276beedbd28066e9c837d22097ecd14ae7901979"
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 9,
-    "supported": true,
-    "implementation_scope": "p1",
-    "reason_code": null,
-    "witness_program_sha256": "0f59f204a8a079290f4978f0276beedbd28066e9c837d22097ecd14ae7901979"
-  },
-  {
-    "dimension": "answer_meaning",
-    "dimension_value": "distance",
-    "task_reasoning_step_count": 10,
-    "supported": true,
-    "implementation_scope": "p1",
-    "reason_code": null,
-    "witness_program_sha256": "1d8d4414297282bb773ead5b4318a30c020145b80e697caf134d969a480e3f18"
   },
   {
     "dimension": "answer_meaning",
@@ -2490,7 +2400,7 @@
     "supported": true,
     "implementation_scope": "p1",
     "reason_code": null,
-    "witness_program_sha256": "02aa1604e85678dcf49c4161762f5e2b1757537161415fe30e95e6bd2c602e0a"
+    "witness_program_sha256": "14ea9a177bd4f3415c793752fbab3165009f0222cfe3cd42a8382329b9e47b9b"
   },
   {
     "dimension": "answer_meaning",
@@ -3057,6 +2967,6 @@
     "supported": true,
     "implementation_scope": "p1",
     "reason_code": null,
-    "witness_program_sha256": "1d8d4414297282bb773ead5b4318a30c020145b80e697caf134d969a480e3f18"
+    "witness_program_sha256": "134cc239d711cd33211d20412ca127f5be95f0e385c74559951a7c444024cc02"
   }
 ]

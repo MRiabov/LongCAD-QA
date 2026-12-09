@@ -86,8 +86,9 @@ disabled rather than review candidates.
 
 The deep failure review of the 59-task remainder is in
 [`2026-12-08-canary-103-failure-analysis.md`](2026-12-08-canary-103-failure-analysis.md).
-It finds that 16 of the 34 wrong remainder trials are task defects, not model
-failures: two `distance` tasks have a wrong gold, and one `count` task counts a
+It finds that 16 of the 34 wrong remainder trials are task defects, not LLM
+model failures: two `distance` tasks have a wrong gold, and one `count` task
+counts a
 seam edge against the glossary. The paper analysis drops the three `distance`
 tasks; the owner has also decided to disable the meaning permanently, and the
 distance defect is recorded for the release fix.

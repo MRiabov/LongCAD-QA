@@ -20,8 +20,10 @@ const SupportSchemaVersion = "cadqa-task-support-v2"
 // produce byte-identical rows.
 const SupportDerivationVersion = "support-derivation-v4"
 
-// SupportVocabularyVersion identifies the implemented scope's value set.
-const SupportVocabularyVersion = "support-vocabulary-v1"
+// SupportVocabularyVersion identifies the active vocabulary. Version 2 removes
+// the withdrawn distance answer meaning (DS-REQ-57); the derivation key names
+// the version, so a cached table cannot restore the withdrawn rows.
+const SupportVocabularyVersion = "support-vocabulary-v2"
 
 // SupportTableMetadataKeys are the Parquet key/value metadata entries a
 // support table carries. They are read by 05 and by the structural test tier.
@@ -162,7 +164,9 @@ func SupportVocabulary(scope ImplementationScope) ([]SupportValue, error) {
 
 // ImplementedSupportVocabulary is the one vocabulary the constructor can emit,
 // independent of any release label. A value is added here when the constructor
-// implements it, not when a release wants it.
+// implements it, not when a release wants it. A value is removed here when a
+// requirement decision withdraws it; the constructor and extraction code stay
+// in place so the vocabulary value can be re-enabled.
 func ImplementedSupportVocabulary() []SupportValue {
 	values := []SupportValue{}
 	for _, value := range []TargetCategory{
@@ -188,7 +192,9 @@ func ImplementedSupportVocabulary() []SupportValue {
 		AnswerVolume,
 		AnswerArea,
 		AnswerLength,
-		AnswerDistance,
+		// AnswerDistance is withdrawn (DS-REQ-57). The measurement, the
+		// derived predicate, and the constructor path stay in the tree, but no
+		// release plans or ships the meaning.
 		AnswerAngle,
 		AnswerCount,
 		AnswerRank,

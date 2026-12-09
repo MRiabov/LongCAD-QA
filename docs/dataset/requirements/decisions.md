@@ -1552,3 +1552,33 @@ numbers are the citation keys and never change meaning.
   no Position edge candidate, so the cell is a capability miss rather than a
   kernel-dependent task. The filter does not change a Length, Identity, Rank, or
   reference candidate count.
+
+---
+
+## DS-REQ-57 — The distance answer meaning is withdrawn
+
+- **Status:** accepted (2026-12-08).
+- **Context:** The 2026-12-08 canary review found the three `distance` tasks in
+  the released sample unusable: two have the wrong gold because the kernel
+  distance uses `BRepExtrema_ExtFF`, which misses a zero distance between
+  touching curved faces, and the third is trivial. The construction also has no
+  rule that names a reference face which does not touch the target, so a
+  distance task is either ambiguous or a literal-answer shortcut. The owner
+  withdrew the meaning from the dataset, not only from the paper sample
+  ([`2026-12-08-canary-103-failure-analysis.md`](../../experiments/2026-12-08-canary-103-failure-analysis.md#owner-decisions-and-handoff)).
+- **Decision:** `distance` is withdrawn as an answer meaning. No release
+  constructs or ships a distance task. The graph extraction keeps the `distance`
+  measurement and the derived vertex/straight-edge predicate, and the `02b`,
+  `02c`, `03b`, prompt, and schema code stay in place: the active support
+  vocabulary omits the answer meaning, so `03a` writes no distance cell, `03b`
+  is not asked for one, and `03d` drops a stale candidate. The
+  `box-top-bottom-distance` oracle record is review history, not task-vocabulary
+  evidence. Re-enabling needs a construction that names a reference face which
+  does not touch the target, a correct kernel distance for touching and curved
+  pairs, regenerated golds, and a support-vocabulary version bump.
+- **Consequences:** `task-structure.md` §2.4 and §2.4.1,
+  `views/p0-task-vocabulary.md`, `views/capability-coverage.md`,
+  `views/reference-forms.md`, and `task-step-support.md` carry the withdrawal.
+  `iocontracts.SupportVocabularyVersion` moves, because the support table is
+  derived from the active vocabulary and a cached table must not restore the
+  withdrawn rows. An absent distance cell is out of scope, not a coverage miss.

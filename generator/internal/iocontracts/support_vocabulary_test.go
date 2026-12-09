@@ -50,6 +50,12 @@ func TestSupportVocabularyIsOneImplementedSet(t *testing.T) {
 	if !has(SupportAnswerMeaning, string(AnswerRank)) {
 		t.Fatalf("the implemented rank meaning has no row")
 	}
+	// DS-REQ-57 withdraws the distance answer meaning. The measurement and the
+	// constructor path stay in the tree, but the active vocabulary must not
+	// advertise the answer meaning, so no plan or release can select it.
+	if has(SupportAnswerMeaning, string(AnswerDistance)) {
+		t.Fatalf("the withdrawn distance meaning still has a row")
+	}
 	// DS-REQ-54 defers the operation target and its signed effect answers to
 	// P2; the one implemented vocabulary must not advertise them.
 	if has(SupportTargetCategory, string(TargetOperation)) {

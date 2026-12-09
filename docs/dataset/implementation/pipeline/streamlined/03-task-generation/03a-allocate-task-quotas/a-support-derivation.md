@@ -78,10 +78,11 @@ TRANSFORM:
   plan's `program_census`; it adds no graph decode and no CadQuery execution.
   Union the per-program census cells once, then intersect; never walk the
   dimension product
-- a value the constructor implements keeps its row whatever
-  `implementation_scope` label it carries (`TG-33`); the step rows are the
-  policy's declared step set, so a 1–5 policy table stops at 5 and a policy that
-  enables 6–10 carries those step rows
+- a value the active vocabulary admits keeps its row whatever
+  `implementation_scope` label it carries (`TG-33`); a value a requirement
+  decision withdraws is absent (`DS-REQ-57`); the step rows are the policy's
+  declared step set, so a 1–5 policy table stops at 5 and a policy that enables
+  6–10 carries those step rows
 - a plan that declares 7–9 needs a policy whose step set includes them; a
   declared step with no supported row in the implemented table is an input error
 - a cell that produced no definition with at least one candidate unresolved on
@@ -98,7 +99,7 @@ TRANSFORM:
 - a restored table carries the key in `cadqa.support.cache_key_sha256`; an entry
   with a different key is removed and recomputed, and the plan records the hash
   of the restored file
-- an implemented value keeps its row even when no accepted graph realizes its
+- an admitted value keeps its row even when no accepted graph realizes its
   capability; the census and `family_profiles` record what the graphs offer and
   are not the release gate for the missing capability
 - a capability is present only when the graph asserts the relation or

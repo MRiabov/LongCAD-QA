@@ -433,10 +433,11 @@ The clue already records the set it narrowed and how far it narrowed it, so the
 addition is a declaration and a binding rather than a new clue contract.
 
 A clue that names a reference also **binds** it. The bound set is the reference
-the clue evaluated, and the answer step may read it: a pair answer — `Distance`,
-or `Angle` between two entities — takes the distance, or the angle, between the
-bound target and the nearest member of that set, so a set with several members
-still yields one number and a set with one member supplies that member. An angle
+the clue evaluated, and the answer step may read it: an `Angle` answer between
+two entities takes the angle between the bound target and the nearest member of
+that set, so a set with several members still yields one number and a set with
+one member supplies that member. A pair distance answer would read the distance
+the same way, but the meaning is withdrawn (`DS-REQ-57`). An angle
 to a program axis reads the axis the clue already names, not a set. The binding
 never becomes a target, so the task keeps one target. An ordinary bound
 reference is read-only: no later clue narrows it. A named reference set is the
@@ -478,7 +479,7 @@ returned. The answer format says "number" or "boolean"; the answer meaning says
 | Volume | The volume of a shape, or of the region a feature adds or removes (P1 for a feature target). | P0 |
 | Area | An area. | P0 |
 | Length | A length. | P0 |
-| Distance | A distance between two entities or a point and an entity. A vertex or straight-edge pair is derived; a pair with a face or a curved edge is measured by the kernel (`DS-REQ-41`). | P0 |
+| Distance | A distance between two entities or a point and an entity. A vertex or straight-edge pair is derived; a pair with a face or a curved edge is measured by the kernel (`DS-REQ-41`). Withdrawn as a task reading (`DS-REQ-57`): the graph keeps the measurement. | Withdrawn |
 | Angle | A derived angle between two planar faces, two straight edges, or a planar face and a directed program axis; P1: a curved edge. Two faces use outward normals, two straight edges the acute angle between the lines. A curved face has no single outward normal, so it is not an angle target or reference; a cylindrical face's axis is not an angle operand (Q13). It is a derived predicate, not a stored measurement row (`DS-REQ-39`). | P0 |
 | Count | A number of entities. | P0 |
 | Rank | A position in an ordered set. | P1 |
@@ -518,7 +519,7 @@ vocabularies cannot drift. The measurement definitions are in
 | Volume | `Volume` of a solid state or region, or of the region a feature adds or removes (`DS-REQ-48`). | none |
 | Area | `Area` of a face or CadQuery profile. | none |
 | Length | `Length` of an edge. | none |
-| Distance | `Distance` between the bound target and a clue's bound reference set, measured or derived (`DS-REQ-41`). | none |
+| Distance | Extraction only: `Distance` between the bound target and a clue's bound reference set, measured or derived (`DS-REQ-41`). Withdrawn as a task reading (`DS-REQ-57`). | none |
 | Angle | `Angle`, a derived predicate (`DS-REQ-39`). | the directed axis for the face–axis form; none for a pair |
 | Count | `Count`, or a stored count such as `face_count`. | the counted entity kind |
 | Rank | A 1-based position in a reference set ordered by one measurement and one direction. Derived by the task, not a stored measurement. | the ordering measurement and direction |
@@ -852,11 +853,12 @@ together.
 - **Q3.** *Resolved 2026-11-27: one target, one bound reference.* No P0 task
   narrows a second set. A clue's reference set is bound by its clue and may be
   read by a pair answer, and that is all the binding does: it never becomes a
-  target and no later clue narrows it, so the task keeps one target. `Distance`
-  and `Angle` read the bound set existentially, taking the nearest member, so a
-  reference with several members still yields one number. The two-set join the
-  previous generator used (`parameterized_<target>_reference_<...>_distance` and
-  `..._spatial_relation_chain_extreme` in
+  target and no later clue narrows it, so the task keeps one target. `Angle`
+  reads the bound set existentially, taking the nearest member, so a reference
+  with several members still yields one number. A `Distance` answer would read
+  it the same way, but the meaning is withdrawn (`DS-REQ-57`). The two-set join
+  the previous generator used (`parameterized_<target>_reference_<...>_distance`
+  and `..._spatial_relation_chain_extreme` in
   [`../../_archive/implementation_status.md`](../../_archive/implementation_status.md))
   stays P1 or P2: it needs a step that narrows a set which is not the target,
   and that step is still undecided. The question names the bound reference; it

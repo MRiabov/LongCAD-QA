@@ -36,7 +36,6 @@ var (
 		iocontracts.AnswerVolume,
 		iocontracts.AnswerArea,
 		iocontracts.AnswerLength,
-		iocontracts.AnswerDistance,
 		iocontracts.AnswerAngle,
 		iocontracts.AnswerCount,
 		iocontracts.AnswerMembership,
@@ -168,22 +167,37 @@ func parityPlan(balance shared.BalancePolicy) iocontracts.TaskQuotaPlan {
 			stepTotals[step] += quotas[stepIndex]
 		}
 	}
+	offsets := parityMeaningOffsets(stepTotals)
 	for _, step := range paritySteps {
 		plan.QuotaTargets = append(plan.QuotaTargets,
-			parityDimensionTargets(iocontracts.DimensionTargetCategory, stringValues(parityCategories), step, stepTotals[step])...)
+			parityDimensionTargets(iocontracts.DimensionTargetCategory, stringValues(parityCategories), step, stepTotals[step], 0)...)
 		plan.QuotaTargets = append(plan.QuotaTargets,
-			parityDimensionTargets(iocontracts.DimensionAnswerMeaning, stringValues(parityMeanings), step, stepTotals[step])...)
+			parityDimensionTargets(iocontracts.DimensionAnswerMeaning, stringValues(parityMeanings), step, stepTotals[step], offsets[step])...)
 		plan.QuotaTargets = append(plan.QuotaTargets,
-			parityDimensionTargets(iocontracts.DimensionAnswerFormat, stringValues(parityFormats), step, stepTotals[step])...)
+			parityDimensionTargets(iocontracts.DimensionAnswerFormat, stringValues(parityFormats), step, stepTotals[step], 0)...)
 		if step < 2 {
 			continue
 		}
 		plan.QuotaTargets = append(plan.QuotaTargets,
-			parityDimensionTargets(iocontracts.DimensionClueType, stringValues(parityClues), step, stepTotals[step])...)
+			parityDimensionTargets(iocontracts.DimensionClueType, stringValues(parityClues), step, stepTotals[step], 0)...)
 		plan.QuotaTargets = append(plan.QuotaTargets,
-			parityDimensionTargets(iocontracts.DimensionClueReductionForm, stringValues(parityForms), step, stepTotals[step])...)
+			parityDimensionTargets(iocontracts.DimensionClueReductionForm, stringValues(parityForms), step, stepTotals[step], 0)...)
 	}
 	return plan
+}
+
+// parityMeaningOffsets rotates the answer-meaning cycle between steps. The
+// extra slot a non-divisible step total leaves goes to the next meanings in the
+// rotation, so the release total stays even when the meaning count does not
+// divide every step.
+func parityMeaningOffsets(stepTotals map[int]int) map[int]int {
+	offsets := map[int]int{}
+	offset := 0
+	for _, step := range paritySteps {
+		offsets[step] = offset
+		offset = (offset + stepTotals[step]) % len(parityMeanings)
+	}
+	return offsets
 }
 
 // stringValues returns the string form of one dimension's value list.
@@ -204,14 +218,20 @@ func parityDimensionTargets(
 	values []string,
 	step int,
 	stepTotal int,
+	offset int,
 ) []iocontracts.QuotaTarget {
+	rotated := append([]string(nil), values...)
+	if len(rotated) > 0 {
+		shift := offset % len(rotated)
+		rotated = append(rotated[shift:], rotated[:shift]...)
+	}
 	weights := make([]float64, len(values))
 	for index := range weights {
 		weights[index] = 1
 	}
 	counts := largestRemainder(stepTotal, weights)
 	targets := make([]iocontracts.QuotaTarget, 0, len(values))
-	for index, value := range values {
+	for index, value := range rotated {
 		target := max(1, counts[index])
 		targets = append(targets, iocontracts.QuotaTarget{
 			TaskReasoningStepCount: step,
@@ -235,6 +255,13 @@ func parityPool(plan iocontracts.TaskQuotaPlan) []iocontracts.TaskDefinition {
 	// The dimension targets are release-level, so a step's values cycle across
 	// the whole step, not per split: cycling per split would put one value one
 	// slot above its release-level cap.
+	stepTotals := map[int]int{}
+	for _, split := range []iocontracts.Split{iocontracts.SplitTrain, iocontracts.SplitValidation, iocontracts.SplitTest} {
+		for step, count := range plan.ReleaseStepQuotas[split] {
+			stepTotals[step] += count
+		}
+	}
+	meaningOffsets := parityMeaningOffsets(stepTotals)
 	stepIndex := map[int]int{}
 	for _, split := range []iocontracts.Split{iocontracts.SplitTrain, iocontracts.SplitValidation, iocontracts.SplitTest} {
 		steps := plan.ReleaseStepQuotas[split]
@@ -248,7 +275,7 @@ func parityPool(plan iocontracts.TaskQuotaPlan) []iocontracts.TaskDefinition {
 					step:     step,
 					program:  fmt.Sprintf("cadqaprog:%05d", counter),
 					category: parityCategories[index%len(parityCategories)],
-					meaning:  parityMeanings[index%len(parityMeanings)],
+					meaning:  parityMeanings[(index+meaningOffsets[step])%len(parityMeanings)],
 					format:   parityFormats[index%len(parityFormats)],
 				}
 				if step >= 2 {

@@ -44,7 +44,7 @@ golden record at `P0-W6a`. For every other row a golden record still pins only
 what the constructor did, so accepting one would return the task vocabulary to
 the observational support table, which is the defect `DS-REQ-42` removes.
 
-## Answer meanings — 10 in P0
+## Answer meanings — 9 in P0
 
 | Answer meaning | P0 task vocabulary evidence | Status |
 |---|---|---|
@@ -52,7 +52,7 @@ the observational support table, which is the defect `DS-REQ-42` removes.
 | Volume | [`box-volume`](../../implementation/pipeline/testing/oracles/task-construction/box-volume.json) | Covered by the verified `box-volume` record; the `box-with-hole-region-volume` record is rejected because its removed volume is computable from the program text (shortcut resistance), so the region cell is a gap. |
 | Area | [`box-with-hole-top-face-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-area.json), [`box-with-hole-hole-floor-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-hole-floor-area.json), [`box-with-hole-face-area-earlier-clue`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-face-area-earlier-clue.json) | Covered by the top-face, hole-floor, and earlier-clue records; the `box-with-hole-profile-area` record is rejected because its answer is a 2D sketch area computable from the program text (shortcut resistance). <!-- dont-say: allow --> |
 | Length | [`box-with-hole-edge-length`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-edge-length.json) | Covered by the verified three-step record, after the 2026-12-01 seam-filter rewrite changed its narrowing counts and the 2026-12-01 condition-count measure changed its step count. |
-| Distance | [`box-top-bottom-distance`](../../implementation/pipeline/testing/oracles/task-construction/box-top-bottom-distance.json) | Covered by a verified record. |
+| Distance | — | Withdrawn as a task reading (`DS-REQ-57`); the graph keeps the measurement and the constructor code remains for a future re-enable. |
 | Angle | [`box-chamfer-slant-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-chamfer-slant-angle.json) | Covered by a verified record. It replaces `box-top-front-angle`, which the top-face/hole-floor angle made non-unique. |
 | Count | [`box-face-count`](../../implementation/pipeline/testing/oracles/task-construction/box-face-count.json) | Covered by a verified record. |
 | Membership | [`box-membership-inside`](../../implementation/pipeline/testing/oracles/task-construction/box-membership-inside.json), [`box-membership-outside`](../../implementation/pipeline/testing/oracles/task-construction/box-membership-outside.json) | Covered, both labels. The outside record is verified. The inside record is stale after `DS-REQ-55` moved its point from the state centroid to the inside probe next to a face; its gold query passes and owner re-verification is pending. |
@@ -70,14 +70,15 @@ ordering predicate is P1 aggregation, not a P0 comparison), and
 `box-with-hole-profile-area` and `box-with-hole-region-volume` (program-text
 shortcuts). A rejected record is not P0 task vocabulary evidence; its row is
 uncovered until a replacement lands. A stale record is re-derived and
-re-verified, not reused.
+re-verified, not reused. The `box-top-bottom-distance` record is withdrawn with
+its answer meaning (`DS-REQ-57`); it is review history, not evidence.
 
 ## Answer formats — 6 in P0
 
 | Answer format | P0 task vocabulary evidence | Status |
 |---|---|---|
 | Multiple choice | the constructed golden record at [`P0-W6a`](../../../../plans/nov/21/dataset-implementation-plan.md#p0-w6a--04-full-projection-prompts-and-choices) | Deferred to construction: the lettered pool is a `03b` output, so no pre-construction oracle can carry this row. The `box-identity-top-face` oracle is rejected and is not P0 task vocabulary evidence. |
-| Number | the Volume, Area, Length, Distance, and Angle records | Covered |
+| Number | the Volume, Area, Length, and Angle records | Covered |
 | Integer | [`box-face-count`](../../implementation/pipeline/testing/oracles/task-construction/box-face-count.json) | Covered |
 | Yes or no | [`box-membership-inside`](../../implementation/pipeline/testing/oracles/task-construction/box-membership-inside.json), [`box-membership-outside`](../../implementation/pipeline/testing/oracles/task-construction/box-membership-outside.json) | Covered, both labels |
 | 3D coordinate | [`box-with-hole-top-face-centroid`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-centroid.json) | Covered |
@@ -88,7 +89,7 @@ re-verified, not reused.
 | Clue type | P0 task vocabulary evidence | Status |
 |---|---|---|
 | Property | [`box-with-hole-top-face-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-area.json), [`box-with-hole-top-face-centroid`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-centroid.json), [`box-vertex-position`](../../implementation/pipeline/testing/oracles/task-construction/box-vertex-position.json), [`box-chamfer-slant-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-chamfer-slant-angle.json) | Covered: a measured range, a categorical feature, a centroid threshold, and a direction measured as an angle |
-| Relation | [`box-with-hole-edge-length`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-edge-length.json), [`box-bottom-face-area-by-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-bottom-face-area-by-angle.json), [`box-top-bottom-distance`](../../implementation/pipeline/testing/oracles/task-construction/box-top-bottom-distance.json) | Covered: a named relation and a measured angle |
+| Relation | [`box-with-hole-edge-length`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-edge-length.json), [`box-bottom-face-area-by-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-bottom-face-area-by-angle.json) | Covered: a named relation and a measured angle |
 | Comparison | [`box-with-hole-hole-floor-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-hole-floor-area.json) | Covered by the verified hole-floor record: a comparison against a filtered set. |
 
 `Provenance` is P1
@@ -101,7 +102,7 @@ move together.
 
 | Clue reduction form | P0 task vocabulary evidence | Status |
 |---|---|---|
-| `filtered` | [`box-with-hole-edge-length`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-edge-length.json), [`box-bottom-face-area-by-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-bottom-face-area-by-angle.json), [`box-top-bottom-distance`](../../implementation/pipeline/testing/oracles/task-construction/box-top-bottom-distance.json), [`box-chamfer-slant-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-chamfer-slant-angle.json), [`box-with-hole-hole-floor-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-hole-floor-area.json) | Covered |
+| `filtered` | [`box-with-hole-edge-length`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-edge-length.json), [`box-bottom-face-area-by-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-bottom-face-area-by-angle.json), [`box-chamfer-slant-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-chamfer-slant-angle.json), [`box-with-hole-hole-floor-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-hole-floor-area.json) | Covered |
 | `selected_in_earlier_clue` | [`box-with-hole-face-area-earlier-clue`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-face-area-earlier-clue.json) | Covered by the verified four-step face-area record whose relation clue reads the set the first clue left. The rejected `box-with-hole-edge-length-earlier-clue` comparison chain is review history and not P0 task vocabulary evidence; its "second largest" reading is P1 aggregation, not a P0 replacement. |
 
 ## Target categories — 6 in P0
@@ -110,7 +111,7 @@ move together.
 |---|---|---|
 | Operation | [`box-with-hole-material-change`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-material-change.json), [`box-with-hole-topology-change`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-topology-change.json) | Deferred to P2 (`DS-REQ-54`); the two verified records stay review history, not P0 task vocabulary evidence. |
 | Solid state | [`box-volume`](../../implementation/pipeline/testing/oracles/task-construction/box-volume.json), [`box-face-count`](../../implementation/pipeline/testing/oracles/task-construction/box-face-count.json), [`box-membership-inside`](../../implementation/pipeline/testing/oracles/task-construction/box-membership-inside.json), [`box-extent`](../../implementation/pipeline/testing/oracles/task-construction/box-extent.json) | Covered |
-| Face | [`box-with-hole-top-face-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-area.json), [`box-with-hole-top-face-centroid`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-centroid.json), [`box-top-bottom-distance`](../../implementation/pipeline/testing/oracles/task-construction/box-top-bottom-distance.json), [`box-chamfer-slant-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-chamfer-slant-angle.json), [`box-with-hole-hole-floor-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-hole-floor-area.json), [`box-with-hole-face-area-earlier-clue`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-face-area-earlier-clue.json) | Covered |
+| Face | [`box-with-hole-top-face-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-area.json), [`box-with-hole-top-face-centroid`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-centroid.json), [`box-chamfer-slant-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-chamfer-slant-angle.json), [`box-with-hole-hole-floor-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-hole-floor-area.json), [`box-with-hole-face-area-earlier-clue`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-face-area-earlier-clue.json) | Covered |
 | Edge | [`box-with-hole-edge-length`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-edge-length.json) | Covered |
 | Vertex | [`box-vertex-position`](../../implementation/pipeline/testing/oracles/task-construction/box-vertex-position.json) | Covered by the verified record at step count 4. The `stacked-vertex-position-step-8` record is P1 tail evidence. |
 | CadQuery profile | [`box-with-hole-profile-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-profile-area.json) | Uncovered: the record is rejected because its answer is a 2D sketch area computable from the program text (shortcut resistance). The profile's only answer meaning is that area, so the cell needs a shape-derived profile reading before a record can land (`DS-REQ-49`). <!-- dont-say: allow --> |
@@ -139,7 +140,7 @@ The P1 values and their evidence are in the
 |---|---|---|
 | 1 | [`box-volume`](../../implementation/pipeline/testing/oracles/task-construction/box-volume.json), [`box-face-count`](../../implementation/pipeline/testing/oracles/task-construction/box-face-count.json), [`box-membership-inside`](../../implementation/pipeline/testing/oracles/task-construction/box-membership-inside.json), [`box-membership-outside`](../../implementation/pipeline/testing/oracles/task-construction/box-membership-outside.json), [`box-extent`](../../implementation/pipeline/testing/oracles/task-construction/box-extent.json) | Covered <!-- dont-say: allow --> |
 | 2 | [`box-with-hole-top-face-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-area.json), [`box-with-hole-top-face-centroid`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-top-face-centroid.json) | Covered: one property clue and one answer step. |
-| 3 | [`box-top-bottom-distance`](../../implementation/pipeline/testing/oracles/task-construction/box-top-bottom-distance.json), [`box-bottom-face-area-by-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-bottom-face-area-by-angle.json), [`box-with-hole-edge-length`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-edge-length.json) | Covered: one clue step, one reference condition step, and one answer step. |
+| 3 | [`box-bottom-face-area-by-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-bottom-face-area-by-angle.json), [`box-with-hole-edge-length`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-edge-length.json) | Covered: one clue step, one reference condition step, and one answer step. |
 | 4 | [`box-vertex-position`](../../implementation/pipeline/testing/oracles/task-construction/box-vertex-position.json), [`box-with-hole-hole-floor-area`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-hole-floor-area.json), [`box-with-hole-face-area-earlier-clue`](../../implementation/pipeline/testing/oracles/task-construction/box-with-hole-face-area-earlier-clue.json) | Covered; the vertex, hole-floor, and earlier-clue face records are verified. |
 | 5 | [`box-chamfer-slant-angle`](../../implementation/pipeline/testing/oracles/task-construction/box-chamfer-slant-angle.json) | Covered by the verified record: two clue steps, two reference condition steps, and one answer step. |
 
@@ -166,9 +167,10 @@ one. They are requirements, not this view's rules.
   region is a target or a reference (the prompt names it added or removed
   material, `DS-REQ-47`), a feature carries identity (P1), and a CadQuery
   profile carries Area and identity.
-- A pair answer, `Distance` or an `Angle` between two entities, reads the
-  reference set a clue bound, so it cannot appear in a task with no reference
-  clue (`task-structure.md` section 2.2).
+- An `Angle` pair answer between two entities reads the reference set a clue
+  bound, so it cannot appear in a task with no reference clue
+  (`task-structure.md` section 2.2). A pair distance answer would read it the
+  same way, but the meaning is withdrawn (`DS-REQ-57`).
 - A categorical property clue applies only to a face, so no other category
   carries one.
 
