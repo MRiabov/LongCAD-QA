@@ -48,7 +48,7 @@ Maksym Riabov
 > mathematical reasoning. We present a dataset synthesis method and a dataset
 > that allows evaluating capabilities of LLMs in long-horizon, multi-step
 > geometric reasoning, generated and validated through a CAD kernel as well as
-> human experts. We show that frontier models are only 64–85% successful without
+> human experts. We show that frontier models are only 65–86% successful without
 > tool assistance, as errors accumulate along the way, showing headroom in
 > geometric reasoning. We release the dataset at
 > [https://huggingface.co/MRiabov/LongCAD-QA](https://huggingface.co/MRiabov/LongCAD-QA)
@@ -836,27 +836,41 @@ programs better, particularly for long-step tasks.
 
 # Evaluation 
 
-We evaluate 3 LLMs on a total of 2,163 trials, 721 per model, as described in
-Section 3.3. Success and cost differ by harness, and not necessarily in the
-obvious direction: averaged over the three models, the no-tools harness is 76.6%
-successful at $0.53 per 100 predictions, the CadQuery harness improves to 89.5%
-at $0.43, and NumPy costs $1.10 for the same 76.7% as no tools – $1.42 on
-MiMo-V2.6-Flash against $0.58 on Hy4-Flash, for no gain in accuracy.
+We evaluate 3 LLMs on 2,100 trials, 700 per model, as described in Section 3.3.
+Of the 103 sampled tasks, three carry the `distance` answer meaning and are
+excluded: two were found on review to have an incorrect gold answer, so the
+meaning is withdrawn from the release and every figure below is over the 100
+tasks that remain. Success and cost differ by harness, and not necessarily in
+the obvious direction: averaged over the three models, CadQuery lifts the success
+rate from 77.9% to 91.2% while cutting the cost from $0.53 to $0.42 per 100
+predictions, whereas NumPy costs most ($1.10) and returns the no-tools rate
+(78.0%) – $1.42 on MiMo-V2.6-Flash against $0.59 on Hy4-Flash, for no gain in
+accuracy. Tables 2 and 3 give the per-model figures.
 
 We analyse the reasoning patterns of LLMs manually. To save time and budget, we
 describe detailed metrics only for DeepSeek-v4.1-Flash-1017, the strongest of
 the three models evaluated as shown in the Table 2.
 
-Aggregate success metrics per model are shown in Table
-2:
+Success metrics per model are shown in Table 2, and cost per harness in Table
+3:
 
 |  | DeepSeek-v4.1-Flash-1017 | Hy4-flash (tencent) | MiMo-V2.6-Flash (Xiaomi) |
 |:---|----|----|----|
-| No tools harness | 262/309 (84.8%) | 249/309 (80.6%) | 199/309 (64.4%) |
-| NumPy harness | 173/206 (84.0%) | 162/206 (78.6%) | 139/206 (67.5%) |
-| CadQuery harness | 187/206 (90.8%) | 182/206 (88.3%) | 184/206 (89.3%) |
+| No tools harness | 259/300 (86.3%) | 246/300 (82.0%) | 196/300 (65.3%) |
+| NumPy harness | 171/200 (85.5%) | 160/200 (80.0%) | 137/200 (68.5%) |
+| CadQuery harness | 185/200 (92.5%) | 180/200 (91.0%) | 182/200 (91.0%) |
 
-Table 2: Aggregate success metrics per model
+Table 2: Aggregate success metrics per model, over the 100 tasks that remain
+after the distance tasks are excluded
+
+|  | DeepSeek-v4.1-Flash-1017 | Hy4-flash (tencent) | MiMo-V2.6-Flash (Xiaomi) | Mean |
+|:---|----|----|----|----|
+| No tools harness | $0.46 | $0.49 | $0.65 | $0.53 |
+| NumPy harness | $1.28 | $0.59 | $1.42 | $1.10 |
+| CadQuery harness | $0.25 | $0.21 | $0.81 | $0.42 |
+| All harnesses | $0.63 | $0.44 | $0.92 | $0.66 |
+
+Table 3: Cost in US dollars per 100 graded predictions, by harness and model
 
 In addition, we evaluated NVIDIA Nemotron 3.5, but it proved unsuccessful on
 most tasks: it was the most verbose and as such, expensive model and it
@@ -937,7 +951,7 @@ concentrated in exactly what our benchmark was attempting to elicit: entity
 identification and geometry construction, with some failures in following
 instructions. We manually verified each instruction to be correct, which is
 reinforced by the fact that most trajectories do get the instruction right. In
-particular, we attribute failures across harnesses in Table 3:
+particular, we attribute failures across harnesses in Table 4:
 
 |                  |                    |                   |                       |
 |:-----------------|:-------------------|-------------------|:----------------------|
@@ -946,7 +960,8 @@ particular, we attribute failures across harnesses in Table 3:
 | NumPy harness    | 69.6% (16)         | 13.0% (3)         | 17.4% (4)             |
 | CadQuery harness | 66.7% (8)          | 33.3% (4)         | 0.0% (0)              |
 
-Table 3: Failure modes by harness, analysis of DeepSeek v4.1 failures. % wrong
+Table 4: Failure modes by harness over the 54-task step-10 canary, analysis of
+DeepSeek v4.1 failures. % wrong
 entity denotes misidentification of an entity; % failed math denotes a
 mathematical error; % wrong CAD logic denotes a failure to faithfully reproduce
 CadQuery.
@@ -962,7 +977,8 @@ tasks that involve 10 reasoning steps.
 
 While we establish that there is headroom, and we observe models failing a share
 of tasks, only minor improvements are needed for the evaluated models to reach
-\>95 pp pass rates (DeepSeek-v4.1-Flash) – an increase of only 10 pp – whereas
+\>95 pp pass rates (DeepSeek-v4.1-Flash) – an increase of only 9 pp over its
+no-tools rate – whereas
 other benchmarks such as Parametric CAD Bench v3 report a mean reward of 61.03
 and 39.69 on create-and-edit (Chen, Xia and Mao, 2026).
 
