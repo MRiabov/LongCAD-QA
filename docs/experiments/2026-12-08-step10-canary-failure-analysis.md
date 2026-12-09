@@ -100,6 +100,10 @@ that were checked against the typed clue chain or the executed geometry.
 
 ## Failure inventory
 
+The three-way harness split of the wrong trials (wrong entity, failed math,
+wrong CAD logic) is in
+[`2026-12-08-step10-canary-failure-modes.md`](2026-12-08-step10-canary-failure-modes.md).
+
 Twenty-six tasks have at least one incorrect trial. The table gives the mode
 rates and the last clue's candidate-set transition; `Eq` is the size of the
 answer-equivalent set. The set transition is `before -> after` for the final

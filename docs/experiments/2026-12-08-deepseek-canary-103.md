@@ -80,8 +80,17 @@ The remainder is easier than the step-10 slice: `extent`, `identity`, `length`,
 and `membership` are saturated in every mode, and only `distance` fails across
 all three modes (2 of 6 or 3 of 9). The step-10 `count`, `position`, and `rank`
 failures still carry the combined rates down. `distance` has three tasks in the
-whole release and is the only meaning the sample cannot fill to ten; its two
-step-9 and one step-8 tasks are the next review candidates.
+whole release and is the only meaning the sample cannot fill to ten; the owner
+has since withdrawn the meaning, so its two step-9 and one step-8 tasks are
+disabled rather than review candidates.
+
+The deep failure review of the 59-task remainder is in
+[`2026-12-08-canary-103-failure-analysis.md`](2026-12-08-canary-103-failure-analysis.md).
+It finds that 16 of the 34 wrong remainder trials are task defects, not model
+failures: two `distance` tasks have a wrong gold, and one `count` task counts a
+seam edge against the glossary. The paper analysis drops the three `distance`
+tasks; the owner has also decided to disable the meaning permanently, and the
+distance defect is recorded for the release fix.
 
 ## Grading defect found and fixed
 
