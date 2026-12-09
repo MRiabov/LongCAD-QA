@@ -11,7 +11,7 @@ Re-dump with:
     "docs/paper/LongCAD-QA_report.docx" -o docs/paper/LongCAD-QA_report.md
 -->
 
-LongCAD-QA: A Dataset Verifying Long-Horiozon Geometry Reasoning over Complex
+LongCAD-QA: A Dataset Verifying Long-Horizon Geometry Reasoning over Complex
 CAD Programs
 
 Project Report
@@ -32,7 +32,7 @@ Supervisor: Syed Abidi
 
 Date: 27 November 2026
 
-LongCAD-QA: A Dataset Verifying Long-Horiozon Geometry Reasoning over Complex
+LongCAD-QA: A Dataset Verifying Long-Horizon Geometry Reasoning over Complex
 CAD Programs
 
 Maksym Riabov
@@ -44,44 +44,42 @@ Maksym Riabov
 > LLMs have become notably strong in CAD reconstruction, with open,
 > training-ready datasets focusing on reconstruction, engineering standard
 > following and editing. However, beyond simple QA or reconstruction, little to
-> no work focuses on long-horizon, multi-step tasks requriring logical and
+> no work focuses on long-horizon, multi-step tasks requiring logical and
 > mathematical reasoning. We present a dataset synthesis method and a dataset
 > that allows evaluating capabilities of LLMs in long-horizon, multi-step
 > geometric reasoning, generated and validated through a CAD kernel as well as
-> human experts. We show that frontier models error are only 50–80% successful
-> without tool assistance due to errors along the way, showing headroom in
+> human experts. We show that frontier models are only 50–80% successful without
+> tool assistance, as errors accumulate along the way, showing headroom in
 > geometric reasoning. We open-source the dataset at
 > [https://huggingface.co/MRiabov/LongCAD-QA](https://huggingface.co/MRiabov/[...])
 > and code at github.com/MRiabov/LongCAD-QA
 
-# Introduction 
+# Introduction
 
-CAD agent bechmarks have observed that models make and accumulate
-mathematical/geometrical errors \[BenchCAD citation\], slowing down engineering
-work and practical value of CAD modelling agents, which motivates an
-investigation in long-horizon geometrical reasoning capabilities of LLMs.
+Benchmarks of CAD agents have observed that models make and accumulate
+mathematical and geometrical errors \[BenchCAD citation\], which slows down
+engineering work and limits the practical value of CAD modelling agents. This
+motivates an investigation into the long-horizon geometrical reasoning
+capabilities of LLMs.
 
-High-performing agents already can do reconstruction and CAD
-editing well – scoring 50pp to 90pp on recent benchmarks, however the unit
-capability of CAD geometrical reasoning over long horizon – in tasks requiring
-30k to 50k tokens to complete - such as comprehending and understanding geometry
-and measurements of hundreds of vertices, edges faces given only CAD text
-remains unevaluated.
+High-performing agents can already do reconstruction and CAD editing well,
+scoring 50 pp to 90 pp on recent benchmarks. However, the unit capability of CAD
+geometrical reasoning over a long horizon – in tasks requiring 30k to 50k tokens
+to complete, such as comprehending the geometry and measurements of hundreds of
+vertices, edges and faces given only CAD text – remains unevaluated.
 
 Empirically, we find that while short-horizon tasks are successful, when models
 are required to reason about geometry over a longer horizon and involving
 diverse geometry, they accumulate errors. To verifiably demonstrate the
 shortcomings, we create a scalable dataset synthesis method and a dataset of
 long-horizon and complex geometrical questions. Each question can be solved in
-5~25 minutes by a human CAD expert.
+5–25 minutes by a human CAD expert.
 
 Primary research question:
 
-- How to construct a large but reliable dataset that would allow creating
-  arbitrarily complex questions about 3D CAD geometry inexpensively and
-  requiring minimal human involvement to scale?
+- How to create a large but reliable dataset of arbitrarily complex 3D CAD geometry questions at low cost, requiring minimal human involvement, and at scale?
 
-Secondary:
+Secondary research questions:
 
 - What are the failure modes of LLMs on tasks involving many geometric steps?
 
@@ -90,10 +88,10 @@ Secondary:
 
 Research Objectives:
 
-- To create a system validated by a domain expert that allows sampling genuinely
-  challenging tasks on CAD reasoning from CAD models.
+- To create a system, validated by a domain expert, that allows sampling
+  genuinely challenging tasks on CAD reasoning from CAD models.
 
-- Show limitations of the current models.
+- Show limitations of the current models on geometry reasoning.
 
 Research Contributions:
 
@@ -105,7 +103,7 @@ Research Contributions:
   optimization of LLM trajectories on it,
 
 - Evaluating state-of-the-art models and showing where they are still lacking in
-  geometry reasoning, including esfficiency.
+  geometry reasoning, including efficiency.
 
 Study Limitations:
 
