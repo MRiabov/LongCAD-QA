@@ -48,16 +48,16 @@ Maksym Riabov
 > mathematical reasoning. We present a dataset synthesis method and a dataset
 > that allows evaluating capabilities of LLMs in long-horizon, multi-step
 > geometric reasoning, generated and validated through a CAD kernel as well as
-> human experts. We show that frontier models are only 50–80% successful without
+> human experts. We show that frontier models are only 64–85% successful without
 > tool assistance, as errors accumulate along the way, showing headroom in
-> geometric reasoning. We open-source the dataset at
-> [https://huggingface.co/MRiabov/LongCAD-QA](https://huggingface.co/MRiabov/[...])
-> and code at github.com/MRiabov/LongCAD-QA
+> geometric reasoning. We release the dataset at
+> [https://huggingface.co/MRiabov/LongCAD-QA](https://huggingface.co/MRiabov/LongCAD-QA)
+> and the code at github.com/MRiabov/LongCAD-QA
 
 # Introduction
 
 Benchmarks of CAD agents have observed that models make and accumulate
-mathematical and geometrical errors \[BenchCAD citation\], which slows down
+mathematical and geometrical errors (Zhang et al., 2026), which slows down
 engineering work and limits the practical value of CAD modelling agents. This
 motivates an investigation into the long-horizon geometrical reasoning
 capabilities of LLMs.
@@ -175,11 +175,11 @@ on text descriptions of problems.
 BenchCAD 1.0 (Zhang et al., 2026) has evaluated CAD generation across 4
 benchmarks – Vision2Code, Code Edit, Vision QA, Code QA; so Code QA was already
 studied, however the dataset focuses on benchmarking simple question answering
-such as compliance to a standard (e.g. whether a thread size is compliant),
+such as compliance to a standard (e.g. whether a thread size is compliant),
 whereas our dataset focuses on verification of longer horizon and mathematical
 geometrical reasoning, requiring answering 1–10 chained and complex questions,
-narrowing down from a median of \[...\] entities to a single entity, at scale
-and varying depth.
+narrowing down from a median of 50 candidate entities (mean 120, 90th percentile
+301) to a single entity, at scale and varying depth.
 
 BenchCAD 2.0/2.1 are reconstruction only (assemblies, PCB wiring) and add no
 comprehension task.[^2]
@@ -648,11 +648,12 @@ Measurements:
 
 ## Task construction stage
 
-Previous research shows that short code QA is saturated \[BenchCAD 1.0\], and as
-such our method should be particularly suitable for constructing longer tasks.
-Furthermore, the dataset must evaluate a diverse number of operations and we may
-not collapse to a narrow distribution of tasks, yet fit into computation and
-storage budgets. This proves to be not a simple task as:
+Previous research shows that short code QA is close to saturated (BenchCAD Code
+QA best total 0.838; Zhang et al., 2026), and as such our method should be
+particularly suitable for constructing longer tasks. Furthermore, the dataset
+must evaluate a diverse number of operations and we may not collapse to a narrow
+distribution of tasks, yet fit into computation and storage budgets. This proves
+to be not a simple task as:
 
 - We should be careful with computational feasibility as
   tasks may require finding a “needle in a haystack” problem – in most CAD
@@ -900,9 +901,9 @@ reasons.
 
 Successful rollouts construct a coherent mental model of the 3D model and deduce
 the mathematics. A lot of reasoning is spent on mathematics – the no-tools
-harness spent \#.#x more reasoning tokens than CadQuery, although still \#.#
-less than NumPy. Models are observed recalling how CadQuery works and attempting
-to build a coherent 3D model in their reasoning.
+harness spent 2.3× more completion tokens than CadQuery, while NumPy spent 2.2×
+more than no-tools, 5.1× CadQuery. Models are observed recalling how CadQuery
+works and attempting to build a coherent 3D model in their reasoning.
 
 ## Analysis of successful rollouts in the CadQuery harness
 
@@ -962,8 +963,8 @@ tasks that involve 10 reasoning steps.
 While we establish that there is headroom, and we observe models failing a share
 of tasks, only minor improvements are needed for the evaluated models to reach
 \>95 pp pass rates (DeepSeek-v4.1-Flash) – an increase of only 10 pp – whereas
-other benchmarks such as Parametric CAD Bench v3 score \[40–60 pp\] \[citation
-necessary\].
+other benchmarks such as Parametric CAD Bench v3 report a mean reward of 61.03
+and 39.69 on create-and-edit (Chen, Xia and Mao, 2026).
 
 Nevertheless, our dataset is large, reliable, diverse and readily extendable by
 modifying the underlying software; it is our hope that it will serve as a basis
