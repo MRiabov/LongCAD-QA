@@ -12,6 +12,12 @@ generator/generator
 # generated or exchanged documents
 *.docx
 *.pptx
+
+# Generated figures. Every figure is rebuilt by the script beside it (for
+# example docs/paper/figures/dataset_distribution.py), so the PNG is output,
+# not source. An image that is hand-made rather than generated is added with
+# `git add -f`. Already-tracked figures stay tracked.
+*.png
 # LibreOffice lock files (`.~lock.<name>#`)
 .~lock.*#
 

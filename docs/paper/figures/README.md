@@ -55,3 +55,52 @@ shading settings are fixed in the two scripts. The program is not part of the
 figure: at 160 mm text width a 25 % code column forces roughly 4 pt type, which
 is the readability failure this layout fixes. The prose or a separate listing
 carries the program.
+
+## Dataset distribution
+
+`dataset-distribution.png` is the three-chart figure for the balance paragraph.
+The top row holds two panels: on the left, clue operations as a share of the
+release's operation occurrences, with each operation's configured target and its
+half-target floor marked; on the right, target category per reasoning step as a
+100 % stacked column, so the composition of each step is readable independently
+of how many tasks that step carries. The bottom panel is the task count at each
+reasoning step, which is the step-count distribution the caption's third part
+names. The three single charts are written separately for a two-column layout.
+
+The counts live in `dataset_distribution.json`, extracted from
+`runs/manual_verification/p1-merge-2026-12-07/merged/publication/release.parquet`
+(7,601 tasks, 24,788 operation occurrences, the merged P1 release exported on
+2026-12-08). The JSON is checked in so the figures rebuild without the run
+directory; the release it came from is named in its `source` block. Operations
+count clue-operation occurrences, not tasks: a task that applies the same
+operation through two clues counts twice, as `task-structure.md` defines the
+row ([`task-structure.md`](../../dataset/requirements/task-structure.md)).
+
+### Build
+
+Requirements: matplotlib, and PyArrow for `--extract`.
+
+```bash
+uv run python docs/paper/figures/dataset_distribution.py
+```
+
+The command writes:
+
+| Path | Content |
+|---|---|
+| `docs/paper/figures/dataset-distribution.png` | all three charts, 6.25 × 4.6 in as placed |
+| `docs/paper/figures/dataset-distribution-clue-operations.png` | clue operations alone, 3.05 × 2.45 in as placed |
+| `docs/paper/figures/dataset-distribution-target-by-step.png` | target category per step alone, 3.05 × 2.45 in as placed |
+| `docs/paper/figures/dataset-distribution-step-counts.png` | task count per step alone, 3.05 × 2.45 in as placed |
+
+Rebuild the counts from a release table with `--extract`; the figures themselves
+only read the JSON:
+
+```bash
+uv run python docs/paper/figures/dataset_distribution.py --extract \
+  runs/manual_verification/p1-merge-2026-12-07/merged/publication/release.parquet
+```
+
+Each panel is drawn at twice its placed size (200 dpi on the saved PNG), so the
+7 pt chart type is crisp at the report's column width. `S` in the script is the
+single scale factor: change it and every size follows.
