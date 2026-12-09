@@ -500,14 +500,14 @@ Quality and diversity:
     3.  CAD models they were generated from – no CAD model
         may be represented more than 1% to maintain CAD model diversity.
 
-2.  At least 95% of our dataset has geometrical
-    questions as noted in Section 3.1
+2.  At least 95% of our dataset has geometrical questions, as noted in Section
+    3.1.
 
 3.  Human review: while tasks are sampled deterministically, we review a sample
-    of questions that is as diverse as possible. The
-    procedure is defined in Section 4.9
+    of questions that is as diverse as possible. The procedure is defined in
+    Section 4.12.
 
-## Validity rules and quality gates
+## Task validity and quality rules
 
 We ensure the following validity rules when
 constructing a task:
@@ -516,11 +516,10 @@ constructing a task:
   program or by an exact derivation (can be validated by a kernel
   validation)
 
-- **Exactly one answer** — the target (resulting entity)
-  resolves to one entity or similar enties resulting to one answer. The latter
-  can be explained as: in a random parallelepiped (box), two faces would have
-  the same area, or 4 edges the same length; all 4 can be considered as the
-  final result.
+- **Exactly one answer** — the target (resulting entity) resolves to one
+  entity, or to similar entities that result in one answer. The latter can be
+  explained as: in a random parallelepiped (box), two faces would have the same
+  area, or 4 edges the same length; all 4 can be considered as the final result.
 
 - **Every clue is true** — every clue narrows to the correct
   set of entities.
@@ -528,10 +527,9 @@ constructing a task:
 - **Every clue is necessary** — removing any clue must leave
   at least two distinct answers or change the answer.
 
-- **Having minimum distance between answers** — every
-  comparison clears a minimum margin of at least 1% relative, so answers are
-  sufficiently dissimilar and can’t be ambiguous due to kernel difference or a
-  rounding error.
+- **Having minimum distance between answers** — every comparison clears a
+  minimum margin of at least 1% relative, so answers are sufficiently dissimilar
+  and cannot be ambiguous because of a kernel difference or a rounding error.
 
 - **Reasoning about CAD geometry is required** — at least one
   reasoning step needs to comprehend geometry/topology, not just the program
@@ -547,7 +545,7 @@ constructing a task:
 
 - **Statistically significant multiple choice** — the
   multiple choice has at least 5 candidates to be more statistically
-  singificant.
+  significant.
 
 - **Answer evidence present** — every answer records the
   graph entity/measurement and the exact rule that produced it.
@@ -555,42 +553,42 @@ constructing a task:
 ## Task construction pipeline 
 
 Constructing valid question-answering tasks with correct and unambiguous answers
-proves the most challenging part of the project, due to breadth of tasks
-required for comprehensive evaluation as well as complexity of human validation
+proved the most challenging part of the project, because of the breadth of tasks
+required for a comprehensive evaluation as well as the cost of human validation
 of tasks. We describe the design specification of the pipeline in the following
 sections. 
 
-The implementation is a Directed Acyclical (DAG) graph follows this structure:
+The implementation is a directed acyclic graph (DAG) with the following
+structure:
 
-1.  Ingest and preprocess the input CadQuery models dataset,
+1. Ingest and preprocess the input CadQuery models dataset;
 
-2.  Extract the AST and CadQuery into graphs (intermediate representations) that
-    can be used by task building and verification,
+2. Extract the AST and CadQuery into graphs (intermediate representations) that
+    can be used by task building and verification;
 
-3.  Generate the tasks (in intermediate representation) from the graph.
+3. Generate the tasks (in intermediate representation) from the graph;
 
-4.  Render the prompts from the representation and compose the final dataset
+4. Render the prompts from the representation and compose the final dataset;
 
 5.  Validate the dataset for correctness.
 
 ## CAD models to start from
 
 Question-answering pairs need to start from CAD models, and while any dataset
-can be picked, we find having a dataset having with these properties would be
-most useful:
+can be picked, we find a dataset with these properties would be most useful:
 
 - The dataset should be contamination-free, 
 
 - The dataset should carry diverse CAD operations – in many
-  datasets operations such as lofts, filets are underrepresented.
+  datasets operations such as lofts, fillets are underrepresented.
 
 - The dataset shapes should be complex – common CAD datasets
   such as Fusion360 or DeepCAD, being sourced from open-source models has a
   relatively short set of operations.
 
-In our research we find that CADEvolve dataset, being
-deliberately large (2M CAD models), synthesized by LLMs and having high
-operation diversity fits these constraints best.
+In our research we find that the CADEvolve dataset, being deliberately large (2M
+CAD models), synthesized by LLMs and having high operation diversity, fits these
+constraints best.
 
 ## Extraction of CAD models into graphs
 
@@ -607,11 +605,11 @@ extraction is done in three stages:
 - Building the graph (binding the AST and cadquery
   together)
 
-The AST is useful as it allows to get e.g. CAD program
-operation order and operation parameters. CadQuery execution and extraction does
-most of the measurement – geometric data such as vertex position, face
-centroids, orientation are extracted here. At last, we build the graph and
-persist it in a way suitable for downstream processing.
+The AST is useful as it allows to get e.g. CAD program operation order and
+operation parameters. CadQuery execution and extraction do most of the
+measurement – geometric data such as vertex positions, face centroids and
+orientation are extracted here. Finally, we build the graph and persist it in a
+way suitable for downstream processing.
 
 Entities:
 
@@ -650,220 +648,203 @@ Measurements:
 
 ## Task construction stage
 
-It is shown by previous research that short code QA is
-saturated \[benchCAD 1.0\] and as such, our method should be particularly
-suitable for constructing longer tasks. Furthermore, the dataset must evaluate a
-diverse number of operations and we may not collapse to a narrow distribution of
-tasks, yet fit into computation and storage budgets. This proves to be not a
-simple task as:
+Previous research shows that short code QA is saturated \[BenchCAD 1.0\], and as
+such our method should be particularly suitable for constructing longer tasks.
+Furthermore, the dataset must evaluate a diverse number of operations and we may
+not collapse to a narrow distribution of tasks, yet fit into computation and
+storage budgets. This proves to be not a simple task as:
 
 - We should be careful with computational feasibility as
   tasks may require finding a “needle in a haystack” problem – in most CAD
   models, 10-step tasks are simply not sampleable and finding it without
   implementing significant optimization is not cheap enough.
 
-- Task need to be correct, across many edge cases and
-  combinations of tasks (the validation procedure is in \#4.7)
+- Tasks need to be correct across many edge cases and combinations of tasks (the
+  validation procedure is in Section 4.12)
 
-To address the rareness of high-step and some other tasks, we
-make our system demand-driven rather than supply-driven – we perform targeted
-search over tasks rather than sampling and filtering what we need, as the
-overhead of rejecting unnecessary tasks proves cheaper and more interpretable
-than sampling and proving every task.
+To address the rareness of high-step and some other tasks, we make our system
+demand-driven rather than supply-driven – we perform a targeted search over
+tasks rather than sampling and filtering what we need, because the overhead of
+rejecting unnecessary tasks proves cheaper and more interpretable than sampling
+and proving every task.
 
-The task construction stage does not yet produce the final
-text – it only produces structured representation of a task, for example, a task
-construction stage
+The task construction stage does not yet produce the final text – it only
+produces a structured representation of a task.
 
 The algorithm is described in stages:
 
 1.  We filter out tasks that are infeasible to solve in the
-    first place (assuring our demand can be fulfiled (#4.6.1)
+    first place (assuring our demand can be fulfilled (Section 4.9)
 
 2.  Allocate tasks into programs that can most likely produce
-    them (plan) (#4.6.1)
+    them (plan) (Section 4.9)
 
-3.  Produce the tasks (#4.6.3)
+3.  Produce the tasks (Section 4.11)
 
 4.  If insufficient tasks were produced to meet the plan in
-    \#2, re-plan to use other programs and repeat them (redo \#2 and \#3)
+    step 2, re-plan to use other programs and repeat them (redo steps 2 and 3)
 
 5.  Complete and render the text given to LLM models.
 
 ## Filtering out impossible tasks 
 
-In order to prevent losing computational budget on infeasible
-tasks, we construct a matrix of, per step, where a target answer is computable:
-for example, a \[comparison task is simply not constructable on tasks\] is
-constuctable on at least 3 logical steps, and we don’t attempt to sample less
-than 3 steps for the answer type. On the other hand, some configurations can
-never reach high steps by definition.
+In order to prevent losing computational budget on infeasible tasks, we
+construct a matrix recording, per step, where a target answer is computable: for
+example, a comparison task is constructable only on at least 3 logical steps,
+and we do not attempt to sample fewer than 3 steps for that answer type. On the
+other hand, some configurations can never reach high steps by definition.
 
 ## Balancing the dataset 
 
-The dataset is balanced according to set by configuration
-necessary quantities – shares of target types per step. For example, we expect
-that a position answer is expected at step 5 in 20% of tasks, and the algorithm
-greedily picks targets (task answers) which satisfy the goal. This reodering
-happens frequently, so balancing isn’t static but is dynamic during dataset
-creation.
+The dataset is balanced according to quantities set by the configuration –
+shares of target types per step. For example, we expect a position answer at
+step 5 in 20% of tasks, and the algorithm greedily picks targets (task answers)
+that satisfy the goal. This reordering happens frequently, so balancing is not
+static but dynamic during dataset creation.
 
-##  Producing the tasks
+## Producing the tasks
 
 The task is a set of predicates a model needs to apply in order to narrow down
 to a particular entity. We formulate the problem similarly: pick the final
-result (it can be an entity or a property of an entity, e.g. area of a face, or
-a relation), and using DFS, search for an order of clues that would produce a
+result (it can be an entity or a property of an entity, e.g. the area of a face,
+or a relation) and, using DFS, search for an order of clues that would produce a
 correct chain of predicates (clues) at the length of clues required to reach the
-final goal. In the worked example of Figure 1, the algorithm pick the final edge
-and using DFS which narrows set of answers, looks for a chain of predicates that
-express it.
-
-A useful optimization “Every clue is necessary” is a useful property that makes
-narrowing cheap: Any clue is a predicate: it removes at least one possible
-answer.
-
-Per CAD program, we would attempt to fill the budget with
-multiple final answers
+final goal. In the worked example of Figure 1, the algorithm picks the final
+edge and, using DFS to narrow the set of answers, looks for a chain of
+predicates that expresses it. Because every clue is necessary (Section 4.4) and
+every clue is a predicate that filters the set of candidate entities, each DFS
+step reduces that set and chains don’t carry redundant steps, which keeps the
+search affordable.
 
 ## Procedure of validation of no ambiguity in tasks
 
-In this section we will describe the manual procedure of ensuring task
-correctness. It is necessary to ensure tasks are unambiguously answerable
-correctly, we conduct it in two phases:
+This section describes the manual procedure for ensuring task correctness. To
+ensure that tasks are unambiguously answerable, we conduct it in two phases:
 
-- Manual review - we conduct manual review by attempting to solve a stratified
+- Manual review – we conduct manual review by attempting to solve a stratified
   subset of tasks, and asserting human answer match gold answers. The stratified
-  sample is defined as matrix of combination of clue types and answer types.
+  sample is defined as a matrix of combinations of clue types and answer types.
 
 - Evaluation and failure analysis of evaluation rollouts – we do a similar
-  procedure and evaluate LLMs on a larger set of such tasks, and after conduct
-  analysis where LLMs fail. This helps fixing another set of edgecases and
-  dataset ambiguity. The advantage of this is primarily scale and speed – it
-  takes a human expert 5~25 minutes to solve a task, whereas it takes 1-2
-  minutes for a LLM on no_tools sampleable at concurrency of 100.
+  procedure and evaluate LLMs on a larger set of such tasks, and afterwards
+  analyse where LLMs fail. This helps fix another set of edge cases and dataset
+  ambiguity. The advantage of this is primarily scale and speed – it takes a
+  human expert 5–25 minutes to solve a task, whereas it takes 1–2 minutes for an
+  LLM in the no-tools harness, sampled at a concurrency of 100.
 
-We do multiple rounds of this procedure until we
-verify major task combinations and edge-cases are solved correctly or find
-models genuinely fail reasoning.
+We do multiple rounds of this procedure until we verify that major task
+combinations and edge cases are solved correctly, or find that models genuinely
+fail the reasoning.
 
 ## Evaluation procedure (per trial)
 
-Given a task as rendered by prompt renderer, we supply the
-LLM with a task as structured in the prompt, paired with a generic, not giving
-any additional conventions or answers, system prompt. The model should respond
-in a single structured tool call per task such as \`submit_position(x: float, y:
-float, z: float)\`. Due to numeric error as well as insignificant mathematics
-errors of LLMs themselves, we expect that an answer is corect to 4 significant
-digits, so for an answer of \`11111.1\` we say that any answer 11110+-5 is
-valid.
+Given a task as rendered by the prompt renderer, we supply the LLM with the task
+as structured in the prompt, paired with a generic system prompt that gives no
+additional conventions or answers. The model should respond in a single
+structured tool call per task such as \`submit_position(x: float, y: float, z:
+float)\`. Because of numeric error as well as minor mathematical errors made by
+the LLMs themselves, we expect an answer to be correct to 4 significant digits,
+so for an answer of `11111.1` we accept any answer within 11110 ± 5.
 
-In CadQuery and NumPy harnesses, models additionally have a
-\`bash()\` tool with an access to a (sandboxed) filesystem; and in both CadQuery
-and NumPy harnesses they have up to 10 attempts to solve a task. This is so that
-they have freedom of executing scripts if they need to.
+In the CadQuery and NumPy harnesses, models additionally have a `bash()` tool
+with access to a (sandboxed) filesystem, and in both harnesses they have up to
+10 attempts to solve a task. This is so that they are free to execute scripts if
+they need to.
 
-For experiment-wide evaluation setting we refer to Section
-3.3.
+For the experiment-wide evaluation setting we refer to Section 3.3.
 
 # Implementation
 
-The code is split into two independent sections with separate documentation and
-codebases - dataset generation and evaluation.
+The code is split into two independent parts, with separate documentation and
+codebases: dataset generation and evaluation.
 
-# Split between Python and Go 
+## Split between Python and Go
 
-For developer convenience and speed of dataset generation, we split the dataset
+For developer convenience and speed of dataset generation, we split dataset
 generation into two languages, Go and Python, with Go running most of the data
-transforms (this is useful when running transforms over 2M relations in graph
-involving substantial geometry computation and persistence), and a number of
-Python workers doing CadQuery and other processes dependent on Python. This has
-significantly contributed to iteration speeds on the dataset due to faster
-iteration on the dataset generation and test suites.
+transforms (useful when running transforms over 2M relations in a graph,
+involving substantial geometry computation and persistence) and a number of
+Python workers performing CadQuery and other Python-only work. This has
+significantly contributed to iteration speed on the dataset, because dataset
+generation and its test suites iterate faster.
 
 By default, we run all processing in Go, with three workers
 as exception:
 
-- Program normalization – one step we do during preprocessing
-  is normalization of programs for AST processing, as a defensive
-  measure.
+- Program normalization – one step of preprocessing is the normalization of
+  programs for AST processing, as a defensive measure.
 
-- AST extraction is using python’s AST native
-  capabilities,
+- AST extraction – this uses Python’s native AST capabilities;
 
-- CadQuery worker – CadQuery is a python library and demands
-  Python.
+- CadQuery worker – CadQuery is a Python library and requires Python.
 
-Between Go and Python bulk data is exchanged in Parquet files
-and small files are \`stdin\`/\`stdout\` JSON.
+Between Go and Python, bulk data is exchanged in Parquet files, and small
+control documents are passed as JSON on `stdin`/`stdout`.
 
 ## Dataset and evaluation run viewer 
 
-For manual review as in Section 4.9 we construct a dataset viewer allowing
-visual assistance during review of datasets, having:
+For the manual review described in Section 4.12 we constructed a dataset viewer
+that provides visual assistance during review of datasets, with:
 
 - A 3D viewer,
 
-- Colored review of each clue (a reviewer can pan around and see what each clue
-  narrowed down to as well as the final solution shown in 3d),
+- Coloured review of each clue (a reviewer can pan around and see what each clue
+  narrowed down to, as well as the final solution shown in 3D);
 
-- Distribution of the dataset,
+- Distribution of the dataset;
 
-- Accept/defect buttons per task – rejections are stored and debugging/test
-  cases can later be introduced.
+- Accept/defect buttons per task – rejections are stored, so debugging and test
+  cases can be introduced later;
 
 - Viewer of evaluation rollouts – we can see reasoning and
   tool calls of the dataset.
 
-This significantly aids in rapidly finding and
-elimiating issues in the dataset – due to the volume of review this dataset
-demands. The dataset viewer is implemeneted as a small static Vite
-application.
+This significantly aids in rapidly finding and eliminating issues in the
+dataset, which the volume of review demands. The dataset viewer is implemented
+as a small static Vite application.
 
 ## Evaluation runner 
 
-The evaluation runner is a standard evaluation runner, except
+The evaluation runner is a standard evaluation runner, except that it is
 implemented in a mix of Go and Python. Python takes a row from the dataset and
-querying a LLM for a result, Golang asserts the result is correct. The split
-between Go and Python is done because Golang already had certain useful
+queries an LLM for a result, and Go asserts that the result is correct. The
+split between Go and Python is done because Go already had certain useful
 correctness-critical functions, in particular around evaluation of answer
 correctness.
 
 ## Dataset generation performance considerations
 
-We found empirically that complexity of generating a task
-scales exponentially as number of steps grows.
+We found empirically that the cost of generating a task scales exponentially as
+the number of steps grows.
 
 |  |  |  |
 |:---|:---|:---|
 | **Run** | **Number of DFS descensions per task** | **Share of programs that yielded no task** |
-| Steps 1-5 | 5,324 | 58.6% |
+| Steps 1–5 | 5,324 | 58.6% |
 | Step 8 | 75,666 | 95.4% |
 | Step 9 | 104,144 | 96.2% |
 | Step 10 | 137,934 | 95.7% |
 
 Table 1: Processing consumption growth on longer tasks
 
-As such, sampling higher-step tasks becomes more ~26 times more complex than
-lower-step ones. We see two ways to mitigate this: a a larger program sample so
-that task scheduling has larger sample to pick from (the final dataset was
-gnerated with 1500 programs) and a scheduler that assigns programs better for
-long-step tasks in particular. 
+As such, sampling higher-step tasks becomes roughly 26 times more expensive than
+sampling lower-step ones. We see two ways to mitigate this: a larger program
+sample, so that task scheduling has a larger sample to pick from (the final
+dataset was generated from 1,500 programs), and a scheduler that assigns
+programs better, particularly for long-step tasks.
 
 # Evaluation 
 
-We evaluate 3 LLMs on a total of 2,163 trials, as described
-in Section 3.3. We find LLM success differs by harness, and not necessarily more
-obviously: at no tools mode, models are 76.6% successful at \$0.53/100 trials,
-when given the cadquery harness the success rates improve to 89.5% and cost
-\$0.42/100 trials, and when using numpy, the cost rises to \$1.08/100 trials,
-while success rates consistently remain equivalent to using no tools —
-76.7%.
+We evaluate 3 LLMs on a total of 2,163 trials, as described in Section 3.3. We
+find that LLM success differs by harness, and not necessarily in the obvious
+direction: in the no-tools harness, models are 76.6% successful at $0.53 per 100
+trials; with the CadQuery harness the success rate improves to 89.5%, at $0.42
+per 100 trials; and with NumPy the cost rises to $1.08 per 100 trials while the
+success rate stays equivalent to no tools, at 76.7%.
 
-We conduct analysis on reasoning patterns of LLMs by
-manual analysis. To save time and budget, we describe
-detailed metrics only on DeepSeek-v4.1-Flash-1017, being the strongest amongst 3
-models evaluated.
+We analyse the reasoning patterns of LLMs manually. To save time and budget, we
+describe detailed metrics only for DeepSeek-v4.1-Flash-1017, the strongest of
+the three models evaluated as shown in the Table 2.
 
 Aggregate success metrics per model are shown in Table
 2:
@@ -876,89 +857,86 @@ Aggregate success metrics per model are shown in Table
 
 Table 2: Aggregate success metrics per model
 
-In addition, we have evalauted NVIDIA Nemotron 3.5, but it
-has shown to be unsuccessful on most tasks, and has been the most expensive in
-model while being priced equally and repeatedly failed submission of the
-answer.
+In addition, we evaluated NVIDIA Nemotron 3.5, but it proved unsuccessful on
+most tasks: it was the most verbose and as such, expensive model and it
+repeatedly failed to submit an answer.
 
-Note that experiment-wide evaluation procedure and per-trial
-evaluation were described in Section 3.3 and Section 4.10, respectively.
+Note that the experiment-wide evaluation procedure and the per-trial evaluation
+procedure were described in Section 3.3 and Section 4.13, respectively.
 
 ## Statistical analysis of the dataset
 
-We make significant efforts towards making the dataset
-balanced, as described in “4.3 Validity rules and quality gates”. We make
-significant efforts towards making the dataset balanced, as described in “4.3
-Validity rules and quality gates”. Our dataset has resulted to be diverse, as
-described in charts – a plurality of operations are present, including rarer
-operations and clues. Certain target are more frequent due to their natural
-occurence – for example, vertex, edge and face entities are always present in
-CAD models, and certain clue operations are more frequent due to being combined
-– for example, “centroid” measures centroid of faces, edges and solids, thus
-combining multiple tasks.
+We make significant efforts towards making the dataset balanced, as described in
+Section 4.10, Balancing the dataset. Our dataset has proved to be diverse, as
+described in the charts – a plurality of operations are present, including rarer
+operations and clues. Certain targets are more frequent because of their natural
+occurrence – for example, vertex, edge and face entities are always present in
+CAD models – and certain clue operations are more frequent because they are
+combined: for example, “centroid” measures the centroid of faces, edges and
+solids, thus covering multiple tasks.
 
-Figure 2b shows the distribution of target categories per
-reasoning step count.
+Figure 2(b) shows the distribution of target categories per reasoning step
+count.
 
-“Solid state” tasks appear only on step 1 – they are tasks to
-estimate the bounding box or volume of a solid, which by definition doesn’t
-transfer to higher step counts.
+“Solid state” tasks appear only on step 1 – they are tasks to estimate the
+bounding box or volume of a solid, which by definition does not transfer to
+higher step counts.
 
 <!-- EMBEDDED IMAGE: media/image3.png (anchored figure, rendered above the Figure 2 caption) -->
 
-Figure 2: Dataset statistics. (a) Share of clue operations (b) Share of target
-categories per step (c) answer mening by reasoning step (d) task count by
-reasoning step
+Figure 2: Dataset statistics. (a) share of clue operations, (b) share of target
+categories per step, (c) answer meaning by reasoning step, (d) task count by
+reasoning step.
 
-Emprically, we find that sampling different types of tasks such as vertex tasks
-becomes too difficult at higher step counts – the DFS search budget is exhausted
-before tasks are found. There is no issue on sampling more tasks at step 10 and
-above, however, we do not sample more step 9 and 10 tasks for budget concerns.
+Empirically, we find that sampling some task types, such as vertex tasks,
+becomes too difficult at higher step counts, because the DFS search budget is
+exhausted before any task is found. Sampling more tasks at step 10 and above is
+feasible; however, we do not sample more step 9 and step 10 tasks for budget
+reasons.
 
 ## Analysis of consistently successful tasks
 
 ## Analysis of reasoning patterns in no tools harness
 
-Successful rollouts perform a successful world model of a 3d
-model and deduce mathematics. A lot of reasoning is spent on mathematics – No
-Tools mode has spent \#.#x more reasoning tokens than CadQuery, although still
-\#.# less than NumPy. Models are observed recalling how cadquery works,
-attempting to make a coherent 3d model in reasoning.
+Successful rollouts construct a coherent mental model of the 3D model and deduce
+the mathematics. A lot of reasoning is spent on mathematics – the no-tools
+harness spent \#.#x more reasoning tokens than CadQuery, although still \#.#
+less than NumPy. Models are observed recalling how CadQuery works and attempting
+to build a coherent 3D model in their reasoning.
 
-## Analysis of successful rollouts in \`cadquery\` harness
+## Analysis of successful rollouts in the CadQuery harness
 
-The models are successfully solving ~90% of tasks, and the pattern is: get all
-entities of targets type, for example, centroids of all faces or lengths of
-edges with their centroid and deduce which one is most relevant, then get
-properties of that entity. While leading to correct answer in most cases, we
-believe this is an inefficiency – why aren’t models doing it deterministically,
-in a SQL-query way? We know that all of our tasks are solvable within exactly
-one well-constructed cadquery/kernel operation. For example, it’s possible to
-answer the question in Figure 1 by doing a CadQuery script such as “find all
-edges on the top face intersecting a circular face”, in a way similar to SQL
-queries; yet the models deduce it manually.
+The models successfully solve ~90% of tasks, and the pattern is: fetch all
+entities of the target type, for example the centroids of all faces or the
+lengths of all edges together with their centroids, deduce which one is most
+relevant, then fetch the properties of that entity. While this leads to the
+correct answer in most cases, we believe it is an inefficiency – why do models
+not do it deterministically, in a SQL-query way? We know that all of our tasks
+are solvable within exactly one well-constructed CadQuery/kernel operation. For
+example, it is possible to answer the question in Figure 1 with a CadQuery
+script such as “find all edges on the top face intersecting a circular face”, in
+a way similar to a SQL query; yet the models deduce it manually.
 
-## Analysis of successful rollouts in \`numpy\` harness
+## Analysis of successful rollouts in the NumPy harness
 
-It is remarkable that numpy harness is the most
-expensive harness, while being by a small margin the least successful. The
-investigated model is found unable and/or unwilling to use to use numpy to model
-3d CAD – in fact previous, unrecorded attempts to force it to model in NumPy
-have seen steeper declines in performance to ~60pp. Of its correct trials, 75.1%
-use one or no NumPy call and 67.1% use none at all, while 75.8% of incorrect
-trials do use the tool. Zero-tool trials are correct 93.5% of the time against
-69.5% for tool-using trials, showing correlation between using NumPy to model 3d
-CAD and failure.
+It is remarkable that the NumPy harness is the most expensive harness, while
+being by a small margin the least successful. The investigated model is found
+unable and/or unwilling to use NumPy to model 3D CAD – in fact, previous
+unrecorded attempts to force it to model in NumPy saw steeper declines in
+performance, to ~60 pp. Of its correct trials, 75.1% use one or no NumPy call
+and 67.1% use none at all, while 75.8% of incorrect trials do use the tool.
+Zero-tool trials are correct 93.5% of the time against 69.5% for tool-using
+trials, showing correlation between using NumPy to model 3D CAD and failure.
 
 ## Analysis of failure modes
 
-We find models are strong in mathematics and computing – including in no_tools
-mode where the model has no access to kernel, and failures are concentrated in
-exactly what our benchmark was attempting to elicit: entity identification and
-geometry construction, with some failures in following instructions (note: we
-have manually verified each instruction to be correct, reinforced by the fact
-that most trajectories do get the intruction right). In particular we attribute
-failures across harnesses in table \#2:
+We find models are strong in mathematics and computing – including in the
+no-tools mode, where the model has no access to a kernel – and failures are
+concentrated in exactly what our benchmark was attempting to elicit: entity
+identification and geometry construction, with some failures in following
+instructions. We manually verified each instruction to be correct, which is
+reinforced by the fact that most trajectories do get the instruction right. In
+particular, we attribute failures across harnesses in Table 3:
 
 |                  |                    |                   |                       |
 |:-----------------|:-------------------|-------------------|:----------------------|
@@ -967,37 +945,39 @@ failures across harnesses in table \#2:
 | NumPy harness    | 69.6% (16)         | 13.0% (3)         | 17.4% (4)             |
 | CadQuery harness | 66.7% (8)          | 33.3% (4)         | 0.0% (0)              |
 
-Table 3: Failure modes by harness, analysis of DeepSeek v4.1 failures. %wrong
-entity denotes misidentification of an entity, % identifies failure to
-faithfully reproduce CadQuery,
+Table 3: Failure modes by harness, analysis of DeepSeek v4.1 failures. % wrong
+entity denotes misidentification of an entity; % failed math denotes a
+mathematical error; % wrong CAD logic denotes a failure to faithfully reproduce
+CadQuery.
 
 # Conclusion and Future Work
 
-We present a dataset generation system for evaluating models on long 3D CAD
-geometry reasoning, and evaluate models on it. We show that while the strongest
-models are strong on solving tasks, scoring 80% pass rates, on tasks involving
-10 reasoning steps, models still fail some of them.
+We present a dataset generation system for evaluating models on long-horizon 3D
+CAD geometry reasoning, and evaluate models on it. We show that although the
+strongest models solve most tasks, with 80% pass rates, they still fail some
+tasks that involve 10 reasoning steps.
 
-# Discussion
+## Discussion
 
-While we establish there is headroom, and we observe models
-definitely failing a share of tasks, only minor improvements need to be made for
-the models needs to be evaluated to achieve \>95pp pass rates
-(DeepSeek-v4.1-flash) – adding only 10pp points pass rates; whereas other
-benchmarks such as Parametric CAD Bench v3 score
-\[40-60pp\]\[citation necessary\].
+While we establish that there is headroom, and we observe models failing a share
+of tasks, only minor improvements are needed for the evaluated models to reach
+\>95 pp pass rates (DeepSeek-v4.1-Flash) – an increase of only 10 pp – whereas
+other benchmarks such as Parametric CAD Bench v3 score \[40–60 pp\] \[citation
+necessary\].
 
-Nevertheless, our dataset is large, reliable, diverse, and
-readily extendable by modifying undelying software – it is our hope that
+Nevertheless, our dataset is large, reliable, diverse and readily extendable by
+modifying the underlying software; it is our hope that it will serve as a basis
+for further work on long-horizon geometric reasoning.
 
-# Future work
+## Future work
 
 We identify 4 areas of future work:
 
-1.  Evaluating gains made by this dataset: we do not train a
-    model or evaluate transfer of learning to answer these questions better to
-    other CAD datasets. We do believe so: as geometry reasoning is taught to do
-    less errors, this is plausible, but this was not demostrated.
+1. Evaluating gains made by this dataset: we do not train a model or evaluate
+    transfer of learning to answer these questions better to other CAD datasets.
+    We believe transfer would occur, because a model that learns to make fewer
+    errors in geometric reasoning is plausibly better on other CAD data, but
+    this was not demonstrated.
 
 2.  Visual reasoning: while visual reasoning evaluation
     exists, our, or similar to our approach can be readily extended to supply
@@ -1005,15 +985,14 @@ We identify 4 areas of future work:
     in the image 3”, which allows to train models on comprehension on image
     data.
 
-3.  Semantic comprehension: our dataset is largely using
-    geometric entity naming, whereas real usage may ask “what distance does the
-    shaft travel?”. Datasets like QueryCAD (Kienle et al., 2024)
-    have explored it, however QueryCAD is only 110 questions
-    and simple QA as discussed earlier – not scaled to thousands of questions or
-    complex parts.
+3. Semantic comprehension: our dataset largely uses geometric entity naming,
+    whereas real usage may ask “what distance does the shaft travel?”. Datasets
+    like QueryCAD (Kienle et al., 2024) have explored it, however QueryCAD is
+    only 110 questions and simple QA as discussed earlier – not scaled to
+    thousands of questions or complex parts.
 
 4.  More complex and realistic CAD datasets: while datasets
-    like CadEvolve and Zero-to-CAD have made the geometry more complex beyond
+    like CADEvolve and Zero-to-CAD have made the geometry more complex beyond
     previous datasets, we do not find synthetic datasets for e.g. assemblies, or
     realistic geometry, or geometry involving other entities, such as fluids,
     motors, electronics; which inevitably appear during engineering
