@@ -313,10 +313,10 @@ We arrange the prompt as follows (an example is given in Figure 1):
 
 We find that models are already strong at these tasks and as such, attempt to
 give the most complex tasks we can give to the models. Hence, we assemble a
-dataset to represent as many complex task as we can while fitting the budget:
-for each answer meaning, we sample 10 most complex tasks
-available in the answer meaning (complexity measured by quantity of tasks). This
-gives a good balance while being sufficiently representative.
+dataset to represent as many complex tasks as we can while fitting the budget:
+for each answer meaning, we sample the 10 most complex tasks available
+(complexity measured by the required number of reasoning steps). This gives a
+good balance while being sufficiently representative.
 
 Afterwards, we run 3 trials of “no tools” harness, 2 trials
 of “CadQuery” harness and 2 trials of “NumPy” harness; repeated over 3
@@ -351,27 +351,27 @@ internal reasoning of models:
   estimate CAD using Python (the importance of this harness is twofold: being
   able to estimate complex CAD without a CAD kernel, such as in cases of
   on-paper feasibility analysis, as well as not being limited to CadQuery alone,
-  i.e. Being able to estimate in other 3d suites without API access)
+  i.e. being able to estimate in other 3D suites without API access).
 
-- CadQuery-enabled harness - CadQuery is the most widely used CAD library, being
-  popular in the largest recent CAD datasets - Zero-To-CAD, CADEvolve and others
-  (the importance of this is general case when CadQuery is available).
+- CadQuery-enabled harness – CadQuery is the most widely used CAD library, and
+  is popular in the largest recent CAD datasets – Zero-To-CAD, CADEvolve and
+  others (the importance of this is the general case when CadQuery is
+  available).
 
 ## Reproducibility
 
 The dataset is (almost) strictly reproducible – the dataset generator is a
-pipeline reliant fully on hashed inputs and outputs, using UUIDv5 for stable,
-reproducible hashing. The only deliberate omission from full reproducibility is
-timeouts on \`cadquery\` execution – when a cadquery execution is exceeding a
-time limit (30s), we drop the program; it results in 7~15% of programs being
-different, varying the run. After cadquery was executed and cached, the pipeline
-is reproducible.
+pipeline that relies fully on hashed inputs and outputs, using UUIDv5 for
+stable, reproducible hashing. The only deliberate omission from full
+reproducibility is the time limit on CadQuery execution – when a CadQuery
+execution exceeds the limit (30 s), we drop the program, so 7–15% of the
+programs differ between runs. Once CadQuery output has been executed and cached,
+the pipeline is reproducible.
 
 ## Terminology used in the paper
 
- To disambiguate certain terms specific to our dataset
-format, we define the following terms (grouped by a representative
-group):
+To disambiguate certain terms specific to our dataset format, we define the
+following terms:
 
 - Tasks:
 
@@ -382,9 +382,8 @@ group):
   - Clue operation: the underlying logical operation
     (predicate).
 
-  - Reference: a reference to another entity, for example,
-    ”higher than face facing +x” = the “face facing +x” is being
-    referenced.
+  - Reference: a reference to another entity, for example, “higher than the face
+    facing +x” means that the “face facing +x” is being referenced.
 
   - Multi-step reference – reference, with multiple clues
     narrowing down a referenced entity.
@@ -398,11 +397,11 @@ group):
     floating point number, position
 
   - Answer meaning: meaning of the answer – length, area,
-    rank, count. For example, a answer format of a floating point can be both
+    rank, count. For example, an answer format of a floating point can be both
     for edge length and area.
 
   - Target category: the geometric type of entity being
-    searched for, e.g. Face, vertex
+    searched for, e.g. face, vertex
 
 - Internal representations:
 
@@ -424,22 +423,23 @@ group):
     either entity or relation, for example a volume of a solid or an area of a
     face.
 
-To resolve any terminology ambiguity, we refer the reader to
-read \`glossary.md\` document in the paper code.
+To resolve any terminology ambiguity, we refer the reader to the `glossary.md`
+document in the paper repository.
 
 # Design Specification
 
-In this section, we will describe how the dataset and evaluation procedures were
-built, focusing on the dataset.
+This section describes how the dataset and evaluation procedures were built,
+focusing on the dataset.
 
 ## Task model
 
-A task is a single question-answering pair, defined by input geometry and the
-clues supplied to the model. Given a 3D model as a whole which may have 20,000
-entities and relations, the model, given a set of clues needs to narrow down to
-an entity or operation, for example finding the correct face among hundreds of
-entities. For example, in a simple box-with-a-hole program (Figure 1), we derive
-all entities and relations between them, and select clues as follows:
+A task is a single question-answering pair, defined by the input geometry and
+the clues supplied to the model. Given a 3D model as a whole which may have
+20,000 entities and relations, the model, given a set of clues needs to narrow
+down to an entity or operation, for example finding the correct face among
+hundreds of entities. For example, in a simple box-with-a-hole program (Figure
+1), we derive all entities and relations between them, and select clues as
+follows:
 
 - Picked target (the expected final result) entity: circular edge where the hole
   meets the top face,
@@ -457,7 +457,7 @@ cylindrical. By design and verifiably, each clue in the dataset is necessary, so
 the LLM can never reach the answer while omitting any of the
 clues.
 
-## Diversity amongst tasks 
+## Diversity amongst tasks
 
 In total, we support the following types:
 
@@ -472,7 +472,7 @@ In total, we support the following types:
   bounding box, structured object.
 
 - Answer meanings: position, rank, identity (task: identify a
-  particular face), volume, length, area angle, count, bounding box size.
+  particular face), volume, length, area, angle, count, bounding box size.
 
 We will describe the balancing rules in the next
 section.
@@ -480,21 +480,21 @@ section.
 ## Validity rules and quality gates
 
 In order to validate the quality of our dataset, we enforce dataset-wide
-validation; this is outside of individual task validity which is described in
-“4.2.1 What makes a task valid“.
+validation; this is outside individual task validity, which is described in
+Section 4.4, Task validity rules.
 
 Quality and diversity:
 
 1.  Tasks must be diverse amongst:
 
-    1.  Clues that lead to the final answer – no clue may be
-        represented more than 25% and less than 2% of the dataset. Our dataset
-        has a median is 12% of clue type representation, which across 9 tasks is
-        fairly balanced.
+    1.  Clues that lead to the final answer – no clue operation may be
+        represented by more than 25% or less than 2% of the dataset. Our
+        dataset's median clue operation share is 12%, which across the 9 clue
+        operations is fairly balanced.
 
     2.  Answer types, categories and meanings – the way to
         answer a task showing that nevertheless the model understood the
-        geometry is also similarly diversified (2-25% range across every
+        geometry is also similarly diversified (2–25% range across every
         diversity axis)
 
     3.  CAD models they were generated from – no CAD model
