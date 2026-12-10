@@ -43,8 +43,10 @@ produce the same bundle bytes.
 
 `TestRunWritesThePublicationExport` — a full `05` export writes
 `<release>/publication/`, the bundle carries one table per release table plus
-the manifest byte copy and the README, and the internal review ledgers are not
-part of it.
+the publication manifest and the README, and the internal review ledgers are not
+part of it. The publication manifest's `release_table_file_sha256` is the
+bundle release hash, and its `typed_release_table_sha256` is the typed release
+hash.
 
 `TestRunRefreshesThePublicationBundleOfAnExistingRelease` — a second pass over
 the same release inputs finds the same release table and restores a bundle that

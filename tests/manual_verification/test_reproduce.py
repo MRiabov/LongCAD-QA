@@ -523,6 +523,25 @@ def test_review_target_adds_the_reproduction_evaluation_runs(
     ]
 
 
+def test_review_target_adds_the_default_eval_study_runs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(reproduce_review, "REPRODUCTION_ROOT", tmp_path)
+    run = tmp_path / "dev-sample" / "runs" / "run0001"
+    run.mkdir(parents=True)
+    study_runs = []
+    for mode in ("no_tools", "numpy", "cadquery"):
+        eval_run = tmp_path / "eval-study" / mode / "eval"
+        eval_run.mkdir(parents=True)
+        (eval_run / "manifest.json").write_text("{}", encoding="utf-8")
+        study_runs.append(eval_run.resolve())
+
+    args = reproduce.parser().parse_args(["review", "--run", str(run)])
+    target = reproduce_review.review_target_from_args(args)
+
+    assert target.eval_runs == study_runs
+
+
 def test_review_defaults_to_the_newest_reproduction_run(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

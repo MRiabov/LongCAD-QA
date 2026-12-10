@@ -17,11 +17,14 @@ The tool is a manual-verification devtool; the generator never imports it, and
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import shutil
 import sys
 import uuid
 from enum import StrEnum
 from pathlib import Path
+from typing import Any
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -116,7 +119,7 @@ DEFAULT_CONFIG = "tasks"
 REQUIRED_TABLE = "release"
 
 # Control documents copied byte for byte; they carry no UUID column.
-COPIED_FILES = ("manifest.json", "dataset-card.md")
+COPIED_FILES = ("dataset-card.md",)
 
 
 class SizeCategory(StrEnum):
@@ -163,6 +166,37 @@ def size_category(task_count: int) -> SizeCategory:
     if task_count < 1_000_000:
         return SizeCategory.LT_1M
     return SizeCategory.GT_1M
+
+
+def sha256_file(path: Path) -> str:
+    """Return the SHA-256 of one file."""
+
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def publication_manifest(typed_manifest: Path, published_release: Path) -> dict[str, Any]:
+    """Return the manifest that describes the published release table.
+
+    The typed release's hash describes a table whose UUID columns are the
+    Parquet logical type. The bundle's table renders them as text, so the
+    typed hash cannot verify the published bytes. Keep the typed hashes under
+    ``typed_*`` and make ``release_table_file_sha256`` the bundle's own hash.
+    """
+
+    document: dict[str, Any] = json.loads(typed_manifest.read_text(encoding="utf-8"))
+    for typed_key, published_key in (
+        ("release_table_sha256", "typed_release_table_sha256"),
+        ("release_table_file_sha256", "typed_release_table_file_sha256"),
+    ):
+        value = document.pop(typed_key, None)
+        if value is not None:
+            document[published_key] = value
+    document["release_table_file_sha256"] = sha256_file(published_release)
+    return document
 
 
 def text_type(data_type: pa.DataType) -> pa.DataType:
@@ -361,6 +395,16 @@ def export(release_dir: Path, output: Path) -> PublicationExport:
             release_rows = typed_table.num_rows
         ordered = ordered_table(table.name, typed_table)
         pq.write_table(ordered, output / f"{table.name}.parquet")
+
+    typed_manifest = release_dir / "manifest.json"
+    if typed_manifest.is_file():
+        manifest = publication_manifest(
+            typed_manifest, output / f"{REQUIRED_TABLE}.parquet"
+        )
+        (output / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
 
     for name in COPIED_FILES:
         path = release_dir / name

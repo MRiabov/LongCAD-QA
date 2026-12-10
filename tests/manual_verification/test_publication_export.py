@@ -9,6 +9,8 @@ synthetic release tables; they never read a run artifact.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 import uuid
 from pathlib import Path
@@ -36,6 +38,7 @@ from publication_export import (  # noqa: E402
 ENTITY_UUID = uuid.UUID("1f62f2da-1df4-5b93-b5c5-c5e84b890587")
 MEASUREMENT_ID = uuid.UUID("d5e68a40-44ab-578b-9a0b-1a069173dc4c")
 FAILURE_ID = uuid.UUID("a1b2c3d4-1111-4222-8333-444455556666")
+TYPED_TABLE_HASH = "a" * 64
 
 UUID = pa.uuid()
 PROMPT = "What is the volume of the target region?"
@@ -149,7 +152,10 @@ def write_release(release_dir: Path) -> None:
     release_dir.mkdir(parents=True, exist_ok=True)
     pq.write_table(release_table(), release_dir / "release.parquet")
     pq.write_table(failures_table(), release_dir / "failures.parquet")
-    (release_dir / "manifest.json").write_text('{"task_count": 1}\n', encoding="utf-8")
+    (release_dir / "manifest.json").write_text(
+        json.dumps({"task_count": 1, "release_table_sha256": TYPED_TABLE_HASH}) + "\n",
+        encoding="utf-8",
+    )
     (release_dir / "dataset-card.md").write_text(
         "---\npretty_name: stale frontmatter\n---\n\n# Merged P1 dataset\n\n- tasks: **1**\n",
         encoding="utf-8",
@@ -174,6 +180,21 @@ def test_orders_columns_and_renders_uuids_as_text(tmp_path: Path) -> None:
     failures = pq.read_table(result.output / "failures.parquet")
     assert failures.schema.names == list(TABLE_COLUMNS["failures"])
     assert failures.to_pylist()[0]["failure_id"] == str(FAILURE_ID)
+
+
+def test_publication_manifest_hashes_the_bundle(tmp_path: Path) -> None:
+    release_dir = tmp_path / "release"
+    write_release(release_dir)
+    result = export(release_dir, tmp_path / "publication")
+
+    bundle = result.output / "release.parquet"
+    manifest = json.loads((result.output / "manifest.json").read_text(encoding="utf-8"))
+
+    assert manifest["release_table_file_sha256"] == hashlib.sha256(
+        bundle.read_bytes()
+    ).hexdigest()
+    assert manifest["typed_release_table_sha256"] == TYPED_TABLE_HASH
+    assert "release_table_sha256" not in manifest
 
 
 def test_declared_order_must_cover_every_column() -> None:

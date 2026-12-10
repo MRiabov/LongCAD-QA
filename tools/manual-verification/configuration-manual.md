@@ -132,7 +132,7 @@ runner's run directory. Read them with the Hugging Face evaluation trace viewer
 or as files. They are not a `review --eval-run` input.
 
 The fetch command prints one JSON summary with the downloaded paths and the
-ready `review`, `verify`, and `eval` commands. The viewer is read-only, and
+ready `review` and `verify` commands. The viewer is read-only, and
 `reproduce.py review` already defaults to reviewer mode, so no extra flag is
 needed:
 
@@ -404,6 +404,16 @@ uv run python tools/manual-verification/reproduce.py eval-study \
   --model-config eval/configs/example.toml
 ```
 
+Build the two mode environments once (from `eval/README.md`):
+
+```bash
+ENVS=~/.local/share/cadqa/envs
+uv venv --python 3.12 "$ENVS/numpy"
+uv pip install --python "$ENVS/numpy/bin/python" 'numpy==2.5.5'
+UV_PROJECT_ENVIRONMENT="$ENVS/cadquery" uv sync --no-install-project \
+  --no-default-groups --extra cadquery --python 3.12
+```
+
 The default is 20 tasks and three trials: 180 attempts across `no_tools`,
 `numpy`, and `cadquery`. The provider is `openai` by default. Before it builds
 anything, the command checks the API-key variable named by the model
@@ -457,15 +467,10 @@ read why a scripted run is `underpowered` or which task a real model failed.
 A reviewer who does not want to regenerate the dataset uses
 [section 2b](#2b-fetch-a-ready-dataset). The fetch command downloads the
 release, prompt-only view, manifest, card, and failures and verifies the
-release hash. Then run the evaluation against the downloaded files:
-
-```bash
-uv run python tools/manual-verification/reproduce.py eval \
-  --release runs/manual_verification/reproduction/fetch/release.parquet \
-  --prompt-only runs/manual_verification/reproduction/fetch/prompt-only.parquet \
-  --provider openai --base-url <endpoint> --model-name <model-id> \
-  --api-key-env OPENAI_API_KEY --trials 10
-```
+release hash. The published bundle is the presentation bundle: it is for
+review, not for the runner, because its identifiers are text rather than the
+typed release's UUID columns. To evaluate, regenerate a typed release with
+`quickstart` or `dev-sample` and run the evaluation against that release.
 
 The published session trace directory is the record of a completed evaluation
 run. It is not an input to the runner or to `review --eval-run`; it is the

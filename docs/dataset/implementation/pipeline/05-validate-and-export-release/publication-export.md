@@ -57,8 +57,10 @@ rather than a change to the release.
 
 - One Parquet file per release table, under the release file's own name. A table
   the release does not carry is absent here too.
-- `manifest.json`, copied byte for byte. It is a control document with no UUID
-  column.
+- `manifest.json`, written for the bundle. `release_table_file_sha256` is the
+  bundle's own `release.parquet` hash, so `fetch` verifies the bytes it
+  downloaded. The typed release's hashes are kept as
+  `typed_release_table_sha256` and `typed_release_table_file_sha256`.
 - `README.md`, composed as section 4 describes.
 
 The bundle is the upload payload: publishing is a directory upload, not a
@@ -194,10 +196,10 @@ the two is the check that keeps it honest:
 The text form is the one PyArrow and Go both print for a UUID, so a reader can
 join a bundle row back to the release row by string comparison.
 
-The bundle is derived, not identified: it has no entry in `manifest.json`, no
-hash in `release_id`, and no version of its own. Re-running the export over the
-same release must produce the same bytes; a bundle that changes when the release
-did not is a defect in the export, not a new release.
+The bundle is derived, not identified: it has no entry in the release's
+`manifest.json`, no hash in `release_id`, and no version of its own. Re-running
+the export over the same release must produce the same bytes; a bundle that
+changes when the release did not is a defect in the export, not a new release.
 
 ## 6 — Refusals
 

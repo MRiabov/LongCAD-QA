@@ -118,7 +118,6 @@ class FetchSummary(BaseModel):
     files: list[FetchedFile] = Field(default_factory=list)
     review_command: str = Field(min_length=1)
     verify_command: str = Field(min_length=1)
-    eval_command: str = Field(min_length=1)
 
 
 def fetch_plan(request: FetchRequest) -> list[FetchTarget]:
@@ -277,24 +276,6 @@ def verification_commands(release: Path) -> tuple[str, str]:
     return review, verify
 
 
-def evaluation_command(release: Path, prompt_only: Path | None) -> str:
-    """Return a runnable scripted evaluation command for one release."""
-
-    parts = [
-        "uv",
-        "run",
-        "python",
-        "tools/manual-verification/reproduce.py",
-        "eval",
-        "--release",
-        str(release),
-    ]
-    if prompt_only is not None:
-        parts.extend(["--prompt-only", str(prompt_only)])
-    parts.extend(["--provider", "scripted", "--limit", "5"])
-    return shlex.join(parts)
-
-
 def optional_path(output: Path, name: str) -> Path | None:
     """Return one optional downloaded file, or none when it is absent."""
 
@@ -381,7 +362,6 @@ def command_fetch(args: argparse.Namespace) -> int:
         files=files,
         review_command=review_command,
         verify_command=verify_command,
-        eval_command=evaluation_command(release, prompt_only),
     )
     print(json.dumps(summary.model_dump(mode="json"), indent=2, sort_keys=True))
     return 0

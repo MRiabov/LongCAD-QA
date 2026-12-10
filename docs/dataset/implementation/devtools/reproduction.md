@@ -36,7 +36,7 @@ Every command has a default for every input. `--help` lists the overrides.
 |---|---|---|---|
 | `quickstart` | Runs `01a`–`05` on the committed three-program fixture pool, writes the prompt-only view, and runs the scripted LLM evaluation on five tasks. | none | about one minute |
 | `dev-sample` | Runs `01a`–`05` in `--dev-sample` mode over the pinned 100-program CADEvolve slice and the 500-task target. | Hugging Face range reads, about 25 MB | about eight minutes on a 4-job host with a cold cache; about 16 minutes for the full-pool path with `03c` expansion rounds, or about 10 minutes with `02b`/`02c` warm |
-| `fetch` | Downloads a published release, prompt-only view, manifest, card, and failures from a Hugging Face dataset repository, verifies the release table hash, and prints the review and evaluation commands. `--with-traces` also downloads the published evaluation traces. | Hugging Face download | seconds |
+| `fetch` | Downloads a published release, prompt-only view, manifest, card, and failures from a Hugging Face dataset repository, verifies the release table hash, and prints the review and verify commands. `--with-traces` also downloads the published evaluation traces. | Hugging Face download | seconds |
 | `eval` | Runs the Python evaluation runner against a release. The scripted provider is the default; `--provider openai` uses an OpenAI-compatible endpoint and the key in the named environment variable. | none for scripted; the endpoint for openai | minutes for the scripted provider; the LLM model's latency for openai |
 | `eval-study` | Runs the three harness modes over the same 20 tasks and three trials, then builds the cross-mode report. The provider is `openai` by default and the key is checked before the first mode starts. | the endpoint | the three modes' LLM latency and sandbox time |
 | `review` | Serves a run or an exported release in the dataset browser, deriving the CAD graph, support table, ledgers, and the reproduction's evaluation runs from the input. | none | until stopped with Ctrl-C |
@@ -186,7 +186,7 @@ uv run python tools/manual-verification/reproduce.py review \
 dataset. It downloads the published release bundle into
 `runs/manual_verification/reproduction/fetch/`, verifies the release table hash
 against the manifest, and prints one JSON summary with the downloaded paths and
-the `review`, `verify`, and `eval` commands.
+the `review` and `verify` commands.
 
 The published repository is a Hugging Face dataset repository. `--repo` names
 it, `--revision` pins a commit or tag, `--prefix` reads the release files from a

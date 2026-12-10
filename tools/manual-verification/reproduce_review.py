@@ -36,6 +36,7 @@ BROWSER_APP = TOOLS_ROOT / "dataset-browser"
 BROWSER_DIST = BROWSER_APP / "dist"
 BROWSER_CACHE = REPO_ROOT / "runs" / "manual_verification" / "dataset_browser" / "cache"
 DEFAULT_REVIEWER = getpass.getuser()
+EVAL_STUDY_MODES = ("no_tools", "numpy", "cadquery")
 
 
 class ReviewTarget(BaseModel):
@@ -120,6 +121,17 @@ def eval_runs_under(output: Path | None) -> list[Path]:
     return candidates
 
 
+def eval_study_runs(root: Path | None = None) -> list[Path]:
+    """Return the evaluation runs the default three-mode study wrote."""
+
+    root = REPRODUCTION_ROOT / "eval-study" if root is None else root
+    return [
+        root / mode / "eval"
+        for mode in EVAL_STUDY_MODES
+        if (root / mode / "eval" / "manifest.json").is_file()
+    ]
+
+
 def review_target_from_args(args: argparse.Namespace) -> ReviewTarget:
     """Resolve the browser input and the evaluation runs the input belongs to."""
 
@@ -138,6 +150,7 @@ def review_target_from_args(args: argparse.Namespace) -> ReviewTarget:
     eval_runs: list[Path] = []
     for output in (output_for_run(target.browser_run), REPRODUCTION_ROOT / "eval"):
         eval_runs.extend(eval_runs_under(output))
+    eval_runs.extend(eval_study_runs())
     eval_runs.extend(path.resolve() for path in args.eval_run)
     target.eval_runs = list(dict.fromkeys(eval_runs))
     return target

@@ -3,6 +3,7 @@ package validate_and_export_release
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"os"
@@ -394,8 +395,36 @@ func TestRunWritesThePublicationExport(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read release manifest: %v", err)
 	}
-	if !bytes.Equal(manifest, releaseManifest) {
-		t.Error("the publication manifest is not a byte copy of the release manifest")
+	var published, typed map[string]json.RawMessage
+	if err := json.Unmarshal(manifest, &published); err != nil {
+		t.Fatalf("parse publication manifest: %v", err)
+	}
+	if err := json.Unmarshal(releaseManifest, &typed); err != nil {
+		t.Fatalf("parse release manifest: %v", err)
+	}
+	digest, err := fileDigest(filepath.Join(bundleDir, "release.parquet"))
+	if err != nil {
+		t.Fatalf("hash publication release: %v", err)
+	}
+	var publishedHash string
+	if err := json.Unmarshal(published["release_table_file_sha256"], &publishedHash); err != nil {
+		t.Fatalf("read publication release hash: %v", err)
+	}
+	if publishedHash != digest {
+		t.Errorf("publication manifest hash = %q, want %q", publishedHash, digest)
+	}
+	if _, ok := published["release_table_sha256"]; ok {
+		t.Error("publication manifest still carries release_table_sha256")
+	}
+	var typedHash, copiedTypedHash string
+	if err := json.Unmarshal(typed["release_table_sha256"], &typedHash); err != nil {
+		t.Fatalf("read release hash: %v", err)
+	}
+	if err := json.Unmarshal(published["typed_release_table_sha256"], &copiedTypedHash); err != nil {
+		t.Fatalf("read publication typed hash: %v", err)
+	}
+	if typedHash != copiedTypedHash {
+		t.Errorf("publication typed hash = %q, want %q", copiedTypedHash, typedHash)
 	}
 }
 

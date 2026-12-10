@@ -9,6 +9,7 @@ package validate_and_export_release
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -204,7 +205,11 @@ func writePublicationExport(releaseDir, publicationDir string) (publicationSumma
 		}
 		return publicationSummary{}, fmt.Errorf("read the release manifest: %w", err)
 	}
-	if err := copyFile(manifestPath, filepath.Join(publicationDir, "manifest.json")); err != nil {
+	if err := writePublicationManifest(
+		manifestPath,
+		filepath.Join(publicationDir, releaseTableName+".parquet"),
+		filepath.Join(publicationDir, "manifest.json"),
+	); err != nil {
 		return publicationSummary{}, err
 	}
 
@@ -221,6 +226,69 @@ func writePublicationExport(releaseDir, publicationDir string) (publicationSumma
 		return publicationSummary{}, fmt.Errorf("sync the publication directory: %w", err)
 	}
 	return summary, nil
+}
+
+// writePublicationManifest writes the bundle manifest.
+//
+// The typed release's hash describes a table whose UUID columns are the
+// Parquet logical type. The bundle's table renders them as text, so the typed
+// hash cannot verify the published bytes. Keep the typed hashes under
+// typed_* and make release_table_file_sha256 the bundle's own hash.
+func writePublicationManifest(typedManifestPath, publishedReleasePath, outputPath string) error {
+	data, err := os.ReadFile(typedManifestPath)
+	if err != nil {
+		return fmt.Errorf("read the release manifest: %w", err)
+	}
+	var document map[string]json.RawMessage
+	if err := json.Unmarshal(data, &document); err != nil {
+		return fmt.Errorf("parse the release manifest: %w", err)
+	}
+	for typedKey, publishedKey := range map[string]string{
+		"release_table_sha256":      "typed_release_table_sha256",
+		"release_table_file_sha256": "typed_release_table_file_sha256",
+	} {
+		value, ok := document[typedKey]
+		if !ok {
+			continue
+		}
+		document[publishedKey] = value
+		delete(document, typedKey)
+	}
+	digest, err := fileDigest(publishedReleasePath)
+	if err != nil {
+		return fmt.Errorf("hash the published release: %w", err)
+	}
+	encodedDigest, err := json.Marshal(digest)
+	if err != nil {
+		return fmt.Errorf("encode the published release hash: %w", err)
+	}
+	document["release_table_file_sha256"] = encodedDigest
+	encoded, err := json.MarshalIndent(document, "", "  ")
+	if err != nil {
+		return fmt.Errorf("encode the publication manifest: %w", err)
+	}
+	if err := os.WriteFile(outputPath, append(encoded, '\n'), 0o644); err != nil {
+		return fmt.Errorf("write the publication manifest: %w", err)
+	}
+	return nil
+}
+
+// fileDigest returns the SHA-256 of one file.
+func fileDigest(path string) (string, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return "", fmt.Errorf("open %s: %w", path, err)
+	}
+	digest := sha256.New()
+	_, copyErr := io.Copy(digest, file)
+	closeErr := file.Close()
+	if copyErr != nil {
+		return "", fmt.Errorf("hash %s: %w", path, copyErr)
+	}
+	if closeErr != nil {
+		return "", fmt.Errorf("close %s: %w", path, closeErr)
+	}
+	return hex.EncodeToString(digest.Sum(nil)), nil
 }
 
 // exportPublicationTable rewrites one release table into the bundle and returns
