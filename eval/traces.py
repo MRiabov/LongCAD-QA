@@ -21,7 +21,7 @@ import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from eval.contracts import (
     Attempt,
@@ -254,11 +254,17 @@ contract: {CONTRACT_URL}
 """
 
 
-def export_traces(run_dir: RunDirectory, out: Path | None = None) -> ExportedTraces:
+def export_traces(
+    run_dir: RunDirectory,
+    out: Path | None = None,
+    keep: Callable[[Attempt], bool] | None = None,
+) -> ExportedTraces:
     """Write the run's session traces, overwriting an earlier export.
 
     ``out`` defaults to the run's ``traces`` directory. A run never exports on
     its own: the transcript is the record, and publishing is a decision.
+    ``keep`` filters ledger attempts; a publication passes its own filter so a
+    withdrawn task or an infrastructure failure never reaches the bundle.
     """
 
     directory = out or run_dir.traces_dir
@@ -278,6 +284,8 @@ def export_traces(run_dir: RunDirectory, out: Path | None = None) -> ExportedTra
             for retry_index, chunk in enumerate(chunks):
                 attempt = ledger.get((task_id, trial, retry_index))
                 if attempt is None:
+                    continue
+                if keep is not None and not keep(attempt):
                     continue
                 header = session_header(manifest, attempt, retry_index)
                 atomic_write(

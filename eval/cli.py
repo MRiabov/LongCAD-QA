@@ -16,6 +16,13 @@ from eval.environment import code_commit, mode_env_digest
 from eval.errors import ConfigError, EvalError
 from eval.grading import grade_run
 from eval.prompts import load_prompts
+from eval.publish import (
+    DEFAULT_EXCLUDED_MEANINGS,
+    ArmRequest,
+    PublicationError,
+    PublishRequest,
+    publish as publish_bundle,
+)
 from eval.providers.openai_provider import OpenAIProvider
 from eval.providers.scripted import ScriptedProvider
 from eval.report import build_report, write_report
@@ -74,6 +81,26 @@ def _parser() -> argparse.ArgumentParser:
     )
     traces_parser.add_argument("--run", type=Path, required=True)
     traces_parser.add_argument("--out", type=Path)
+
+    publish_parser = subparsers.add_parser(
+        "publish", help="assemble the published trace bundle"
+    )
+    publish_parser.add_argument(
+        "--run",
+        action="append",
+        required=True,
+        metavar="SAMPLE=DIR",
+        help="one run, grouped under its task sample (repeat for every arm)",
+    )
+    publish_parser.add_argument("--out", type=Path, required=True)
+    publish_parser.add_argument(
+        "--exclude-answer-meaning",
+        action="append",
+        dest="exclude",
+        metavar="MEANING",
+        help="drop tasks with this answer meaning (default: distance)",
+    )
+    publish_parser.add_argument("--force", action="store_true")
 
     return parser
 
@@ -208,6 +235,39 @@ def _traces(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_arm(spec: str) -> ArmRequest:
+    sample, separator, raw = spec.partition("=")
+    if not separator or not sample or not raw:
+        raise PublicationError("--run takes SAMPLE=DIR, for example step10=runs/...")
+    return ArmRequest(sample=sample, run_dir=Path(raw))
+
+
+def _publish(args: argparse.Namespace) -> int:
+    meanings = (
+        DEFAULT_EXCLUDED_MEANINGS if args.exclude is None else tuple(args.exclude)
+    )
+    bundle = publish_bundle(
+        PublishRequest(
+            arms=tuple(_run_arm(spec) for spec in args.run),
+            out=args.out,
+            exclude_answer_meanings=meanings,
+            force=args.force,
+        )
+    )
+    print(
+        json.dumps(
+            {
+                "path": str(bundle.out),
+                "attempts": bundle.summary.total_attempts,
+                "correct": bundle.summary.total_correct,
+                "cost_usd": round(bundle.summary.total_cost_usd, 4),
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
@@ -221,6 +281,8 @@ def main(argv: list[str] | None = None) -> int:
                 return _report(args)
             case "traces":
                 return _traces(args)
+            case "publish":
+                return _publish(args)
             case _:
                 parser.error(f"unknown command {args.command}")
     except (EvalError, ValueError) as error:

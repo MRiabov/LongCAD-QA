@@ -415,3 +415,30 @@ evaluation material stays in
 - **Consequences:** the prompt hash changes, so version-4 runs remain a separate
   arm. The benchmark is still identifiable from its public artifacts; the
   prompt itself no longer supplies the label.
+
+## EV-21 — The published trace bundle is filtered and its card is generated
+
+- **Status:** accepted (2026-12-09), owner.
+- **Context:** `E-R10`/`EV-12` export one run at a time, and the first published
+  trajectory dataset was assembled by hand from three arms. Its numbers were
+  computed outside the files, its start that hit a provider balance error had to
+  be excluded by hand, and a release-wide answer meaning (`distance`,
+  `DS-REQ-57`) had to be dropped by hand. A hand-built bundle can silently
+  publish an infrastructure failure as an LLM model failure, or a card whose
+  do not match its files.
+- **Decision:** `eval publish` assembles the bundle from named runs. It
+  publishes the latest terminal attempt per `(task, trial)` that is not an
+  infrastructure failure, drops tasks whose answer meaning is excluded (default
+  `distance`), refuses a run that is not `complete`, refuses a repeated
+  `(model, sample, mode)` and an arm with no published attempts, and regenerates
+  the failure-rule report and the card over exactly the published attempts.
+  `no_submission` is kept as an LLM model outcome. The tool never uploads. It
+  publishes only the tasks every LLM model answered, so an arm that carries
+  tasks the other models never ran cannot publish a bundle that compares
+  different samples (2026-12-10, after the first bundle published 70 DeepSeek
+  sessions for 10 tasks outside the 103-task sample).
+- **Consequences:** a published rate is the rate of the files in the same
+  repository, and the run's total cost is reported separately from the published
+  attempts' cost. A new withdrawn meaning is a documented filter change, not an
+  edit to the uploaded tree. The bundle is derived and disposable: the
+  transcripts remain the record.

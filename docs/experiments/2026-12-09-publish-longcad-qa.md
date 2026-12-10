@@ -57,6 +57,13 @@ outside the export).
   `default: true` in the `README.md` frontmatter, in both the `05` Go writer and
   the merged-release devtool; the viewer indexed `tasks` first after the
   republish.
+- The dataset card was rewritten on 2026-12-09 (commit `d14981c`) from the
+  generated "Merged P1 dataset" stub into a self-contained benchmark card: what
+  LongCAD-QA asks, a worked example, the split/step/answer-meaning/format/target
+  tables, the three harnesses, provenance and validation, intended use and
+  limitations, loading, and a citation. The reason it was a stub is that the
+  card body came from the merge tool, which only summarised the run; the
+  product-level text now lives in the published card.
 
 ## Failures
 

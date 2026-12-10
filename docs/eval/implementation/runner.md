@@ -314,7 +314,10 @@ the thinking into the visible text; `deepseek-ai/DeepSeek-R1-0528` returned
 3,345 characters of `reasoning_content` in the one-shot message.
 
 `traces/README.md` is a dataset card, so `traces/` is a Hub dataset directory
-ready to upload. A session trace holds the prompt, the reasoning, the output,
+ready to upload. A published bundle of several runs is assembled by
+[`eval publish`](publication.md), which applies the publication filter and
+regenerates the card; the one-run export remains the primitive. A session trace
+holds the prompt, the reasoning, the output,
 the commands, and their output; it holds no gold answer, choice list, tolerance,
 or scoring rule, for the reason the transcript holds none
 ([`EV-07`](decisions.md)). A session trace is JSONL because the viewer reads

@@ -88,6 +88,18 @@ the directory uploads as a Hub dataset and opens in the trace viewer:
 uv run python -m eval traces --run eval/runs/<run_id>
 ```
 
+The multi-run publication is one more command. It filters out infrastructure
+failures and withdrawn answer meanings, refuses incomplete or duplicate arms,
+and recomputes the card and the reports over the attempts it carries:
+
+```bash
+uv run python -m eval publish --run <sample>=<run_dir> ... --out <bundle_dir>
+```
+
+The bundle contract is
+[`publication.md`](../docs/eval/implementation/publication.md). The tool never
+uploads; publishing is one directory upload of `<bundle_dir>`.
+
 The dataset browser reads the transcripts directly, beside the task they
 answer, when it is started with `--eval-run <dir>`; see
 [`dataset-browser.md`](../docs/dataset/implementation/devtools/dataset-browser.md#eval-traces).

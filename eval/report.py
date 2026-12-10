@@ -68,7 +68,9 @@ def _label(
     return CellLabel.NOT_FAILURE
 
 
-def _task_outcomes(run_dir: RunDirectory) -> list[TaskOutcomes]:
+def _task_outcomes(
+    run_dir: RunDirectory, exclude_task_ids: frozenset[str] = frozenset()
+) -> list[TaskOutcomes]:
     manifest = run_dir.read_manifest()
     if manifest is None:
         return []
@@ -81,6 +83,8 @@ def _task_outcomes(run_dir: RunDirectory) -> list[TaskOutcomes]:
     grades = read_run_grades(run_dir)
     tasks: list[TaskOutcomes] = []
     for task_id in manifest.task_ids:
+        if task_id in exclude_task_ids:
+            continue
         row = prompt_by_id.get(task_id)
         if row is None:
             continue
@@ -164,13 +168,15 @@ def _cells(tasks: list[TaskOutcomes], mode: Mode) -> list[CellResult]:
     return cells
 
 
-def _transitions(run_dirs: list[RunDirectory]) -> list[TransitionRow]:
+def _transitions(
+    run_dirs: list[RunDirectory], exclude_task_ids: frozenset[str] = frozenset()
+) -> list[TransitionRow]:
     rates: dict[str, dict[Mode, float]] = {}
     for run_dir in run_dirs:
         manifest = run_dir.read_manifest()
         if manifest is None:
             continue
-        for task in _task_outcomes(run_dir):
+        for task in _task_outcomes(run_dir, exclude_task_ids):
             rates.setdefault(task.task_id, {})[manifest.mode] = task.rate
     counts: dict[str, int] = {}
     for task_id in sorted(rates):
@@ -209,8 +215,15 @@ def _transitions(run_dirs: list[RunDirectory]) -> list[TransitionRow]:
     ]
 
 
-def build_report(run_dirs: list[RunDirectory]) -> Report:
-    """Combine one or more mode runs into one report."""
+def build_report(
+    run_dirs: list[RunDirectory],
+    exclude_task_ids: frozenset[str] = frozenset(),
+) -> Report:
+    """Combine one or more mode runs into one report.
+
+    ``exclude_task_ids`` drops tasks from every arm and from the transition
+    table, so a filtered publication's report describes only what it carries.
+    """
 
     if not run_dirs:
         raise ValueError("a report needs at least one run directory")
@@ -224,7 +237,7 @@ def build_report(run_dirs: list[RunDirectory]) -> Report:
             continue
         run_ids.append(manifest.run_id)
         cost_usd += manifest.cost_usd
-        tasks = _task_outcomes(run_dir)
+        tasks = _task_outcomes(run_dir, exclude_task_ids)
         per_run_tasks.append(tasks)
         cells.extend(_cells(tasks, manifest.mode))
     if not run_ids:
@@ -234,7 +247,7 @@ def build_report(run_dirs: list[RunDirectory]) -> Report:
         run_ids=run_ids,
         generated_at=datetime.now(UTC),
         cells=cells,
-        transitions=_transitions(run_dirs),
+        transitions=_transitions(run_dirs, exclude_task_ids),
         total_tasks=len(all_task_ids),
         total_outcomes=sum(task.outcomes for tasks in per_run_tasks for task in tasks),
         total_correct=sum(task.correct for tasks in per_run_tasks for task in tasks),

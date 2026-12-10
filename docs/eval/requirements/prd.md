@@ -118,6 +118,7 @@ reasoning failure.
 | `E-R9` | Token, tool-call, turn, and wall-clock budgets are per trial and recorded. | Cost is a real constraint. |
 | `E-R10` | One command exports each trial's transcript to the Hub's session trace format, with the LLM model's reasoning, output, and tool results. | The failure claims must be inspectable, and the traces are released. |
 | `E-R11` | The system prompt does not name the dataset or benchmark (`EV-20`). | The prompt is released with every session trace; a dataset name is an eval cue and a fingerprint. |
+| `E-R12` | A published trace bundle carries only complete runs' latest terminal non-infrastructure attempts, excludes withdrawn answer meanings, and its card and rates are computed over the attempts it carries (`EV-21`). | A published rate must describe the files beside it, and an outage must not read as an LLM model failure. |
 
 ## 6. Deliverables
 
