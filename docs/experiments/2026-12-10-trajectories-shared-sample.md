@@ -1,8 +1,8 @@
 # Rebuild the trajectory bundle on one shared task sample
 
-**Date:** 2026-12-10. **Status:** the corrected bundle is prepared locally;
-the Hub still serves the 2026-12-09 bundle. Branch `eval-publish` awaits the
-owner's squash-merge.
+**Date:** 2026-12-10. **Status:** published to
+`MRiabov/LongCAD-QA-trajectories` as commit `e7b2c1a`, replacing the 2026-12-09
+bundle.
 
 ## Purpose
 
@@ -68,7 +68,7 @@ unchanged. The 2,100 retained session files are byte-identical to the upload
 ## Commands
 
 ```bash
-PYTHONPATH=.worktrees/eval-publish uv run python -m eval publish \
+uv run python -m eval publish \
   --run step10=runs/manual_verification/canary-step10-2026-12-08/no_tools/eval \
   --run step10=runs/manual_verification/canary-step10-2026-12-08/numpy/eval \
   --run step10=runs/manual_verification/canary-step10-2026-12-08/cadquery/eval \
@@ -84,16 +84,38 @@ PYTHONPATH=.worktrees/eval-publish uv run python -m eval publish \
   --out runs/manual_verification/eval-publish/2026-12-10 --force
 ```
 
-`PYTHONPATH` points at the branch worktree because the tool's change is not on
-`main` yet; the run directories live in the primary checkout's ignored `runs/`.
+The run directories are the primary checkout's ignored `runs/`.
+
+The upload is `HfApi().upload_folder` of the bundle to
+`MRiabov/LongCAD-QA-trajectories` with `delete_patterns="*"`, so the sessions no
+longer in the bundle are removed from the repository rather than left behind:
+
+```python
+from huggingface_hub import HfApi
+
+HfApi().upload_folder(
+    repo_id="MRiabov/LongCAD-QA-trajectories",
+    repo_type="dataset",
+    folder_path="runs/manual_verification/eval-publish/2026-12-10",
+    commit_message="Rebuild on one shared task sample: 2,100 sessions, 700 per model",
+    delete_patterns="*",
+)
+```
 
 ## Outcome
 
-Prepared, not uploaded: the tool never uploads, and the Hub dataset
-`MRiabov/LongCAD-QA-trajectories` still serves commit `70147c9` (2,170
-sessions). Replacing it is one directory upload of
-`runs/manual_verification/eval-publish/2026-12-10/`, which also replaces the
-card and reports, so the published numbers follow the files.
+Published as commit `e7b2c1a` on `MRiabov/LongCAD-QA-trajectories`,
+replacing `70147c9`. The tool never uploads; the upload is the directory push
+above.
+
+Read back from the Hub at that commit:
+
+- 2,100 `.jsonl` sessions, 2,143 files in total, no session for any of the ten
+  dropped tasks, 44 task directories in each DeepSeek `step10` arm;
+- the card's total row reads 2,100 sessions / 1,716 correct / 81.7%, and its
+  "what was left out" section names both the three `distance` tasks and the ten
+  out-of-sample ones;
+- a spot-checked session is byte-identical to the local bundle.
 
 ## Artifacts
 
